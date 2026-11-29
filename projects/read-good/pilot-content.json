@@ -1,0 +1,870 @@
+{
+  "version": "0.4.0",
+  "status": "Representative authored pilot; independent literacy review pending",
+  "fictionalDocuments": true,
+  "samples": [
+    {
+      "id": "b-cat",
+      "level": "beginner",
+      "title": "A quiet moment",
+      "scene": "cat",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "story",
+          "text": "The cat can sit."
+        }
+      ],
+      "meanings": [
+        {
+          "word": "cat",
+          "sense": "cat-animal"
+        },
+        {
+          "word": "sit",
+          "sense": "sit-rest"
+        },
+        {
+          "word": "can",
+          "sense": "can-able"
+        }
+      ],
+      "questions": [
+        {
+          "id": "animal",
+          "prompt": "Which animal can sit?",
+          "choices": [
+            "The cat",
+            "The dog",
+            "The bird"
+          ],
+          "answer": 0,
+          "evidence": "The text says, \u201cThe cat can sit.\u201d",
+          "hint": "Look for the animal named in the sentence."
+        }
+      ],
+      "caption": "A cat sitting on a woven mat.",
+      "hotspots": [
+        {
+          "word": "cat",
+          "x": 50,
+          "y": 49
+        },
+        {
+          "word": "sit",
+          "x": 69,
+          "y": 82
+        }
+      ]
+    },
+    {
+      "id": "b-ball",
+      "level": "beginner",
+      "title": "Something bright",
+      "scene": "ball",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "story",
+          "text": "I see a red ball."
+        }
+      ],
+      "meanings": [
+        {
+          "word": "ball",
+          "sense": "ball-toy"
+        },
+        {
+          "word": "red",
+          "sense": "red-color"
+        },
+        {
+          "word": "see",
+          "sense": "see-look"
+        }
+      ],
+      "questions": [
+        {
+          "id": "color",
+          "prompt": "What color is the ball?",
+          "choices": [
+            "Blue",
+            "Red",
+            "Green"
+          ],
+          "answer": 1,
+          "evidence": "The sentence calls it \u201ca red ball.\u201d",
+          "hint": "Look at the word just before \u201cball.\u201d"
+        }
+      ],
+      "caption": "A red ball on the grass.",
+      "hotspots": [
+        {
+          "word": "ball",
+          "x": 52,
+          "y": 58
+        },
+        {
+          "word": "red",
+          "x": 68,
+          "y": 33
+        }
+      ]
+    },
+    {
+      "id": "b-lamp",
+      "level": "beginner",
+      "title": "A little light",
+      "scene": "lamp",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "story",
+          "text": "The lamp gives us light."
+        }
+      ],
+      "meanings": [
+        {
+          "word": "lamp",
+          "sense": "lamp-object"
+        },
+        {
+          "word": "light",
+          "sense": "light-brightness"
+        },
+        {
+          "word": "gives",
+          "sense": "gives-provides"
+        }
+      ],
+      "questions": [
+        {
+          "id": "light",
+          "prompt": "What helps us see?",
+          "choices": [
+            "The lamp\u2019s light",
+            "The dark",
+            "A closed book"
+          ],
+          "answer": 0,
+          "evidence": "The lamp gives us light. Light helps us see.",
+          "hint": "Think about what a lamp gives us."
+        }
+      ],
+      "caption": "A lamp lighting an open book.",
+      "hotspots": [
+        {
+          "word": "lamp",
+          "x": 72,
+          "y": 34
+        },
+        {
+          "word": "light",
+          "x": 40,
+          "y": 56
+        }
+      ]
+    },
+    {
+      "id": "m-walk",
+      "level": "medium",
+      "title": "An evening walk",
+      "scene": "sun-path",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "reading",
+          "text": "We took a walk and watched the sun go down."
+        }
+      ],
+      "meanings": [
+        {
+          "word": "walk",
+          "sense": "walk-travel"
+        },
+        {
+          "word": "watched",
+          "sense": "watched-looked"
+        },
+        {
+          "word": "sun",
+          "sense": "sun-star"
+        },
+        {
+          "word": "down",
+          "sense": "down-sunset"
+        }
+      ],
+      "questions": [
+        {
+          "id": "watch",
+          "prompt": "What did the walkers watch?",
+          "choices": [
+            "The sun",
+            "A bus",
+            "A bird"
+          ],
+          "answer": 0,
+          "evidence": "They \u201cwatched the sun go down.\u201d",
+          "hint": "Read what comes after \u201cwatched.\u201d"
+        }
+      ],
+      "caption": "A path leading toward the setting sun.",
+      "task": "Read the sentence. Picture what the walkers saw.",
+      "hotspots": [
+        {
+          "word": "sun",
+          "x": 73,
+          "y": 27
+        },
+        {
+          "word": "walk",
+          "x": 35,
+          "y": 73
+        }
+      ]
+    },
+    {
+      "id": "m-map",
+      "level": "medium",
+      "title": "Find the pond",
+      "scene": "park-map",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "reading",
+          "text": "At the park, turn left at the pond and follow the path."
+        }
+      ],
+      "meanings": [
+        {
+          "word": "park",
+          "sense": "park-place"
+        },
+        {
+          "word": "left",
+          "sense": "left-direction"
+        },
+        {
+          "word": "pond",
+          "sense": "pond-water"
+        },
+        {
+          "word": "path",
+          "sense": "path-route"
+        }
+      ],
+      "questions": [
+        {
+          "id": "turn",
+          "prompt": "Which way should you turn at the pond?",
+          "choices": [
+            "Right",
+            "Left",
+            "Back"
+          ],
+          "answer": 1,
+          "evidence": "The instruction says, \u201cturn left at the pond.\u201d",
+          "hint": "Find the direction beside the word \u201cturn.\u201d"
+        }
+      ],
+      "caption": "An illustrated park map with a pond and a turning path.",
+      "task": "Use the words and the map to follow the instruction.",
+      "hotspots": [
+        {
+          "word": "pond",
+          "x": 70,
+          "y": 45
+        },
+        {
+          "word": "path",
+          "x": 36,
+          "y": 69
+        }
+      ]
+    },
+    {
+      "id": "m-market",
+      "level": "medium",
+      "title": "Ready for the market",
+      "scene": "market",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "reading",
+          "text": "Check the list before you buy fruit at the market."
+        }
+      ],
+      "meanings": [
+        {
+          "word": "list",
+          "sense": "list-record"
+        },
+        {
+          "word": "before",
+          "sense": "before-earlier"
+        },
+        {
+          "word": "fruit",
+          "sense": "fruit-food"
+        },
+        {
+          "word": "market",
+          "sense": "market-place"
+        }
+      ],
+      "questions": [
+        {
+          "id": "first",
+          "prompt": "What should you do first?",
+          "choices": [
+            "Buy fruit",
+            "Check the list",
+            "Leave the market"
+          ],
+          "answer": 1,
+          "evidence": "The text says to check the list \u201cbefore you buy fruit.\u201d",
+          "hint": "\u201cBefore\u201d tells you which action comes earlier."
+        }
+      ],
+      "caption": "A fruit stall beside a shopping list.",
+      "task": "Find the word that tells you the order of the actions.",
+      "hotspots": [
+        {
+          "word": "fruit",
+          "x": 42,
+          "y": 61
+        },
+        {
+          "word": "list",
+          "x": 80,
+          "y": 50
+        }
+      ]
+    },
+    {
+      "id": "h-garden",
+      "level": "hard",
+      "title": "The garden we built together",
+      "scene": "garden",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "lead",
+          "text": "The community garden began with a few borrowed tools and a patch of ground beside an old building. During the first season, some plants flourished while others struggled in the shade."
+        },
+        {
+          "type": "paragraph",
+          "id": "body",
+          "text": "The gardeners kept notes, moved a few beds, and asked neighbors what had worked in their own gardens. By the following spring, they had a better plan. There was still plenty to learn, but the shared work had already created something useful: a place where people could meet and exchange ideas."
+        }
+      ],
+      "meanings": [
+        {
+          "word": "community",
+          "sense": "community-group"
+        },
+        {
+          "word": "flourished",
+          "sense": "flourished-grew"
+        },
+        {
+          "word": "shade",
+          "sense": "shade-shelter"
+        },
+        {
+          "word": "shared",
+          "sense": "shared-together"
+        }
+      ],
+      "questions": [
+        {
+          "id": "improve",
+          "prompt": "What helped the gardeners make a better plan?",
+          "choices": [
+            "Keeping notes and asking neighbors",
+            "Ignoring the plants",
+            "Moving away"
+          ],
+          "answer": 0,
+          "evidence": "They \u201ckept notes\u201d and \u201casked neighbors what had worked.\u201d",
+          "hint": "Look for the actions before \u201cthey had a better plan.\u201d"
+        },
+        {
+          "id": "besides",
+          "prompt": "What did the garden create besides growing space?",
+          "choices": [
+            "A place to meet",
+            "A new train station",
+            "A private shop"
+          ],
+          "answer": 0,
+          "evidence": "It became \u201ca place where people could meet and exchange ideas.\u201d",
+          "hint": "Look at the final sentence."
+        }
+      ],
+      "caption": "Shared garden beds with sunny and shaded areas.",
+      "category": "Neighborhood stories",
+      "context": "A community garden is looked after by a group of people. \u201cBeds\u201d in this story are areas for growing plants, not places to sleep."
+    },
+    {
+      "id": "h-repair",
+      "level": "hard",
+      "title": "A chair with another chapter",
+      "scene": "workshop",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "lead",
+          "text": "A broken chair stood in the corner of the workshop, waiting for someone to decide whether it could be repaired. Its loose joint looked worse than it was. After examining the wood, the volunteer explained how the pieces fitted together."
+        },
+        {
+          "type": "paragraph",
+          "id": "body",
+          "text": "We worked slowly, keeping the smaller parts in a shallow tray so they would not disappear. When the chair was ready to use again, the repair was visible, but that seemed like part of its story."
+        }
+      ],
+      "meanings": [
+        {
+          "word": "joint",
+          "sense": "joint-connection"
+        },
+        {
+          "word": "volunteer",
+          "sense": "volunteer-person"
+        },
+        {
+          "word": "tray",
+          "sense": "tray-container"
+        },
+        {
+          "word": "repair",
+          "sense": "repair-fix"
+        }
+      ],
+      "questions": [
+        {
+          "id": "tray",
+          "prompt": "Why were small parts kept in a tray?",
+          "choices": [
+            "To keep them from getting lost",
+            "To paint them",
+            "To throw them away"
+          ],
+          "answer": 0,
+          "evidence": "The tray held the parts \u201cso they would not disappear.\u201d",
+          "hint": "Look for the reason after \u201cso.\u201d"
+        },
+        {
+          "id": "result",
+          "prompt": "What was the result of the repair?",
+          "choices": [
+            "The chair was usable again",
+            "The chair became new wood",
+            "The chair was hidden"
+          ],
+          "answer": 0,
+          "evidence": "The chair was \u201cready to use again.\u201d",
+          "hint": "Read the last sentence."
+        }
+      ],
+      "caption": "A wooden chair, a loose joint, and a tray of small parts.",
+      "category": "Everyday ingenuity",
+      "context": "A repair can leave visible marks while making an object useful again. A \u201cjoint\u201d is the connection between parts of the chair."
+    },
+    {
+      "id": "h-street",
+      "level": "hard",
+      "title": "One street, two photographs",
+      "scene": "street",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "lead",
+          "text": "The museum displayed two photographs of the same street, taken many years apart. At first, the differences seemed obvious: new shop signs, fewer trees, and a wider road. Then I noticed that the doorway on the corner had barely changed."
+        },
+        {
+          "type": "paragraph",
+          "id": "body",
+          "text": "A person looking out from that doorway would have watched the neighborhood become something new, one ordinary day at a time. I stayed with the photographs longer than expected, comparing details that a quick glance would have missed."
+        }
+      ],
+      "meanings": [
+        {
+          "word": "barely",
+          "sense": "barely-almostnot"
+        },
+        {
+          "word": "comparing",
+          "sense": "compared-looked"
+        },
+        {
+          "word": "details",
+          "sense": "details-small"
+        },
+        {
+          "word": "doorway",
+          "sense": "doorway-opening"
+        }
+      ],
+      "questions": [
+        {
+          "id": "same",
+          "prompt": "Which feature had changed very little?",
+          "choices": [
+            "The corner doorway",
+            "The shop signs",
+            "The road width"
+          ],
+          "answer": 0,
+          "evidence": "The doorway \u201chad barely changed.\u201d",
+          "hint": "\u201cBarely\u201d means almost not at all."
+        },
+        {
+          "id": "longer",
+          "prompt": "Why did the narrator keep looking?",
+          "choices": [
+            "To notice smaller details",
+            "To catch a train",
+            "To buy a photograph"
+          ],
+          "answer": 0,
+          "evidence": "A quick glance \u201cwould have missed\u201d some details.",
+          "hint": "Read the last sentence and think about looking closely."
+        }
+      ],
+      "caption": "Two views of a street with the same corner doorway.",
+      "category": "Looking closer",
+      "context": "The story compares two moments in the same place. \u201cBarely changed\u201d means that something stayed almost the same."
+    },
+    {
+      "id": "e-email",
+      "level": "expert",
+      "title": "Saturday book table",
+      "scene": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "from",
+          "text": "From: Oak Street Library"
+        },
+        {
+          "type": "paragraph",
+          "id": "to",
+          "text": "To: Volunteer team"
+        },
+        {
+          "type": "paragraph",
+          "id": "subject",
+          "text": "Subject: Saturday book table"
+        },
+        {
+          "type": "paragraph",
+          "id": "message",
+          "text": "Hello team, please arrive at the main room at 10:00 on Saturday. We will put books on the table before visitors arrive. Bring a drink and wear comfortable shoes."
+        },
+        {
+          "type": "paragraph",
+          "id": "reply",
+          "text": "Please reply by Friday to confirm that you can help. If you can stay for only part of the morning, tell us in your reply. Thank you for making time to support the library."
+        }
+      ],
+      "meanings": [
+        {
+          "word": "volunteer",
+          "sense": "volunteer-person"
+        },
+        {
+          "word": "arrive",
+          "sense": "arrive-reach"
+        },
+        {
+          "word": "reply",
+          "sense": "reply-answer"
+        },
+        {
+          "word": "confirm",
+          "sense": "confirm-saycertain"
+        }
+      ],
+      "questions": [
+        {
+          "id": "day",
+          "prompt": "On which day is the book table?",
+          "choices": [
+            "Friday",
+            "Saturday",
+            "Monday"
+          ],
+          "answer": 1,
+          "evidence": "The email says to arrive \u201cat 10:00 on Saturday.\u201d",
+          "hint": "The reply deadline and the event day are different."
+        },
+        {
+          "id": "replyby",
+          "prompt": "When should you reply?",
+          "choices": [
+            "By Friday",
+            "After Saturday",
+            "At 12:00"
+          ],
+          "answer": 0,
+          "evidence": "The request is, \u201cPlease reply by Friday.\u201d",
+          "hint": "Find the sentence asking for a reply."
+        }
+      ],
+      "format": "email",
+      "label": "Practice email",
+      "caption": "A simulated email. No message can be sent from this page."
+    },
+    {
+      "id": "e-guide",
+      "level": "expert",
+      "title": "Closing the reading room",
+      "scene": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "intro",
+          "text": "Staff guide: complete these steps before you leave."
+        },
+        {
+          "type": "list",
+          "id": "steps",
+          "items": [
+            "Put returned books on the trolley.",
+            "Check that the windows are closed.",
+            "Switch off the desk lamp.",
+            "Leave the key at the front desk."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "id": "exception",
+          "text": "If a window will not close, tell the duty supervisor before you leave."
+        }
+      ],
+      "meanings": [
+        {
+          "word": "returned",
+          "sense": "returned-back"
+        },
+        {
+          "word": "trolley",
+          "sense": "trolley-cart"
+        },
+        {
+          "word": "duty",
+          "sense": "duty-responsibility"
+        },
+        {
+          "word": "supervisor",
+          "sense": "supervisor-person"
+        }
+      ],
+      "questions": [
+        {
+          "id": "key",
+          "prompt": "Where should the key be left?",
+          "choices": [
+            "At the front desk",
+            "On the trolley",
+            "Beside a window"
+          ],
+          "answer": 0,
+          "evidence": "The final step says, \u201cLeave the key at the front desk.\u201d",
+          "hint": "Read the last numbered step."
+        },
+        {
+          "id": "window",
+          "prompt": "What should you do if a window will not close?",
+          "choices": [
+            "Tell the duty supervisor",
+            "Ignore it",
+            "Hide the key"
+          ],
+          "answer": 0,
+          "evidence": "The guide says to tell the duty supervisor before leaving.",
+          "hint": "The sentence beginning \u201cIf\u201d explains what to do."
+        }
+      ],
+      "format": "workplace",
+      "label": "Practice workplace guide",
+      "caption": "Fictional workplace instructions for reading practice."
+    },
+    {
+      "id": "e-schedule",
+      "level": "expert",
+      "title": "Saturday workshop schedule",
+      "scene": null,
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "intro",
+          "text": "Oak Street Library \u2014 volunteer workshop"
+        },
+        {
+          "type": "table",
+          "id": "schedule",
+          "columns": [
+            "Time",
+            "Activity",
+            "Place"
+          ],
+          "rows": [
+            [
+              "09:00",
+              "Set up the book table",
+              "Main room"
+            ],
+            [
+              "09:30",
+              "Welcome visitors",
+              "Main room"
+            ],
+            [
+              "10:15",
+              "Reading break",
+              "Quiet corner"
+            ],
+            [
+              "10:45",
+              "Pack away",
+              "Main room"
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "id": "note",
+          "text": "Arrive 10 minutes before your first activity. If you cannot attend, let the team know before Friday."
+        }
+      ],
+      "meanings": [
+        {
+          "word": "arrive",
+          "sense": "arrive-reach"
+        },
+        {
+          "word": "break",
+          "sense": "break-rest"
+        },
+        {
+          "word": "attend",
+          "sense": "attend-bethere"
+        },
+        {
+          "word": "before",
+          "sense": "before-earlier"
+        }
+      ],
+      "questions": [
+        {
+          "id": "welcome",
+          "prompt": "When does welcoming visitors begin?",
+          "choices": [
+            "09:00",
+            "09:30",
+            "10:15"
+          ],
+          "answer": 1,
+          "evidence": "The \u201cWelcome visitors\u201d row gives the time 09:30.",
+          "hint": "Read across the row for welcoming visitors."
+        },
+        {
+          "id": "where",
+          "prompt": "Where is the reading break?",
+          "choices": [
+            "Main room",
+            "Quiet corner",
+            "Front entrance"
+          ],
+          "answer": 1,
+          "evidence": "The \u201cReading break\u201d row lists \u201cQuiet corner\u201d as the place.",
+          "hint": "Find the break, then look in the Place column."
+        }
+      ],
+      "format": "schedule",
+      "label": "Practice schedule",
+      "caption": "A fictional schedule. Times are practice information, not a real event."
+    },
+    {
+      "id": "e-notice",
+      "level": "expert",
+      "title": "Moving day: access and deliveries",
+      "scene": "entrance",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "closure",
+          "text": "The front entrance will be closed on Monday morning. Please use the side entrance beside the car park."
+        },
+        {
+          "type": "paragraph",
+          "id": "path",
+          "text": "Keep the path clear and park bicycles in the marked area. The front entrance will open again at 12:00."
+        },
+        {
+          "type": "paragraph",
+          "id": "delivery",
+          "text": "Deliveries: keep the boxes light enough for one person to carry. Ask the team for help with heavier boxes."
+        }
+      ],
+      "meanings": [
+        {
+          "word": "entrance",
+          "sense": "entrance-wayin"
+        },
+        {
+          "word": "park",
+          "sense": "park-vehiclearea",
+          "occurrence": 1,
+          "label": "car park"
+        },
+        {
+          "word": "park",
+          "sense": "park-leavevehicle",
+          "occurrence": 2,
+          "label": "park bicycles"
+        },
+        {
+          "word": "light",
+          "sense": "light-weight"
+        },
+        {
+          "word": "clear",
+          "sense": "clear-unblocked"
+        }
+      ],
+      "questions": [
+        {
+          "id": "entry",
+          "prompt": "Which entrance should you use on Monday morning?",
+          "choices": [
+            "The front entrance",
+            "The side entrance",
+            "No entrance"
+          ],
+          "answer": 1,
+          "evidence": "The notice asks people to \u201cuse the side entrance.\u201d",
+          "hint": "Look for the sentence beginning \u201cPlease.\u201d"
+        },
+        {
+          "id": "light",
+          "prompt": "What does \u201clight\u201d mean in the delivery instructions?",
+          "choices": [
+            "Not heavy",
+            "Bright",
+            "Early in the morning"
+          ],
+          "answer": 0,
+          "evidence": "The boxes should be easy for one person to carry.",
+          "hint": "The next sentence mentions heavier boxes."
+        }
+      ],
+      "format": "notice",
+      "label": "Practice notice",
+      "caption": "Fictional access and delivery information for reading practice."
+    }
+  ]
+}

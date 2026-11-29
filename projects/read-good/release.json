@@ -1,20 +1,42 @@
 {
-  "release": "read-good-four-level-human-preview-v0.3.0",
+  "release": "read-good-literacy-pilot-v0.4.0",
   "source_repository": "uberbestest/Reading-Practice-MVP",
-  "source_commit": "2cfb73c6dd8178b234f899b66ecd768e74df16d9",
+  "source_commit": "e75f7893ff805dd35cf25b436c73e2467c4e23fa",
   "original_mvp_commit": "e160cee6c8149d832598f30cb84d184899e0aa13",
   "format": "Single HTML file with inline JavaScript, CSS and font; no external runtime assets",
-  "html_sha256": "3efbf9b4268bcfe05ffb5e4f8a0bdff4f3faa58faa52b6f5ed3794df3d9031fe",
-  "source_js_sha256": "dda92b45d953504746301f76aa000bba1f27cd2d83bfe1a470999f0745f771f6",
-  "source_css_sha256": "69b469942f973d3d3902c76fe08e1edc0d1fb5dd6cd4e4d28311fae6b4d18f69",
+  "html_sha256": "5680e6d4a5c93436155de52f042131aedb4452b652b14aca67f8e21613e9bf9d",
+  "source_js_sha256": "131baf07881b3d36a8c68f2e2ae907965f308ad17a98d487299d867e60e9fa9b",
+  "source_css_sha256": "b2f6842a3fcb1a1928cec4e0bd7400f5a52b306f3c23441106bd21c6885484b2",
   "font_sha256": "29e3890496844a9ea81975c52771c587c872b4eb317026422d1995b88d21b57d",
   "counts": {
-    "beginner": 500,
-    "medium": 20,
-    "hard": 16,
-    "expert": 8
+    "beginner": 3,
+    "medium": 3,
+    "hard": 3,
+    "expert": 4
   },
   "levels": {
+    "beginner": {
+      "name": "Beginner",
+      "count": 3,
+      "unit": "sentence"
+    },
+    "medium": {
+      "name": "Medium",
+      "count": 3,
+      "unit": "sentence"
+    },
+    "hard": {
+      "name": "Hard",
+      "count": 3,
+      "unit": "passage"
+    },
+    "expert": {
+      "name": "Expert",
+      "count": 4,
+      "unit": "document"
+    }
+  },
+  "practice_library": {
     "beginner": {
       "name": "Beginner",
       "count": 500,
@@ -36,12 +58,44 @@
       "unit": "paragraph"
     }
   },
+  "review_files_sha256": {
+    "content-review.html": "a7d99c8ebbf5a5a43761c13695d9f7c501555a3f5aab599082ae62cc73d4d75d",
+    "pilot-content.json": "0ea778418207698e5ec86085cfbe1e89daa020e0a306c8b2466cea8f08acc02b",
+    "local-meanings.json": "0b43127d8195490d75ebc97bec07cbb63741a9156cba63b5f71c87bf6607873d",
+    "reading-collections.json": "3d5fc9226101f47f376795b18f1c02b526376158ebb6d776b24b618072c8ff64",
+    "practice-library.json": "c6470336b483530ae6d3269f801cf81b8da8b6568502377ee2086280551c2614"
+  },
+  "content_review": "13 authored representative samples; original local definitions and optional questions; independent literacy review pending",
   "human_testing": "Not yet recorded in this release",
   "microphone": "Optional; requires explicit on-device browser availability; no remote fallback",
   "source_review_checks": {
-    "unit": 7,
-    "browser": 41,
-    "axe_scans": 34
+    "status": "PASS",
+    "unit_checks": 23,
+    "browser_checks": 53,
+    "axe_scans": 118,
+    "axe_violations": 0,
+    "viewports": [
+      320,
+      390,
+      820,
+      1440
+    ],
+    "guided_samples": 13,
+    "local_senses": 47,
+    "bindings": 50,
+    "optional_questions": 20,
+    "retained_library_items": 544,
+    "speech_success_paths": "Browser contract doubles; real audible output and processing require device review",
+    "scope": "Same-author implementation checks; independent content and human literacy review pending",
+    "commands": [
+      "npm run test:unit",
+      "npm run test:browser",
+      "npm run build"
+    ],
+    "logs": [
+      "unit-final.txt",
+      "browser-final.txt"
+    ]
   },
   "source_review_boundary": "Same-author source checks; real audible output, on-device processing and assistive technology require device review"
 }

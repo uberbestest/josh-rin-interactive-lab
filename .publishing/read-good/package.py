@@ -32,9 +32,12 @@ page = page.replace('<div id="root"></div>', '<div id="root"></div>\n    <noscri
 assert not re.search(r'(?:src|href)="/(?:assets|fonts)/', page)
 (out / 'index.html').write_text(page)
 (out / 'OFL.txt').write_bytes((dist / 'fonts/OFL.txt').read_bytes())
+review_files = ['content-review.html','pilot-content.json','local-meanings.json','reading-collections.json','practice-library.json']
+for name in review_files:
+    (out / name).write_bytes((dist / name).read_bytes())
 sha = lambda data: hashlib.sha256(data).hexdigest()
 release = {
-    'release': 'read-good-four-level-human-preview-v0.3.0',
+    'release': 'read-good-literacy-pilot-v0.4.0',
     'source_repository': 'uberbestest/Reading-Practice-MVP',
     'source_commit': args.source_commit,
     'original_mvp_commit': 'e160cee6c8149d832598f30cb84d184899e0aa13',
@@ -45,6 +48,9 @@ release = {
     'font_sha256': sha(font),
     'counts': {key: value['count'] for key, value in json.loads((dist / 'reading-collections.json').read_text()).items()},
     'levels': json.loads((dist / 'reading-collections.json').read_text()),
+    'practice_library': json.loads((dist / 'practice-library.json').read_text()),
+    'review_files_sha256': {name: sha((out / name).read_bytes()) for name in review_files},
+    'content_review': '13 authored representative samples; original local definitions and optional questions; independent literacy review pending',
     'human_testing': 'Not yet recorded in this release',
     'microphone': 'Optional; requires explicit on-device browser availability; no remote fallback',
     'source_review_checks': json.loads(args.checks.read_text()) if args.checks else None,

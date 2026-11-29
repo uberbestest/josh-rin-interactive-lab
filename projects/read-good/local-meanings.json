@@ -1,0 +1,273 @@
+{
+  "version": "0.4.0",
+  "status": "Original, author-checked draft definitions; independent review pending",
+  "scope": "Only the explicit sample bindings are supported. No global dictionary fallback.",
+  "senses": {
+    "cat-animal": {
+      "word": "cat",
+      "definition": "A small animal with soft fur, whiskers, and a tail.",
+      "example": "The cat sleeps on the mat.",
+      "illustration": "cat"
+    },
+    "sit-rest": {
+      "word": "sit",
+      "definition": "To rest with your body supported by a seat or the ground.",
+      "example": "I sit on the grass.",
+      "illustration": "cat"
+    },
+    "can-able": {
+      "word": "can",
+      "definition": "To be able to do something.",
+      "example": "I can open the book."
+    },
+    "ball-toy": {
+      "word": "ball",
+      "definition": "A round object used for throwing, rolling, or playing.",
+      "example": "We roll the ball across the grass.",
+      "illustration": "ball"
+    },
+    "red-color": {
+      "word": "red",
+      "definition": "The color of a ripe strawberry.",
+      "example": "She has a red bag.",
+      "illustration": "ball"
+    },
+    "see-look": {
+      "word": "see",
+      "definition": "To notice something with your eyes.",
+      "example": "I can see a bird in the tree."
+    },
+    "lamp-object": {
+      "word": "lamp",
+      "definition": "A thing that makes light so you can see.",
+      "example": "I turn on the lamp to read.",
+      "illustration": "lamp"
+    },
+    "light-brightness": {
+      "word": "light",
+      "definition": "Brightness that helps us see things.",
+      "example": "The lamp gives enough light to read.",
+      "illustration": "lamp"
+    },
+    "gives-provides": {
+      "word": "gives",
+      "definition": "Lets someone have something.",
+      "example": "The tree gives us shade."
+    },
+    "walk-travel": {
+      "word": "walk",
+      "definition": "A trip made by moving on foot.",
+      "example": "We take a walk along the path.",
+      "illustration": "sun-path"
+    },
+    "watched-looked": {
+      "word": "watched",
+      "definition": "Looked at something for a little while.",
+      "example": "We watched the birds fly away."
+    },
+    "down-sunset": {
+      "word": "down",
+      "definition": "Toward a lower place. Here, the sun is moving toward the horizon.",
+      "example": "The sun goes down in the evening.",
+      "illustration": "sun-path"
+    },
+    "sun-star": {
+      "word": "sun",
+      "definition": "The star that gives Earth daylight and warmth.",
+      "example": "The sun is low in the sky.",
+      "illustration": "sun-path"
+    },
+    "park-place": {
+      "word": "park",
+      "definition": "An open place with grass or trees where people can spend time outside.",
+      "example": "We sit under a tree in the park.",
+      "illustration": "park-map"
+    },
+    "left-direction": {
+      "word": "left",
+      "definition": "The direction on the side of your left hand.",
+      "example": "Turn left at the gate.",
+      "illustration": "park-map"
+    },
+    "pond-water": {
+      "word": "pond",
+      "definition": "A small area of still water.",
+      "example": "The ducks swim in the pond.",
+      "illustration": "park-map"
+    },
+    "path-route": {
+      "word": "path",
+      "definition": "A narrow way for people to walk along.",
+      "example": "The path goes around the pond.",
+      "illustration": "park-map"
+    },
+    "list-record": {
+      "word": "list",
+      "definition": "Things written one after another so you can remember them.",
+      "example": "My list says apples, bread, and milk.",
+      "illustration": "market"
+    },
+    "market-place": {
+      "word": "market",
+      "definition": "A place where people sell things, often at several stalls.",
+      "example": "We buy fruit at the market.",
+      "illustration": "market"
+    },
+    "before-earlier": {
+      "word": "before",
+      "definition": "Earlier than something else.",
+      "example": "Check the list before you leave."
+    },
+    "fruit-food": {
+      "word": "fruit",
+      "definition": "Food such as apples, oranges, and bananas that grows on plants.",
+      "example": "I put some fruit in my bag.",
+      "illustration": "market"
+    },
+    "community-group": {
+      "word": "community",
+      "definition": "People who share a place or an interest.",
+      "example": "Our community looks after the garden.",
+      "illustration": "garden"
+    },
+    "flourished-grew": {
+      "word": "flourished",
+      "definition": "Grew well and became healthy or strong.",
+      "example": "The plants flourished in the sunny bed.",
+      "illustration": "garden"
+    },
+    "shade-shelter": {
+      "word": "shade",
+      "definition": "A place where direct sunlight is blocked.",
+      "example": "The bench is in the shade of a tree.",
+      "illustration": "garden"
+    },
+    "shared-together": {
+      "word": "shared",
+      "definition": "Used or done together with other people.",
+      "example": "The neighbors shared the work."
+    },
+    "joint-connection": {
+      "word": "joint",
+      "definition": "The place where two parts are joined together.",
+      "example": "The chair has a loose joint.",
+      "illustration": "workshop"
+    },
+    "tray-container": {
+      "word": "tray",
+      "definition": "A flat container with raised edges for holding or carrying things.",
+      "example": "We keep the small screws in a tray.",
+      "illustration": "workshop"
+    },
+    "repair-fix": {
+      "word": "repair",
+      "definition": "Work done to make something usable again.",
+      "example": "After the repair, the chair can be used again.",
+      "illustration": "workshop"
+    },
+    "volunteer-person": {
+      "word": "volunteer",
+      "definition": "A person who chooses to help without being paid for that work.",
+      "example": "A volunteer showed us how to fix the chair."
+    },
+    "barely-almostnot": {
+      "word": "barely",
+      "definition": "Only a little, or almost not at all.",
+      "example": "The doorway had barely changed."
+    },
+    "compared-looked": {
+      "word": "comparing",
+      "definition": "Looking at things to notice what is the same and what is different.",
+      "example": "We are comparing two photographs.",
+      "illustration": "street"
+    },
+    "details-small": {
+      "word": "details",
+      "definition": "The smaller parts of something that you notice when you look closely.",
+      "example": "I noticed new details in the old picture.",
+      "illustration": "street"
+    },
+    "doorway-opening": {
+      "word": "doorway",
+      "definition": "The opening where a door is fitted.",
+      "example": "She stood in the doorway.",
+      "illustration": "street"
+    },
+    "confirm-saycertain": {
+      "word": "confirm",
+      "definition": "To say that a plan or piece of information is correct or definite.",
+      "example": "Please confirm that you can help on Saturday."
+    },
+    "reply-answer": {
+      "word": "reply",
+      "definition": "To answer a message or a question.",
+      "example": "Please reply to the email by Friday."
+    },
+    "returned-back": {
+      "word": "returned",
+      "definition": "Brought back after being taken or borrowed.",
+      "example": "Put the returned books on the trolley."
+    },
+    "trolley-cart": {
+      "word": "trolley",
+      "definition": "A cart with wheels used to move things.",
+      "example": "We move the books on a trolley.",
+      "illustration": "workshop"
+    },
+    "supervisor-person": {
+      "word": "supervisor",
+      "definition": "A person responsible for guiding and checking work.",
+      "example": "Tell the supervisor about the broken window."
+    },
+    "duty-responsibility": {
+      "word": "duty",
+      "definition": "Here, duty describes the supervisor responsible for the work at that time.",
+      "example": "The duty supervisor is the person in charge now."
+    },
+    "arrive-reach": {
+      "word": "arrive",
+      "definition": "To reach a place.",
+      "example": "Please arrive before the workshop begins."
+    },
+    "break-rest": {
+      "word": "break",
+      "definition": "A short time when you stop an activity to rest.",
+      "example": "We take a reading break at 10:15."
+    },
+    "attend-bethere": {
+      "word": "attend",
+      "definition": "To go to an event or be present at it.",
+      "example": "I can attend the morning workshop."
+    },
+    "entrance-wayin": {
+      "word": "entrance",
+      "definition": "A place where you can go into a building.",
+      "example": "Use the side entrance.",
+      "illustration": "entrance"
+    },
+    "park-vehiclearea": {
+      "word": "park",
+      "definition": "In \u201ccar park,\u201d an area where cars can be left.",
+      "example": "The side door is beside the car park.",
+      "illustration": "entrance"
+    },
+    "park-leavevehicle": {
+      "word": "park",
+      "definition": "To leave a vehicle in a place for a while.",
+      "example": "Park your bicycle in the marked area.",
+      "illustration": "entrance"
+    },
+    "light-weight": {
+      "word": "light",
+      "definition": "Not heavy, so it is easier to lift or carry.",
+      "example": "Keep the box light enough to carry.",
+      "illustration": "boxes"
+    },
+    "clear-unblocked": {
+      "word": "clear",
+      "definition": "Free from things that would block the way.",
+      "example": "Keep the path clear.",
+      "illustration": "entrance"
+    }
+  }
+}

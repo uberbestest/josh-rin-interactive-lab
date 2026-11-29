@@ -1,0 +1,22 @@
+{
+  "beginner": {
+    "name": "Beginner",
+    "count": 3,
+    "unit": "sentence"
+  },
+  "medium": {
+    "name": "Medium",
+    "count": 3,
+    "unit": "sentence"
+  },
+  "hard": {
+    "name": "Hard",
+    "count": 3,
+    "unit": "passage"
+  },
+  "expert": {
+    "name": "Expert",
+    "count": 4,
+    "unit": "document"
+  }
+}

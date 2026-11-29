@@ -1,69 +1,24 @@
-# Read Good — four-level human preview
+# Read Good — literacy pilot v0.4.0
 
-[Practice reading](index.html) · [Human testing guide and limits](method.html) · [Blank testing sheet](testing-notes.txt)
+Open `index.html`, or use the lab project card. The app is a standalone HTML document with inline JS, CSS, font, original SVG illustration and authored content; it requires no runtime network requests. `method.html` is the human testing guide. `content-review.html` and its two downloadable JSON files make all sample text, sense bindings, definitions, examples, questions and evidence independently reviewable. `comparison.html` shows v0.3.0 against v0.4.0 at 1440px; phone/tablet views are linked in the guide.
 
-**Published for human testing, not validated learning outcomes.**
+The pilot covers three Beginner storybook pages, three Medium activity-book pages, three Hard magazine stories and four Expert practical documents. It has 47 local senses, 50 bindings and 20 optional questions. Meanings are context-bound, sometimes occurrence-specific; there is no fallback dictionary. Unsupported words state the coverage limit. The original library is retained separately (500/20/16/8 items) without implied support coverage. Draft independent literacy review is pending; no validated grades, curriculum or outcomes are claimed.
 
-Read Good is a local-first reading tool: one interactive sentence or paragraph, word and
-whole-text playback, four distinct reading presentations, adjustable text,
-speech speed and contrast, and optional on-device recognition. No microphone
-success is needed to continue. The interface has no age-specific learner paths.
+Optional support never gates Next. Only per-level sizes, speech speed and contrast persist. No answers, selected words, recordings or attempts are stored. Playback accepts only localService English voices. Optional recognition requires explicit on-device availability and processLocally, with no remote fallback or language-pack install. Real audible output, assistive technology and actual browser/OS processing require device review.
 
-`index.html` is a standalone export with the reviewed production JavaScript,
-CSS and variable font embedded. It requires no external runtime assets or model
-service. The only saved data are reading preferences in browser localStorage.
-Ordinary static hosting is separate from application data collection.
+## Reproduce
 
-## Lineage and reproduction
+From a tested Reading-Practice-MVP checkout, run `npm ci`, `npm test`, `npm run build`. Then run:
 
-- Reading repository: `uberbestest/Reading-Practice-MVP`.
-- Original MVP: `e160cee6c8149d832598f30cb84d184899e0aa13`.
-- Retained four-level source review: `2cfb73c6dd8178b234f899b66ecd768e74df16d9`.
-- The review branch remains separate from the original repository's main branch.
-- `release.json` records the HTML, production JS/CSS and font SHA-256 values.
-- `.publishing/read-good/package.py` exports a supplied reviewed Vite `dist/`.
-  It inlines assets, adds release metadata and a no-JavaScript fallback, and
-  preserves the app implementation. The matching editable source and build instructions are retained in the
-  four-level review package. The published HTML contains the full client bundle.
-
-Re-export after building the matching source:
-
-```sh
-python .publishing/read-good/package.py --dist /path/to/reading/dist --source-commit FULL_REVIEW_SHA
+```
+python3 .publishing/read-good/package.py --dist /path/to/reading/dist --source-commit FULL_REVIEW_SHA --checks /path/to/source-checks.json
+python3 .publishing/read-good/verify.py --output-dir /tmp/read-good-local --axe-path /path/to/axe.min.js
 ```
 
-## Evidence boundaries
-
-The source review passed 7 unit checks and 41 browser checks, with zero findings
-across 34 axe scans. These are same-author implementation checks. Successful
-speech paths use browser API doubles; native local English synthesis and local
-recognition were unavailable in that environment. Device audio, screen readers,
-learner usability and actual on-device processing need human review.
-
-Beginner has large storybook print and the 500 original short sentences. Medium
-has moderate blue-page type and the 20 former Intermediate sentences. Hard
-preserves the prior style and 16 former Mastery sentences. Expert uses ordinary
-system text and eight original paragraphs of 76–82 words. The three later
-collections are starter material, not validated reading grades or a full course.
-Text sizes are stored per level; speed and contrast are shared. All levels are
-freely selectable without age routing or microphone completion requirements.
-No human testing results are claimed in this release.
-
-The lab publication check is `.publishing/read-good/verify.py`. It exercises the
-actual standalone page, gallery link, local font and zero external runtime
-requests at 320, 390, 820 and 1440 pixels, plus all four presentations, their descending
-size progression, normal Expert paragraph text, accessibility and privacy gates.
-The published `verification.json` is the local receipt. The release workflow
-retains separate local and live receipts as its artifacts; each names its scope.
+The package script embeds exact source resources and records hashes/provenance in `release.json`; it copies the independent review artifacts as separate files. The verify harness exercises all 13 readings, four viewport widths, meanings, optional wrong-answer continuation, semantic schedule/time selection, preferences, contrast, keyboard, local recognition gate, offline reading, gallery links and content review. CI additionally matches live file hashes to the exact checkout and operates the deployed page. These are same-lab checks, not independent human review.
 
 ## Rollback
 
-Revert the lab commit that introduces the four-level update to recover the
-previous human preview.
-The original reading repository is not merged or modified by lab publication.
-The lab baseline before the four-level update is
-`bb458af1422b566e1da8116c6048fef57709f2c7`.
-
-Font: Nunito Sans, SIL Open Font License (`OFL.txt`). Third-party React notices
-are in `THIRD-PARTY-NOTICES.txt`. No new open-source license is selected for the
-original application merely by making this preview available.
+Prior lab commit: `5e176fc7f5c6d89345b20dc437375297de0f5e08`.
+Prior source: `2cfb73c6dd8178b234f899b66ecd768e74df16d9`.
+Recover by reverting the literacy publication commit and pushing the revert, preserving shared history. Full source/lab baseline bundles and the previous HTML are retained in `/workspace/read-good-literacy-delivery/baseline/`. The reading main branch and inaccessible Windows checkout were not modified. Current source stays on `design/read-good-literacy-pilot`.

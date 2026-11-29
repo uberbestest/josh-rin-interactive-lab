@@ -4,20 +4,22 @@
 
 [Browse the gallery](index.html)
 
-## Read Good — four-level human preview (November 29, 2026)
+## Read Good — literacy pilot (November 29, 2026)
 
-**[Open the reading page](projects/read-good/index.html)** · [Human testing guide and limits](projects/read-good/method.html) · [Release provenance](projects/read-good/release.json)
+**[Open the reading page](projects/read-good/index.html)** · [Testing guide](projects/read-good/method.html) · [Content review](projects/read-good/content-review.html) · [Before/after](projects/read-good/comparison.html)
 
-The Phase 1 reading practice preview is a self-contained HTML page with interactive
-words, whole-sentence playback, optional on-device recognition, adjustable text,
-speed and contrast, and freely selectable Beginner, Medium, Hard and Expert collections.
-Beginner is larger and more playful; Medium is calmer; Hard retains its previous
-scale; Expert uses normal system text and eight full paragraphs. Medium, Hard and
-Expert are starter sets. Text size is saved per level. Reading continues without audio or a
-microphone. No analytics, accounts, remote runtime assets or saved recordings.
-Automated implementation checks are separate from human usability testing; no
-human testing results or learning outcomes are claimed. This publishes the lab
-preview without merging the original reading repository's review branch.
+The self-contained HTML now has four structural reading environments: illustrated
+storybook, illustrated activity book with vocabulary, magazine with context, and
+realistic fictional email/workplace guide/schedule/notice. The 13-sample pilot has
+47 original local sense records, 50 context bindings and 20 optional comprehension
+questions. Meaning audio and examples use the same local-only voice adapter as
+reading playback. Answers never gate reading and are not stored.
+
+The original 544-item practice bank remains separately available. Accessibility,
+audio controls, adjustable text/speed/contrast and optional on-device recognition
+are preserved. No accounts, AI, analytics or remote runtime dependencies. Independent
+literacy review, device speech and learner tests remain open. This publishes the
+lab preview without merging the reading repository's main branch.
 
 ## Agent evaluations, live API research, and Castle preview — November 23, 2026
 

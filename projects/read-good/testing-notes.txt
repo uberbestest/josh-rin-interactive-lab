@@ -1,31 +1,30 @@
-READ GOOD — FOUR-LEVEL HUMAN TESTING NOTES
+READ GOOD — LITERACY PILOT HUMAN TESTING NOTES
 
 Date:
-Browser and version:
-Operating system:
-Phone / tablet / desktop, approximate screen size:
-Input: touch / mouse / keyboard / screen reader:
+Browser/version and operating system:
+Phone/tablet/desktop and approximate screen size:
+Touch / mouse / keyboard / screen reader:
 
 First impression: what did you try without instructions?
-
-See it: reading comfort, word spacing, punctuation, text size:
-Hear it: local voice available? clarity, speed, selected word, sentence playback:
-Try it: could you practice and move on without a microphone?
-Controls: Say word, Next sentence, Read sentence, Read aloud:
-Beginner: larger type, bright style, and control comfort:
-Medium: size and reading-page comfort:
-Hard: does the existing presentation still feel right?
-Expert: paragraph readability, plain layout, and word navigation:
-Options: independent text sizes, shared speed and contrast:
-Keyboard / screen reader / zoom observations, if used:
-Optional microphone behavior, only where offered:
+Reading comfort, spacing, punctuation, size:
+Word selection and local speech clarity/speed:
+Could you continue without sound or microphone?
+Beginner storybook and picture hotspots:
+Medium activities and vocabulary:
+Hard magazine stories and context note:
+Expert email / checklist / schedule / notice:
+Meaning: sample, selected word/occurrence, definition accuracy, example, picture:
+Could you hear definitions and examples, stop them and switch words?
+Comprehension: clear question? useful hint/evidence? could you skip or move on?
+Text sizes / high contrast / keyboard / zoom / reduced motion:
+Optional microphone behavior, only if offered:
 
 Issue:
-Action and sentence/level:
-Expected behavior:
-Observed behavior:
-Can you continue practicing?
+Sample/level and action:
+Expected:
+Observed:
+Can you continue?
 
 What would make this easier or more inviting?
 
-This is a blank local testing sheet. The reading page does not collect it.
+This is a blank local sheet. The reading page does not collect it or save answers.
