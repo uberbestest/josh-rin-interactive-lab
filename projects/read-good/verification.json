@@ -1,21 +1,23 @@
 {
   "status": "PASS",
-  "timestamp_utc": "2026-11-29T21:29:55.151354+00:00",
+  "timestamp_utc": "2026-11-29T22:53:57.887572+00:00",
   "scope": "Same-lab standalone-HTML publication checks; no human test outcomes or independent device-speech validation",
   "revision": "local-candidate",
-  "source_review_commit": "e75f7893ff805dd35cf25b436c73e2467c4e23fa",
-  "html_sha256": "5680e6d4a5c93436155de52f042131aedb4452b652b14aca67f8e21613e9bf9d",
+  "source_review_commit": "a4d41a704be807796ff1dcae3d8708f816a94190",
+  "html_sha256": "cf39b6cd6bfe3fe24cd70b4a9fddb4c09edd98d7e06fed791af47922364973af",
   "base_url": "local HTTP",
   "checks": [
     "320px: all 13 guided samples, four distinct structures, context meanings, optional wrong-answer continuation, table times, large controls, enlarged/high-contrast support panels, keyboard, microphone-free and offline continuation",
     "390px: all 13 guided samples, four distinct structures, context meanings, optional wrong-answer continuation, table times, large controls, enlarged/high-contrast support panels, keyboard, microphone-free and offline continuation",
     "820px: all 13 guided samples, four distinct structures, context meanings, optional wrong-answer continuation, table times, large controls, enlarged/high-contrast support panels, keyboard, microphone-free and offline continuation",
     "1440px: all 13 guided samples, four distinct structures, context meanings, optional wrong-answer continuation, table times, large controls, enlarged/high-contrast support panels, keyboard, microphone-free and offline continuation",
+    "Reference storybook: integrated local meaning, Back, header settings/help focus, all three illustrations decode offline from embedded WebP with no image service",
+    "File URL navigation blocked by managed browser policy; local HTTP and offline continuation remain verified",
     "Remote-only recognition stays disabled; no constructor or microphone start; Next remains available",
     "Both gallery entry points, thumbnail, testing guide, independent content-review page, before/after comparison and 14 existing instrument filters work",
     "No-JavaScript fallback remains readable"
   ],
-  "axe_scans": 85,
+  "axe_scans": 88,
   "axe_violations": 0,
   "javascript_errors": [],
   "failed_http_responses": [],
@@ -38,7 +40,12 @@
     "medium-1440.png",
     "hard-1440.png",
     "expert-1440.png",
+    "storybook-reference-1672.png",
     "gallery-project.png"
   ],
-  "human_test_results": "Not recorded"
+  "human_test_results": "Not recorded",
+  "file_url_check": {
+    "status": "blocked_by_browser_policy",
+    "reason": "Managed Chromium blocks file URL navigation; local HTTP and offline continuation are verified separately"
+  }
 }

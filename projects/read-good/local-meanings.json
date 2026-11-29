@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "Original, author-checked draft definitions; independent review pending",
   "scope": "Only the explicit sample bindings are supported. No global dictionary fallback.",
   "senses": {
@@ -39,8 +39,8 @@
     },
     "lamp-object": {
       "word": "lamp",
-      "definition": "A thing that makes light so you can see.",
-      "example": "I turn on the lamp to read.",
+      "definition": "A light that helps you see.",
+      "example": "The lamp is on.",
       "illustration": "lamp"
     },
     "light-brightness": {

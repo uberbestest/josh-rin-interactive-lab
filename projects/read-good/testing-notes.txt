@@ -1,4 +1,4 @@
-READ GOOD — LITERACY PILOT HUMAN TESTING NOTES
+READ GOOD — ILLUSTRATED STORYBOOK HUMAN TESTING NOTES
 
 Date:
 Browser/version and operating system:
@@ -9,13 +9,14 @@ First impression: what did you try without instructions?
 Reading comfort, spacing, punctuation, size:
 Word selection and local speech clarity/speed:
 Could you continue without sound or microphone?
-Beginner storybook and picture hotspots:
+Beginner storybook: illustration quality, readable print, facing-page meaning, picture hotspots, Back/Next:
 Medium activities and vocabulary:
 Hard magazine stories and context note:
 Expert email / checklist / schedule / notice:
 Meaning: sample, selected word/occurrence, definition accuracy, example, picture:
 Could you hear definitions and examples, stop them and switch words?
 Comprehension: clear question? useful hint/evidence? could you skip or move on?
+Header: text size, sentence audio, settings and optional help:
 Text sizes / high contrast / keyboard / zoom / reduced motion:
 Optional microphone behavior, only if offered:
 

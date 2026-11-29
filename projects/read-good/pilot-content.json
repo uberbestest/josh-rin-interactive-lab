@@ -1,120 +1,12 @@
 {
-  "version": "0.4.0",
+  "version": "0.5.0",
   "status": "Representative authored pilot; independent literacy review pending",
   "fictionalDocuments": true,
   "samples": [
     {
-      "id": "b-cat",
-      "level": "beginner",
-      "title": "A quiet moment",
-      "scene": "cat",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "id": "story",
-          "text": "The cat can sit."
-        }
-      ],
-      "meanings": [
-        {
-          "word": "cat",
-          "sense": "cat-animal"
-        },
-        {
-          "word": "sit",
-          "sense": "sit-rest"
-        },
-        {
-          "word": "can",
-          "sense": "can-able"
-        }
-      ],
-      "questions": [
-        {
-          "id": "animal",
-          "prompt": "Which animal can sit?",
-          "choices": [
-            "The cat",
-            "The dog",
-            "The bird"
-          ],
-          "answer": 0,
-          "evidence": "The text says, \u201cThe cat can sit.\u201d",
-          "hint": "Look for the animal named in the sentence."
-        }
-      ],
-      "caption": "A cat sitting on a woven mat.",
-      "hotspots": [
-        {
-          "word": "cat",
-          "x": 50,
-          "y": 49
-        },
-        {
-          "word": "sit",
-          "x": 69,
-          "y": 82
-        }
-      ]
-    },
-    {
-      "id": "b-ball",
-      "level": "beginner",
-      "title": "Something bright",
-      "scene": "ball",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "id": "story",
-          "text": "I see a red ball."
-        }
-      ],
-      "meanings": [
-        {
-          "word": "ball",
-          "sense": "ball-toy"
-        },
-        {
-          "word": "red",
-          "sense": "red-color"
-        },
-        {
-          "word": "see",
-          "sense": "see-look"
-        }
-      ],
-      "questions": [
-        {
-          "id": "color",
-          "prompt": "What color is the ball?",
-          "choices": [
-            "Blue",
-            "Red",
-            "Green"
-          ],
-          "answer": 1,
-          "evidence": "The sentence calls it \u201ca red ball.\u201d",
-          "hint": "Look at the word just before \u201cball.\u201d"
-        }
-      ],
-      "caption": "A red ball on the grass.",
-      "hotspots": [
-        {
-          "word": "ball",
-          "x": 52,
-          "y": 58
-        },
-        {
-          "word": "red",
-          "x": 68,
-          "y": 33
-        }
-      ]
-    },
-    {
       "id": "b-lamp",
       "level": "beginner",
-      "title": "A little light",
+      "title": "A Little Light",
       "scene": "lamp",
       "blocks": [
         {
@@ -151,17 +43,125 @@
           "hint": "Think about what a lamp gives us."
         }
       ],
-      "caption": "A lamp lighting an open book.",
+      "caption": "A lamp lights an open book beside a duck and a sleeping cat.",
       "hotspots": [
         {
           "word": "lamp",
-          "x": 72,
-          "y": 34
+          "x": 78,
+          "y": 22
         },
         {
           "word": "light",
-          "x": 40,
-          "y": 56
+          "x": 54,
+          "y": 49
+        }
+      ]
+    },
+    {
+      "id": "b-cat",
+      "level": "beginner",
+      "title": "A Quiet Moment",
+      "scene": "cat",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "story",
+          "text": "The cat can sit."
+        }
+      ],
+      "meanings": [
+        {
+          "word": "cat",
+          "sense": "cat-animal"
+        },
+        {
+          "word": "sit",
+          "sense": "sit-rest"
+        },
+        {
+          "word": "can",
+          "sense": "can-able"
+        }
+      ],
+      "questions": [
+        {
+          "id": "animal",
+          "prompt": "Which animal can sit?",
+          "choices": [
+            "The cat",
+            "The dog",
+            "The bird"
+          ],
+          "answer": 0,
+          "evidence": "The text says, \u201cThe cat can sit.\u201d",
+          "hint": "Look for the animal named in the sentence."
+        }
+      ],
+      "caption": "The cat sits on a woven mat beside a duck reading a book.",
+      "hotspots": [
+        {
+          "word": "cat",
+          "x": 74,
+          "y": 50
+        },
+        {
+          "word": "sit",
+          "x": 73,
+          "y": 84
+        }
+      ]
+    },
+    {
+      "id": "b-ball",
+      "level": "beginner",
+      "title": "Something Bright",
+      "scene": "ball",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "id": "story",
+          "text": "I see a red ball."
+        }
+      ],
+      "meanings": [
+        {
+          "word": "ball",
+          "sense": "ball-toy"
+        },
+        {
+          "word": "red",
+          "sense": "red-color"
+        },
+        {
+          "word": "see",
+          "sense": "see-look"
+        }
+      ],
+      "questions": [
+        {
+          "id": "color",
+          "prompt": "What color is the ball?",
+          "choices": [
+            "Blue",
+            "Red",
+            "Green"
+          ],
+          "answer": 1,
+          "evidence": "The sentence calls it \u201ca red ball.\u201d",
+          "hint": "Look at the word just before \u201cball.\u201d"
+        }
+      ],
+      "caption": "A duck and a cat look at a red ball in the garden.",
+      "hotspots": [
+        {
+          "word": "ball",
+          "x": 75,
+          "y": 71
+        },
+        {
+          "word": "red",
+          "x": 80,
+          "y": 55
         }
       ]
     },

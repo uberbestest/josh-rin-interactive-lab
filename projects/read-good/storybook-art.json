@@ -1,0 +1,56 @@
+{
+  "version": "0.5.0",
+  "provenance": "Static illustrations generated with OpenAI image generation from the user-provided visual direction; optimized as local WebP assets.",
+  "runtime": "All imagery is bundled locally; no generation, AI service or image requests at runtime in the standalone HTML.",
+  "review": "Illustration and literacy suitability remain open for human review. The duck and cat are silent story characters, not interactive companions.",
+  "assets": [
+    {
+      "file": "ball.webp",
+      "bytes": 392112,
+      "sha256": "8c513c3a2d2fd245bc6a377027cfec1c8edf0d16dd8001a748c4f03574b241ed",
+      "use": "b-ball story scene"
+    },
+    {
+      "file": "book.webp",
+      "bytes": 151110,
+      "sha256": "4864210616b3c764334e3b2b146763c768ff2d5ca51688d0dd458888c86dbcf3",
+      "use": "decorative open-book frame"
+    },
+    {
+      "file": "cat.webp",
+      "bytes": 296744,
+      "sha256": "3cf1caa3f278c13915088cfec4f223ac4bf103f49071fed97da1e6aafc0f6649",
+      "use": "b-cat story scene"
+    },
+    {
+      "file": "lamp.webp",
+      "bytes": 277538,
+      "sha256": "a550d3fb5429a20c92238e66eef4027d0dddc13864d48a8a6b0412f8bedf5969",
+      "use": "b-lamp story scene"
+    },
+    {
+      "file": "meaning-ball.webp",
+      "bytes": 13844,
+      "sha256": "38942e04fbc96670cf8881333f0200509be59c1ef7832c251943ee4bc76f95a7",
+      "use": "local word meaning illustration"
+    },
+    {
+      "file": "meaning-cat.webp",
+      "bytes": 25820,
+      "sha256": "9885b3a16485d8d9ccaca050e24b8a9c09bbeb0db4de5ec0a28ba484f03534ef",
+      "use": "local word meaning illustration"
+    },
+    {
+      "file": "meaning-lamp.webp",
+      "bytes": 15378,
+      "sha256": "1dd103d6afd91cb9105aaa26102b1a39c72d320cac66dcb72e871488b73dd028",
+      "use": "local word meaning illustration"
+    },
+    {
+      "file": "world.webp",
+      "bytes": 84868,
+      "sha256": "513eb655ee6afd39d9a097e7f2fb46edcd0ec584f8ab454b855efcd73b13fff7",
+      "use": "decorative twilight setting"
+    }
+  ]
+}

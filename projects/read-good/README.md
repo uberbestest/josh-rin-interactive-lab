@@ -1,6 +1,6 @@
-# Read Good — literacy pilot v0.4.0
+# Read Good — illustrated storybook v0.5.0
 
-Open `index.html`, or use the lab project card. The app is a standalone HTML document with inline JS, CSS, font, original SVG illustration and authored content; it requires no runtime network requests. `method.html` is the human testing guide. `content-review.html` and its two downloadable JSON files make all sample text, sense bindings, definitions, examples, questions and evidence independently reviewable. `comparison.html` shows v0.3.0 against v0.4.0 at 1440px; phone/tablet views are linked in the guide.
+Open `index.html`, or use the lab project card. Beginner now follows the supplied richly illustrated storybook direction: moonlit library, tactile open book, real interactive words, an integrated optional meaning card, header controls and Back/Next navigation. The lamp story opens first. Eight local WebP assets are embedded; there are no runtime image requests or generation services. Artwork provenance is in `storybook-art.json`. The app is a standalone HTML document with inline JS, CSS, font, static WebP artwork, SVG icons and authored content; it requires no runtime network requests. `method.html` is the human testing guide. `content-review.html` and its two downloadable JSON files make all sample text, sense bindings, definitions, examples, questions and evidence independently reviewable. `comparison.html` shows Beginner v0.4.0 against v0.5.0 at desktop and phone widths; phone/tablet views are linked in the guide.
 
 The pilot covers three Beginner storybook pages, three Medium activity-book pages, three Hard magazine stories and four Expert practical documents. It has 47 local senses, 50 bindings and 20 optional questions. Meanings are context-bound, sometimes occurrence-specific; there is no fallback dictionary. Unsupported words state the coverage limit. The original library is retained separately (500/20/16/8 items) without implied support coverage. Draft independent literacy review is pending; no validated grades, curriculum or outcomes are claimed.
 
@@ -19,6 +19,6 @@ The package script embeds exact source resources and records hashes/provenance i
 
 ## Rollback
 
-Prior lab commit: `5e176fc7f5c6d89345b20dc437375297de0f5e08`.
-Prior source: `2cfb73c6dd8178b234f899b66ecd768e74df16d9`.
-Recover by reverting the literacy publication commit and pushing the revert, preserving shared history. Full source/lab baseline bundles and the previous HTML are retained in `/workspace/read-good-literacy-delivery/baseline/`. The reading main branch and inaccessible Windows checkout were not modified. Current source stays on `design/read-good-literacy-pilot`.
+Prior lab commit: `927fe165432eceb8403fa6e713af577de48ffb3c`.
+Prior source: `e75f7893ff805dd35cf25b436c73e2467c4e23fa`.
+Recover by reverting the storybook publication commit and pushing the revert, preserving shared history. Full source/lab baseline bundles and the previous HTML are retained in `/workspace/read-good-storybook-delivery/baseline/`. The reading main branch and inaccessible Windows checkout were not modified. Current source stays on `design/read-good-illustrated-storybook`.

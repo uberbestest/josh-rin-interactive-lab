@@ -1,12 +1,12 @@
 {
-  "release": "read-good-literacy-pilot-v0.4.0",
+  "release": "read-good-illustrated-storybook-v0.5.0",
   "source_repository": "uberbestest/Reading-Practice-MVP",
-  "source_commit": "e75f7893ff805dd35cf25b436c73e2467c4e23fa",
+  "source_commit": "a4d41a704be807796ff1dcae3d8708f816a94190",
   "original_mvp_commit": "e160cee6c8149d832598f30cb84d184899e0aa13",
-  "format": "Single HTML file with inline JavaScript, CSS and font; no external runtime assets",
-  "html_sha256": "5680e6d4a5c93436155de52f042131aedb4452b652b14aca67f8e21613e9bf9d",
-  "source_js_sha256": "131baf07881b3d36a8c68f2e2ae907965f308ad17a98d487299d867e60e9fa9b",
-  "source_css_sha256": "b2f6842a3fcb1a1928cec4e0bd7400f5a52b306f3c23441106bd21c6885484b2",
+  "format": "Single HTML file with inline JavaScript, CSS, font and all eight WebP storybook assets; no external runtime assets",
+  "html_sha256": "cf39b6cd6bfe3fe24cd70b4a9fddb4c09edd98d7e06fed791af47922364973af",
+  "source_js_sha256": "31e9a0291634c0174eac3123b153044738e925f4c8e0d12ae39fd86497ad4274",
+  "source_css_sha256": "9c58e1deb1c05bc0f3f276473e015ebb8cc7a6dabe1adba0bb7f93b2500da113",
   "font_sha256": "29e3890496844a9ea81975c52771c587c872b4eb317026422d1995b88d21b57d",
   "counts": {
     "beginner": 3,
@@ -59,19 +59,21 @@
     }
   },
   "review_files_sha256": {
-    "content-review.html": "a7d99c8ebbf5a5a43761c13695d9f7c501555a3f5aab599082ae62cc73d4d75d",
-    "pilot-content.json": "0ea778418207698e5ec86085cfbe1e89daa020e0a306c8b2466cea8f08acc02b",
-    "local-meanings.json": "0b43127d8195490d75ebc97bec07cbb63741a9156cba63b5f71c87bf6607873d",
+    "content-review.html": "e0da1ecf9cb56028efcb37b0b1e1f80a70bf6377586221beeedd0e42031f5de2",
+    "pilot-content.json": "c3c26a7b936932739d366e2c35f47d4c8a9b8a8a2d5b7c5c2473b2ff60c155ce",
+    "local-meanings.json": "567844200415e041cef31de68e81990aa9e07b9ffdce006418ad673ecc9b2d7c",
     "reading-collections.json": "3d5fc9226101f47f376795b18f1c02b526376158ebb6d776b24b618072c8ff64",
-    "practice-library.json": "c6470336b483530ae6d3269f801cf81b8da8b6568502377ee2086280551c2614"
+    "practice-library.json": "c6470336b483530ae6d3269f801cf81b8da8b6568502377ee2086280551c2614",
+    "storybook-art.json": "9ea58f8413e080c9ffead830bc00034f467b74c2baf50fff4877cf1a13dc34a3"
   },
   "content_review": "13 authored representative samples; original local definitions and optional questions; independent literacy review pending",
+  "storybook": "Beginner follows the supplied illustrated-book reference; lamp story opens first with optional integrated meaning, previous/next navigation and header controls",
   "human_testing": "Not yet recorded in this release",
   "microphone": "Optional; requires explicit on-device browser availability; no remote fallback",
   "source_review_checks": {
     "status": "PASS",
     "unit_checks": 23,
-    "browser_checks": 53,
+    "browser_checks": 58,
     "axe_scans": 118,
     "axe_violations": 0,
     "viewports": [
@@ -80,21 +82,17 @@
       820,
       1440
     ],
+    "storybook_assets": 8,
     "guided_samples": 13,
     "local_senses": 47,
     "bindings": 50,
     "optional_questions": 20,
     "retained_library_items": 544,
-    "speech_success_paths": "Browser contract doubles; real audible output and processing require device review",
-    "scope": "Same-author implementation checks; independent content and human literacy review pending",
-    "commands": [
-      "npm run test:unit",
-      "npm run test:browser",
-      "npm run build"
-    ],
+    "speech_success_paths": "Browser contract doubles; actual sound and local processing require device review",
+    "scope": "Same-author implementation checks; human literacy/artwork/assistive-technology review pending",
     "logs": [
       "unit-final.txt",
-      "browser-final.txt"
+      "browser-final-58.txt"
     ]
   },
   "source_review_boundary": "Same-author source checks; real audible output, on-device processing and assistive technology require device review"

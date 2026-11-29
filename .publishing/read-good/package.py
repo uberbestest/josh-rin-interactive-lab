@@ -28,20 +28,20 @@ style = style.replace('/fonts/nunito-sans-latin.woff2', font_url)
 page = re.sub(r'<script[^>]+src="[^"]+"[^>]*></script>', lambda _: '<script type="module">' + script.replace('</script', '<\\/script') + '</script>', page, count=1)
 page = re.sub(r'<link[^>]+href="[^"]+\.css"[^>]*>', lambda _: '<style>' + style + '</style>', page, count=1)
 page = page.replace('<title>', '<meta name="read-good-source-commit" content="' + args.source_commit + '">\n    <title>', 1)
-page = page.replace('<div id="root"></div>', '<div id="root"></div>\n    <noscript><main style="max-width:40rem;margin:3rem auto;padding:1.5rem"><h1>Read Good</h1><p style="font-size:2rem">The cat can sit.</p><p>Interactive words need JavaScript. You can still read the sentence above.</p><p><a href="method.html">About this reading preview</a> · <a href="../../index.html">Back to the lab</a></p></main></noscript>')
+page = page.replace('<div id="root"></div>', '<div id="root"></div>\n    <noscript><main style="max-width:40rem;margin:3rem auto;padding:1.5rem"><h1>Read Good</h1><p style="font-size:2rem">The lamp gives us light.</p><p>Interactive words need JavaScript. You can still read the sentence above.</p><p><a href="method.html">About this reading preview</a> · <a href="../../index.html">Back to the lab</a></p></main></noscript>')
 assert not re.search(r'(?:src|href)="/(?:assets|fonts)/', page)
 (out / 'index.html').write_text(page)
 (out / 'OFL.txt').write_bytes((dist / 'fonts/OFL.txt').read_bytes())
-review_files = ['content-review.html','pilot-content.json','local-meanings.json','reading-collections.json','practice-library.json']
+review_files = ['content-review.html','pilot-content.json','local-meanings.json','reading-collections.json','practice-library.json','storybook-art.json']
 for name in review_files:
     (out / name).write_bytes((dist / name).read_bytes())
 sha = lambda data: hashlib.sha256(data).hexdigest()
 release = {
-    'release': 'read-good-literacy-pilot-v0.4.0',
+    'release': 'read-good-illustrated-storybook-v0.5.0',
     'source_repository': 'uberbestest/Reading-Practice-MVP',
     'source_commit': args.source_commit,
     'original_mvp_commit': 'e160cee6c8149d832598f30cb84d184899e0aa13',
-    'format': 'Single HTML file with inline JavaScript, CSS and font; no external runtime assets',
+    'format': 'Single HTML file with inline JavaScript, CSS, font and all eight WebP storybook assets; no external runtime assets',
     'html_sha256': sha(page.encode()),
     'source_js_sha256': sha(script.encode()),
     'source_css_sha256': sha((dist / style_path.lstrip('/')).read_bytes()),
@@ -51,6 +51,7 @@ release = {
     'practice_library': json.loads((dist / 'practice-library.json').read_text()),
     'review_files_sha256': {name: sha((out / name).read_bytes()) for name in review_files},
     'content_review': '13 authored representative samples; original local definitions and optional questions; independent literacy review pending',
+    'storybook': 'Beginner follows the supplied illustrated-book reference; lamp story opens first with optional integrated meaning, previous/next navigation and header controls',
     'human_testing': 'Not yet recorded in this release',
     'microphone': 'Optional; requires explicit on-device browser availability; no remote fallback',
     'source_review_checks': json.loads(args.checks.read_text()) if args.checks else None,

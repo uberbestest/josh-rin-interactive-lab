@@ -4,11 +4,11 @@
 
 [Browse the gallery](index.html)
 
-## Read Good — literacy pilot (November 29, 2026)
+## Read Good — illustrated storybook (November 29, 2026)
 
 **[Open the reading page](projects/read-good/index.html)** · [Testing guide](projects/read-good/method.html) · [Content review](projects/read-good/content-review.html) · [Before/after](projects/read-good/comparison.html)
 
-The self-contained HTML now has four structural reading environments: illustrated
+Beginner now follows the supplied rich storybook reference, with a moonlit library, tactile open book, integrated optional meaning card and Back/Next controls. All eight illustrations/frame assets are embedded locally. The self-contained HTML retains four structural reading environments: illustrated
 storybook, illustrated activity book with vocabulary, magazine with context, and
 realistic fictional email/workplace guide/schedule/notice. The 13-sample pilot has
 47 original local sense records, 50 context bindings and 20 optional comprehension
