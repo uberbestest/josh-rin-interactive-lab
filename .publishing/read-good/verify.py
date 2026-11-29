@@ -58,7 +58,7 @@ encoded=re.search(r'data:font/woff2;base64,([A-Za-z0-9+/=]+)',doc.styles[0]).gro
 assert sha(base64.b64decode(encoded))==release['font_sha256']
 restored=doc.styles[0].replace(font_data+encoded,'/fonts/nunito-sans-latin.woff2')
 assert sha(restored.encode())==release['source_css_sha256']
-assert release['counts']=={'beginner':500,'intermediate_starter':20,'mastery_starter':16}
+assert release['counts']=={'beginner':500,'medium':20,'hard':16,'expert':8}
 
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -74,7 +74,7 @@ def location():
 checks=[]; errors=[]; failed=[]; external=[]; screenshots=[]; axe_scans=0; live_matches={}
 with location() as base:
     if args.base_url:
-        files=['index.html','projects/read-good/index.html','projects/read-good/method.html','projects/read-good/release.json','projects/read-good/testing-notes.txt','projects/read-good/OFL.txt','projects/read-good/THIRD-PARTY-NOTICES.txt','projects/read-good/preview.png']
+        files=['index.html','projects/read-good/index.html','projects/read-good/method.html','projects/read-good/release.json','projects/read-good/testing-notes.txt','projects/read-good/OFL.txt','projects/read-good/THIRD-PARTY-NOTICES.txt','projects/read-good/preview.png','projects/read-good/verification.json','projects/read-good/beginner-preview.png','projects/read-good/medium-preview.png','projects/read-good/hard-preview.png','projects/read-good/expert-preview.png']
         end=time.monotonic()+args.wait_seconds
         while True:
             for name in files:
@@ -88,7 +88,7 @@ with location() as base:
             if len(live_matches)==len(files): break
             if time.monotonic()>=end: raise AssertionError({'unmatched_live_files':sorted(set(files)-set(live_matches))})
             time.sleep(5)
-        checks.append('Eight live files match the exact checkout, including standalone HTML and homepage')
+        checks.append(f'{len(files)} live files match the exact checkout, including standalone HTML, style screenshots and homepage')
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True,executable_path=shutil.which('chromium'),args=['--no-sandbox'])
         for width,height in [(320,700),(390,844),(820,1180),(1440,1000)]:
@@ -125,25 +125,48 @@ with location() as base:
             page.reload();page.get_by_role('button',name='Reading options',exact=True).click()
             assert page.get_by_label('Extra large',exact=True).is_checked()
             page.get_by_role('button',name='Close reading options',exact=True).click()
-            for name,count in [('Intermediate',20),('Mastery',16)]:
-                page.get_by_role('button',name=re.compile('Reading level')).click()
-                page.get_by_role('button',name=re.compile('^'+name+'.*sentences')).click()
-                assert page.locator('.sentence-count').text_content()==f'Sentence 1 of {count}'
-                assert page.evaluate('document.documentElement.scrollWidth')<=width
-            if args.axe_path:
-                page.add_script_tag(content=args.axe_path.read_text())
-                result=page.evaluate('async()=>await axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21aa","wcag22aa"]}})')
-                assert not result['violations'],result['violations'];axe_scans+=1
+            measured_sizes = []
+            for name,count,unit in [('Beginner',500,'Sentence'),('Medium',20,'Sentence'),('Hard',16,'Sentence'),('Expert',8,'Paragraph')]:
+                if name != 'Beginner':
+                    page.get_by_role('button',name=re.compile('Reading level')).click()
+                    page.get_by_role('button',name=re.compile('^'+name+'.*(sentences|paragraphs)')).click()
+                assert page.locator('.sentence-count').text_content()==f'{unit} 1 of {count}'
+                for enlarged in [False, True]:
+                    page.get_by_role('button',name='Reading options',exact=True).click()
+                    size = 'Extra large' if enlarged else 'Standard' if name == 'Expert' else 'Large'
+                    page.get_by_label(size,exact=True).check()
+                    page.get_by_label('High contrast',exact=True).set_checked(enlarged)
+                    page.get_by_role('button',name='Close reading options',exact=True).click()
+                    assert page.evaluate('document.documentElement.scrollWidth')<=width
+                    if not enlarged:
+                        measured_sizes.append(page.locator('.sentence-text').evaluate('(e)=>parseFloat(getComputedStyle(e).fontSize)'))
+                        image=f'{name.lower()}-{width}.png'
+                        page.mouse.move(0,0)
+                        page.screenshot(path=str(args.output_dir/image),full_page=True);screenshots.append(image)
+                    if args.axe_path:
+                        if not page.evaluate('Boolean(window.axe)'): page.add_script_tag(content=args.axe_path.read_text())
+                        result=page.evaluate('async()=>await axe.run(document,{runOnly:{type:"tag",values:["wcag2a","wcag2aa","wcag21aa","wcag22aa"]}})')
+                        assert not result['violations'],result['violations'];axe_scans+=1
+                # Restore a level's default before moving to the next presentation.
+                page.get_by_role('button',name='Reading options',exact=True).click()
+                page.get_by_label('Standard' if name == 'Expert' else 'Large',exact=True).check()
+                page.get_by_label('High contrast',exact=True).uncheck()
+                page.get_by_role('button',name='Close reading options',exact=True).click()
+            assert measured_sizes[0] > measured_sizes[1] > measured_sizes[2] > measured_sizes[3]
+            assert measured_sizes[3] == 16
+            assert abs(measured_sizes[2] - 3.6 * 16 * (0.62 if width <= 580 else 0.72)) < 0.02
+            assert page.locator('.sentence-text').inner_text().count('.') >= 4
+            assert page.locator('.sentence-text').evaluate('(e)=>getComputedStyle(e).fontFamily').startswith('"Segoe UI"')
             page.get_by_role('button',name=re.compile('Read aloud')).click()
-            assert page.get_by_text('Read the sentence to yourself. No microphone needed.').is_visible()
-            page.get_by_role('button',name='Next sentence',exact=True).click()
-            assert page.locator('.sentence-count').text_content()=='Sentence 2 of 16'
+            assert page.get_by_text('Read the paragraph to yourself. No microphone needed.').is_visible()
+            page.get_by_role('button',name='Next paragraph',exact=True).click()
+            assert page.locator('.sentence-count').text_content()=='Paragraph 2 of 8'
             context.set_offline(True)
-            page.get_by_role('button',name='Next sentence',exact=True).click()
-            assert page.locator('.sentence-count').text_content()=='Sentence 3 of 16'
+            page.get_by_role('button',name='Next paragraph',exact=True).click()
+            assert page.locator('.sentence-count').text_content()=='Paragraph 3 of 8'
             external.extend(u for u in requests if urlsplit(u).netloc!=urlsplit(base).netloc)
             context.close()
-            checks.append(f'{width}px: embedded font, single sentence, controls, word selection, preferences, keyboard, three levels, no overflow, microphone-free and offline continuation')
+            checks.append(f'{width}px: embedded font, single sentence, controls, word selection, preferences, keyboard, four distinct sizes/styles, Expert paragraphs, no overflow, microphone-free and offline continuation')
         # A remote-only speech constructor must not be instantiated.
         context=browser.new_context()
         context.add_init_script('''window.__micStarts=0;window.SpeechRecognition=class{constructor(){window.__micStarts++}start(){window.__micStarts++}};window.webkitSpeechRecognition=undefined;''')

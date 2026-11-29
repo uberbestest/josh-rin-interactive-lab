@@ -1,11 +1,11 @@
-# Read Good — Phase 1 human preview
+# Read Good — four-level human preview
 
 [Practice reading](index.html) · [Human testing guide and limits](method.html) · [Blank testing sheet](testing-notes.txt)
 
 **Published for human testing, not validated learning outcomes.**
 
-Read Good is a local-first reading tool: one interactive sentence, word and
-sentence playback, freely selectable ability-based collections, adjustable text,
+Read Good is a local-first reading tool: one interactive sentence or paragraph, word and
+whole-text playback, four distinct reading presentations, adjustable text,
 speech speed and contrast, and optional on-device recognition. No microphone
 success is needed to continue. The interface has no age-specific learner paths.
 
@@ -18,13 +18,13 @@ Ordinary static hosting is separate from application data collection.
 
 - Reading repository: `uberbestest/Reading-Practice-MVP`.
 - Original MVP: `e160cee6c8149d832598f30cb84d184899e0aa13`.
-- Retained Phase 1 review: `53d16d41fe4ac6341a2462eb702894fd655cb655`.
+- Retained four-level source review: `2cfb73c6dd8178b234f899b66ecd768e74df16d9`.
 - The review branch remains separate from the original repository's main branch.
 - `release.json` records the HTML, production JS/CSS and font SHA-256 values.
 - `.publishing/read-good/package.py` exports a supplied reviewed Vite `dist/`.
   It inlines assets, adds release metadata and a no-JavaScript fallback, and
-  preserves the app implementation. The reading preview ZIP supplied in the
-  original project review includes the editable source and build instructions.
+  preserves the app implementation. The matching editable source and build instructions are retained in the
+  four-level review package. The published HTML contains the full client bundle.
 
 Re-export after building the matching source:
 
@@ -34,28 +34,35 @@ python .publishing/read-good/package.py --dist /path/to/reading/dist --source-co
 
 ## Evidence boundaries
 
-The source review passed 5 unit checks and 31 browser checks, with zero findings
-across 18 axe scans. These are same-author implementation checks. Successful
+The source review passed 7 unit checks and 41 browser checks, with zero findings
+across 34 axe scans. These are same-author implementation checks. Successful
 speech paths use browser API doubles; native local English synthesis and local
 recognition were unavailable in that environment. Device audio, screen readers,
 learner usability and actual on-device processing need human review.
 
-The 500 original Beginner sentences are retained. Intermediate (20) and Mastery
-(16) are starter collections, not validated reading grades or a complete course.
+Beginner has large storybook print and the 500 original short sentences. Medium
+has moderate blue-page type and the 20 former Intermediate sentences. Hard
+preserves the prior style and 16 former Mastery sentences. Expert uses ordinary
+system text and eight original paragraphs of 76–82 words. The three later
+collections are starter material, not validated reading grades or a full course.
+Text sizes are stored per level; speed and contrast are shared. All levels are
+freely selectable without age routing or microphone completion requirements.
 No human testing results are claimed in this release.
 
 The lab publication check is `.publishing/read-good/verify.py`. It exercises the
 actual standalone page, gallery link, local font and zero external runtime
-requests at 320, 390, 820 and 1440 pixels, plus accessibility and privacy gates.
+requests at 320, 390, 820 and 1440 pixels, plus all four presentations, their descending
+size progression, normal Expert paragraph text, accessibility and privacy gates.
 The published `verification.json` is the local receipt. The release workflow
 retains separate local and live receipts as its artifacts; each names its scope.
 
 ## Rollback
 
-Revert the lab commit that introduces this directory and the two gallery links.
+Revert the lab commit that introduces the four-level update to recover the
+previous human preview.
 The original reading repository is not merged or modified by lab publication.
-The lab baseline before this addition is
-`a659f9621623015ede78d84b420b2cb2e561a3e7`.
+The lab baseline before the four-level update is
+`bb458af1422b566e1da8116c6048fef57709f2c7`.
 
 Font: Nunito Sans, SIL Open Font License (`OFL.txt`). Third-party React notices
 are in `THIRD-PARTY-NOTICES.txt`. No new open-source license is selected for the

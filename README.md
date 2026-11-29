@@ -4,14 +4,16 @@
 
 [Browse the gallery](index.html)
 
-## Read Good — human testing preview (November 29, 2026)
+## Read Good — four-level human preview (November 29, 2026)
 
 **[Open the reading page](projects/read-good/index.html)** · [Human testing guide and limits](projects/read-good/method.html) · [Release provenance](projects/read-good/release.json)
 
 The Phase 1 reading practice preview is a self-contained HTML page with interactive
 words, whole-sentence playback, optional on-device recognition, adjustable text,
-speed and contrast, and ability-based Beginner, Intermediate and Mastery collections.
-The latter two are small starter sets. Reading continues without audio or a
+speed and contrast, and freely selectable Beginner, Medium, Hard and Expert collections.
+Beginner is larger and more playful; Medium is calmer; Hard retains its previous
+scale; Expert uses normal system text and eight full paragraphs. Medium, Hard and
+Expert are starter sets. Text size is saved per level. Reading continues without audio or a
 microphone. No analytics, accounts, remote runtime assets or saved recordings.
 Automated implementation checks are separate from human usability testing; no
 human testing results or learning outcomes are claimed. This publishes the lab

@@ -1,4 +1,4 @@
-READ GOOD — PHASE 1 HUMAN TESTING NOTES
+READ GOOD — FOUR-LEVEL HUMAN TESTING NOTES
 
 Date:
 Browser and version:
@@ -12,7 +12,11 @@ See it: reading comfort, word spacing, punctuation, text size:
 Hear it: local voice available? clarity, speed, selected word, sentence playback:
 Try it: could you practice and move on without a microphone?
 Controls: Say word, Next sentence, Read sentence, Read aloud:
-Options: text size, speed, contrast, level selection:
+Beginner: larger type, bright style, and control comfort:
+Medium: size and reading-page comfort:
+Hard: does the existing presentation still feel right?
+Expert: paragraph readability, plain layout, and word navigation:
+Options: independent text sizes, shared speed and contrast:
 Keyboard / screen reader / zoom observations, if used:
 Optional microphone behavior, only where offered:
 
