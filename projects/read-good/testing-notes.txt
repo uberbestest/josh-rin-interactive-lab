@@ -1,0 +1,27 @@
+READ GOOD — PHASE 1 HUMAN TESTING NOTES
+
+Date:
+Browser and version:
+Operating system:
+Phone / tablet / desktop, approximate screen size:
+Input: touch / mouse / keyboard / screen reader:
+
+First impression: what did you try without instructions?
+
+See it: reading comfort, word spacing, punctuation, text size:
+Hear it: local voice available? clarity, speed, selected word, sentence playback:
+Try it: could you practice and move on without a microphone?
+Controls: Say word, Next sentence, Read sentence, Read aloud:
+Options: text size, speed, contrast, level selection:
+Keyboard / screen reader / zoom observations, if used:
+Optional microphone behavior, only where offered:
+
+Issue:
+Action and sentence/level:
+Expected behavior:
+Observed behavior:
+Can you continue practicing?
+
+What would make this easier or more inviting?
+
+This is a blank local testing sheet. The reading page does not collect it.

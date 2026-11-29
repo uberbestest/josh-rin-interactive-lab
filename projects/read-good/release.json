@@ -1,0 +1,24 @@
+{
+  "release": "read-good-phase-1-human-preview",
+  "source_repository": "uberbestest/Reading-Practice-MVP",
+  "source_commit": "53d16d41fe4ac6341a2462eb702894fd655cb655",
+  "original_mvp_commit": "e160cee6c8149d832598f30cb84d184899e0aa13",
+  "format": "Single HTML file with inline JavaScript, CSS and font; no external runtime assets",
+  "html_sha256": "eb1579a8174b1d9412de5c7fef632caaa735e997f1ac1800681f214ef8446d9a",
+  "source_js_sha256": "c46bd4a5812e01382b13ef55f90e7eb029b1a1bfa48cd28f202ba2b57eccf260",
+  "source_css_sha256": "4b0b18c06901791cf1e20ce437c439003d2af37637c2d0e9509fb345dd802117",
+  "font_sha256": "29e3890496844a9ea81975c52771c587c872b4eb317026422d1995b88d21b57d",
+  "counts": {
+    "beginner": 500,
+    "intermediate_starter": 20,
+    "mastery_starter": 16
+  },
+  "human_testing": "Not yet recorded in this release",
+  "microphone": "Optional; requires explicit on-device browser availability; no remote fallback",
+  "source_review_checks": {
+    "unit": 5,
+    "browser": 31,
+    "axe_scans": 18
+  },
+  "source_review_boundary": "Same-author source checks; real audible output, on-device processing and assistive technology require device review"
+}

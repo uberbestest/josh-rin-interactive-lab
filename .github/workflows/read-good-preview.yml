@@ -1,0 +1,55 @@
+name: Verify Read Good human testing preview
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/read-good/**'
+      - '.publishing/read-good/**'
+      - '.github/workflows/read-good-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: read-good-human-preview-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install pinned test harness
+        run: |
+          python3 -m pip install playwright==1.57.0
+          python3 -m playwright install --with-deps chromium
+          npm install --prefix /tmp/read-good-axe --no-save --ignore-scripts axe-core@4.14.1
+      - name: Exercise the standalone page and gallery locally
+        run: >-
+          python3 .publishing/read-good/verify.py
+          --output-dir /tmp/read-good-local
+          --revision "${{ github.sha }}"
+          --axe-path /tmp/read-good-axe/node_modules/axe-core/axe.min.js
+      - name: Match deployment hashes and operate the live reading page
+        run: >-
+          python3 .publishing/read-good/verify.py
+          --base-url https://uberbestest.github.io/josh-rin-interactive-lab/
+          --output-dir /tmp/read-good-live
+          --revision "${{ github.sha }}"
+          --wait-seconds 240
+          --axe-path /tmp/read-good-axe/node_modules/axe-core/axe.min.js
+      - name: Keep test receipts and rendered views
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: read-good-human-preview-${{ github.sha }}
+          retention-days: 30
+          path: |
+            /tmp/read-good-local/
+            /tmp/read-good-live/

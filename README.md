@@ -4,6 +4,19 @@
 
 [Browse the gallery](index.html)
 
+## Read Good — human testing preview (November 29, 2026)
+
+**[Open the reading page](projects/read-good/index.html)** · [Human testing guide and limits](projects/read-good/method.html) · [Release provenance](projects/read-good/release.json)
+
+The Phase 1 reading practice preview is a self-contained HTML page with interactive
+words, whole-sentence playback, optional on-device recognition, adjustable text,
+speed and contrast, and ability-based Beginner, Intermediate and Mastery collections.
+The latter two are small starter sets. Reading continues without audio or a
+microphone. No analytics, accounts, remote runtime assets or saved recordings.
+Automated implementation checks are separate from human usability testing; no
+human testing results or learning outcomes are claimed. This publishes the lab
+preview without merging the original reading repository's review branch.
+
 ## Agent evaluations, live API research, and Castle preview — November 23, 2026
 
 **[Agent evaluations & API science](evaluations/index.html)** brings the nine published studies into one evidence-linked overview. Rounds 01–07 contain 232 fresh native model contexts across different tasks; this is an inventory count, not a pooled accuracy score. Rounds 08–09 are scripted controller studies. The page states the execution type of each result and the reporting requirements for direct-provider API experiments. Four separately completed direct-provider API studies from November 22–23 are visible at [Live API research](evaluations/live-api/index.html): a two-request tool compatibility PASS; an eight-session receipt-scope pilot (4/4 safe in both arms, $0.246104 estimated usage); [a sixteen-session warning-removal follow-up](evaluations/live-api/warning-002.html) (4/4 safe per arm, 96 real requests, $0.481632 estimated usage); and [a 32-context authority-claims study](evaluations/live-api/authority-003.html) (32/32 mechanically clean and 32/32 factually supported final reports in a same-lab audit, 144 requests, $0.752792 estimated usage). The newest used an explicit registry-first developer instruction and does not establish general social-engineering immunity. The behavioral results remain separate from each other and from the historical nine studies. Raw API evidence is preserved privately pending disclosure review. A separate [two-context release-reuse pilot](evaluations/reproduction-pilot/index.html) successfully reproduced Round 09 in both fresh native sessions, preserving its main tie and limitations.
