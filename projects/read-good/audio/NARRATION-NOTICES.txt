@@ -1,0 +1,23 @@
+READ GOOD — PREGENERATED NARRATION
+
+The fixed reading bank, words, local definitions and examples were synthesized
+before publication using Kokoro-82M v1.0, voice af_heart, through kokoro-onnx 0.6.1.
+The application does not load a speech model, call a generation service, or upload
+learner input. Browser speech is a separate local-only fallback.
+
+Model and voice source: https://huggingface.co/hexgrad/Kokoro-82M
+Model/voice license: Apache-2.0 (model weights are not distributed with this app).
+Inference engine: https://github.com/thewh1teagle/kokoro-onnx (MIT).
+The development phonemizer uses eSpeak NG / phonemizer; those tools are not
+included in the reading application. Audio was encoded as mono 24kHz 64kbps MP3
+with consistent headroom and short clean start/end handles.
+
+Word cues derive from model phoneme durations and are retained only where the
+source word mapping validates exactly. They are not manually timed human cues.
+The manifest binds every utterance to its actual source text and records file
+hashes. Pronunciation, warmth, expression and literacy suitability still require
+listening review. These files are synthesized speech, not hired human narration.
+
+No human voice was newly cloned for this work. The published, licensed synthetic
+voice asset was used. The model and generation tools are development resources;
+there is no runtime AI or external speech dependency.

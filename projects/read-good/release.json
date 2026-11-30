@@ -1,12 +1,35 @@
 {
-  "release": "read-good-illustrated-storybook-v0.5.0",
+  "release": "read-good-natural-narration-v0.6.0",
   "source_repository": "uberbestest/Reading-Practice-MVP",
-  "source_commit": "a4d41a704be807796ff1dcae3d8708f816a94190",
+  "source_commit": "0893ae1b1e62d0026cd31008ff0923854a0fb80e",
   "original_mvp_commit": "e160cee6c8149d832598f30cb84d184899e0aa13",
-  "format": "Single HTML file with inline JavaScript, CSS, font and all eight WebP storybook assets; no external runtime assets",
-  "html_sha256": "cf39b6cd6bfe3fe24cd70b4a9fddb4c09edd98d7e06fed791af47922364973af",
-  "source_js_sha256": "31e9a0291634c0174eac3123b153044738e925f4c8e0d12ae39fd86497ad4274",
-  "source_css_sha256": "9c58e1deb1c05bc0f3f276473e015ebb8cc7a6dabe1adba0bb7f93b2500da113",
+  "format": "Inline app, text, font and eight WebP illustrations; same-origin static MP3 assets. offline.html additionally embeds every recording for single-file use.",
+  "html_sha256": "06e2076994a7cf78e28e6eb7ce0a07fcdd3093a2bb59e704e61af938ce132b32",
+  "offline_html_sha256": "79dfe8f991337838b0b04c88959fc8c583b24abc28833385f6add3d23b6964ef",
+  "audio": {
+    "coverage": {
+      "readings": 557,
+      "wordOccurrences": 3548,
+      "meanings": 47,
+      "examples": 47,
+      "questions": 20
+    },
+    "files": 1422,
+    "bytes": 22027944,
+    "manifest_sha256": "7dfbeb2f5d7018f8b38c455ea39cea9639cfce81fab905e0dac30c45af6b04f1",
+    "producer": {
+      "model": "Kokoro-82M v1.0",
+      "voice": "af_heart",
+      "engine": "kokoro-onnx 0.6.1",
+      "modelLicense": "Apache-2.0",
+      "engineLicense": "MIT",
+      "generation": "Local offline CPU inference; no learner input or speech service at runtime",
+      "timing": "Phoneme-duration cues are used only when source word mapping validates exactly"
+    },
+    "listening_review": "Pending human review; synthesized voice candidate"
+  },
+  "source_js_sha256": "5b5a67d93d322a3f798827910c7c6242781119d3a7c309f11ca19141b34ece33",
+  "source_css_sha256": "0fb8626250b894bfe8641331435b5e361af1e2c8fe0412fd2e0ee3710ec9e5d5",
   "font_sha256": "29e3890496844a9ea81975c52771c587c872b4eb317026422d1995b88d21b57d",
   "counts": {
     "beginner": 3,
@@ -59,9 +82,10 @@
     }
   },
   "review_files_sha256": {
+    "audio-review.html": "774256675619a26d9482616197751bea5e81aa9db1ddf754f44779e5d3c87553",
     "content-review.html": "e0da1ecf9cb56028efcb37b0b1e1f80a70bf6377586221beeedd0e42031f5de2",
-    "pilot-content.json": "c3c26a7b936932739d366e2c35f47d4c8a9b8a8a2d5b7c5c2473b2ff60c155ce",
-    "local-meanings.json": "567844200415e041cef31de68e81990aa9e07b9ffdce006418ad673ecc9b2d7c",
+    "pilot-content.json": "6f8765ab79466cf7eb691af5763d2d3fe27ed5301d3fb83ffd035bab08395ec8",
+    "local-meanings.json": "75046246ef5d86a4b65b3de2efc66248d180ba1b8bdc4ffde2bf156630a75741",
     "reading-collections.json": "3d5fc9226101f47f376795b18f1c02b526376158ebb6d776b24b618072c8ff64",
     "practice-library.json": "c6470336b483530ae6d3269f801cf81b8da8b6568502377ee2086280551c2614",
     "storybook-art.json": "9ea58f8413e080c9ffead830bc00034f467b74c2baf50fff4877cf1a13dc34a3"
@@ -72,28 +96,25 @@
   "microphone": "Optional; requires explicit on-device browser availability; no remote fallback",
   "source_review_checks": {
     "status": "PASS",
-    "unit_checks": 23,
-    "browser_checks": 58,
+    "version": "0.6.0",
+    "unit_tests": 25,
+    "browser_tests": 71,
     "axe_scans": 118,
     "axe_violations": 0,
-    "viewports": [
+    "widths": [
       320,
       390,
       820,
       1440
     ],
-    "storybook_assets": 8,
-    "guided_samples": 13,
-    "local_senses": 47,
-    "bindings": 50,
-    "optional_questions": 20,
-    "retained_library_items": 544,
-    "speech_success_paths": "Browser contract doubles; actual sound and local processing require device review",
-    "scope": "Same-author implementation checks; human literacy/artwork/assistive-technology review pending",
-    "logs": [
-      "unit-final.txt",
-      "browser-final-58.txt"
-    ]
+    "audio_files": 1422,
+    "exact_audio_bindings": 4239,
+    "decoded_all_audio": true,
+    "actual_browser_mp3_playback": true,
+    "model_cue_reading_bindings": 522,
+    "human_listening_review": "Pending; no auditory review or learner outcomes claimed",
+    "scope": "Same-author implementation checks; local regression evidence in tests-final.txt and audio-decode.json",
+    "node_only_production_preview": "PASS: actual audio/mpeg playback without browser speech, rate 0.85"
   },
   "source_review_boundary": "Same-author source checks; real audible output, on-device processing and assistive technology require device review"
 }

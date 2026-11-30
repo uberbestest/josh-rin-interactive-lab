@@ -68,6 +68,19 @@ art=json.loads((PROJECT/'storybook-art.json').read_text())
 assert len(art['assets'])==8
 embedded={sha(base64.b64decode(value)) for value in re.findall(r'data:image/webp;base64,([A-Za-z0-9+/=]+)',doc.styles[0]+doc.scripts[0])}
 assert {asset['sha256'] for asset in art['assets']} <= embedded
+audio=json.loads((PROJECT/'audio/manifest.json').read_text())
+assert sha((PROJECT/'audio/manifest.json').read_bytes())==release['audio']['manifest_sha256']
+assert audio['coverage']=={'readings':557,'wordOccurrences':3548,'meanings':47,'examples':47,'questions':20}
+assert len(audio['records'])==1422 and len(audio['bindings'])==4239
+for record in audio['records'].values():
+    data=(PROJECT/record['src']).read_bytes()
+    assert sha(data)==record['sha256'] and len(data)==record['bytes']
+offline=(PROJECT/'offline.html').read_bytes()
+assert sha(offline)==release['offline_html_sha256']
+pack=json.loads(re.search(r'<template id="read-good-audio-pack">(.*?)</template>',offline.decode()).group(1))
+assert len(pack)==1422
+for record in audio['records'].values():assert sha(base64.b64decode(pack[record['src']].split(',',1)[1]))==record['sha256']
+
 
 class Handler(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -88,7 +101,9 @@ with location() as base:
         files += ['projects/read-good/'+name for name in release['review_files_sha256']]
         files += ['projects/read-good/comparison.html'] + ['projects/read-good/'+level+'-before.png' for level in ['beginner','medium','hard','expert']]
         files += ['projects/read-good/'+level+'-'+str(width)+'.png' for level in ['beginner','medium','hard','expert'] for width in [390,820]]
-        files += ['projects/read-good/beginner-mobile-before.png','projects/read-good/storybook-reference.png']
+        files += ['projects/read-good/beginner-mobile-before.png','projects/read-good/storybook-reference.png','projects/read-good/offline.html','projects/read-good/audio/manifest.json','projects/read-good/audio/NARRATION-NOTICES.txt','projects/read-good/art-keyboard-focus.png']
+        sampled_audio=['reading:b-lamp','word:b-lamp:2','meaning:lamp-object','example:lamp-object','reading:h-garden','reading:e-email']
+        files += ['projects/read-good/'+audio['records'][audio['bindings'][key]]['src'] for key in sampled_audio]
         end=time.monotonic()+args.wait_seconds
         while True:
             for name in files:
@@ -212,24 +227,50 @@ with location() as base:
         next_reading(page);page.get_by_role('button',name='Back sentence',exact=True).click()
         assert page.locator('.sentence-text').inner_text()=='The lamp gives us light.'
         context.close();checks.append('Reference storybook: integrated local meaning, Back, header settings/help focus, all three illustrations decode offline from embedded WebP with no image service')
+        context=browser.new_context()
+        context.add_init_script('const Native=window.Audio;window.__bookMedia=[];window.Audio=function(){const media=new Native();window.__bookMedia.push(media);return media;}')
+        page=context.new_page();page.goto(base+'projects/read-good/offline.html');context.set_offline(True)
+        page.get_by_role('button',name='Read sentence',exact=True).click()
+        page.wait_for_function('window.__bookMedia[0]?.currentTime > 0.2')
+        assert page.evaluate("window.__bookMedia[0].src.startsWith('data:audio/mpeg;base64,')")
+        next_reading(page);assert page.locator('.sentence-text').inner_text()=='The cat can sit.'
+        context.close();checks.append('Full offline HTML plays embedded MP3 after networking is disabled and continues to the next illustrated reading')
         context=browser.new_context(offline=True)
+        context.add_init_script('const Native=window.Audio;window.__bookMedia=[];window.Audio=function(){const media=new Native();window.__bookMedia.push(media);return media;}')
         try:
-            page=context.new_page();page.goto((PROJECT/'index.html').as_uri())
+            page=context.new_page();page.goto((PROJECT/'offline.html').as_uri())
             assert page.locator('.sentence-text').inner_text()=='The lamp gives us light.'
             assert page.locator('.book-reading #word-meaning').is_visible()
             page.get_by_role('button',name='Hear meaning',exact=True).click()
+            page.wait_for_function("window.__bookMedia?.[0]?.currentTime > 0.05")
+            assert page.evaluate("window.__bookMedia[0].src.startsWith('data:audio/mpeg;base64,')")
             next_reading(page)
             assert page.locator('.sentence-text').inner_text()=='The cat can sit.'
             assert page.locator('.storybook-picture-window img').evaluate('async(e)=>{await e.decode();return e.naturalWidth>1000}')
             page.get_by_role('button',name='Back sentence',exact=True).click()
             assert page.locator('#meaning-title').text_content()=='lamp'
             file_check={'status':'PASS','networking':'disabled'}
-            checks.append('Standalone file URL works with networking disabled: embedded art, meanings and forward/back reading remain usable')
+            checks.append('Full offline file URL works without networking: embedded MP3 actually plays, art, meanings and forward/back reading remain usable')
         except PlaywrightError as error:
             if 'ERR_BLOCKED_BY_ADMINISTRATOR' not in str(error): raise
             file_check={'status':'blocked_by_browser_policy','reason':'Managed Chromium blocks file URL navigation; local HTTP and offline continuation are verified separately'}
             checks.append('File URL navigation blocked by managed browser policy; local HTTP and offline continuation remain verified')
         finally: context.close()
+        context=browser.new_context(viewport={'width':1440,'height':1000})
+        context.add_init_script('''const Native=window.Audio;window.__bookMedia=[];window.Audio=function(){const a=new Native();window.__bookMedia.push(a);return a;};Object.defineProperty(window,'speechSynthesis',{value:undefined});window.SpeechSynthesisUtterance=undefined;''')
+        page=context.new_page();page.goto(base+PATH)
+        page.get_by_role('button',name='Read sentence',exact=True).click()
+        page.wait_for_function('window.__bookMedia[0]?.currentTime > 0.3')
+        assert page.evaluate('window.__bookMedia[0].playbackRate')==.85
+        assert page.evaluate('window.__bookMedia[0].preservesPitch')
+        assert page.evaluate('window.__bookMedia[0].duration')>1
+        page.wait_for_function("document.querySelector('.feedback').textContent==='Your turn, at your own pace.'")
+        page.get_by_role('button',name='Explore lamp illustration',exact=True).focus()
+        page.keyboard.press('Enter')
+        assert page.locator('#meaning-title').text_content()=='lamp'
+        image='art-keyboard-focus-1440.png';page.screenshot(path=str(args.output_dir/image),full_page=True);screenshots.append(image)
+        context.close();checks.append('Actual same-origin MP3 decodes, advances and ends with browser synthesis absent; selected speed and pitch preservation verified; object keyboard selection opens the external meaning panel')
+        checks.append('All 1,422 local MP3 hashes and all 1,422 embedded offline assets verified; 4,239 exact content bindings; live MP3 hash checks sample six asset types')
         # A remote-only speech constructor must not be instantiated.
         context=browser.new_context()
         context.add_init_script('''window.__micStarts=0;window.SpeechRecognition=class{constructor(){window.__micStarts++}start(){window.__micStarts++}};window.webkitSpeechRecognition=undefined;''')
@@ -249,10 +290,15 @@ with location() as base:
         page.goto(base+'projects/read-good/method.html')
         assert page.get_by_role('heading',name='What to try first',exact=True).is_visible()
         page.get_by_role('link',name='Start reading',exact=True).click()
+        page.locator('.sentence-text').wait_for(state='visible')
         assert page.locator('.sentence-text').count()==1
         page.goto(base+'projects/read-good/content-review.html')
         assert page.locator('article').count()==13
         assert page.get_by_role('heading',name='Review the reading content',exact=True).is_visible()
+        scan(page)
+        page.goto(base+'projects/read-good/audio-review.html')
+        assert page.get_by_role('heading',name='Listen to the book narrator',exact=True).is_visible()
+        assert page.locator('audio').count()==6
         scan(page)
         page.goto(base+'projects/read-good/comparison.html')
         assert page.get_by_role('heading',name='Before and after',exact=True).is_visible()

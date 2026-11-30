@@ -1,4 +1,4 @@
-READ GOOD — ILLUSTRATED STORYBOOK HUMAN TESTING NOTES
+READ GOOD — NARRATION AND CLEAN ARTWORK HUMAN TESTING NOTES
 
 Date:
 Browser/version and operating system:
@@ -7,9 +7,13 @@ Touch / mouse / keyboard / screen reader:
 
 First impression: what did you try without instructions?
 Reading comfort, spacing, punctuation, size:
-Word selection and local speech clarity/speed:
+Book narrator: warmth, natural phrasing, pronunciation, expression, word endings:
+Sentence / passage / document compared with individual words:
+Definitions and examples: spoken sense matches the reading context?
+Speed / pitch / audio stop / browser fallback on this device:
+Word selection and speech clarity:
 Could you continue without sound or microphone?
-Beginner storybook: illustration quality, readable print, facing-page meaning, picture hotspots, Back/Next:
+Beginner storybook: illustration quality, readable print, facing-page meaning, unlabeled object selection, keyboard contour, clean idle artwork, Back/Next:
 Medium activities and vocabulary:
 Hard magazine stories and context note:
 Expert email / checklist / schedule / notice:

@@ -6,6 +6,7 @@ import base64
 import hashlib
 import json
 import re
+import shutil
 
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser(description=__doc__)
@@ -32,17 +33,24 @@ page = page.replace('<div id="root"></div>', '<div id="root"></div>\n    <noscri
 assert not re.search(r'(?:src|href)="/(?:assets|fonts)/', page)
 (out / 'index.html').write_text(page)
 (out / 'OFL.txt').write_bytes((dist / 'fonts/OFL.txt').read_bytes())
-review_files = ['content-review.html','pilot-content.json','local-meanings.json','reading-collections.json','practice-library.json','storybook-art.json']
+review_files = ['audio-review.html','content-review.html','pilot-content.json','local-meanings.json','reading-collections.json','practice-library.json','storybook-art.json']
 for name in review_files:
     (out / name).write_bytes((dist / name).read_bytes())
 sha = lambda data: hashlib.sha256(data).hexdigest()
+audio=json.loads((dist/'audio/manifest.json').read_text())
+shutil.copytree(dist/'audio',out/'audio',dirs_exist_ok=True)
+pack={record['src']:'data:audio/mpeg;base64,'+base64.b64encode((dist/record['src']).read_bytes()).decode() for record in audio['records'].values()}
+offline=page.replace('</body>', '<template id="read-good-audio-pack">'+json.dumps(pack,separators=(',',':'))+'</template></body>')
+(out/'offline.html').write_text(offline)
 release = {
-    'release': 'read-good-illustrated-storybook-v0.5.0',
+    'release': 'read-good-natural-narration-v0.6.0',
     'source_repository': 'uberbestest/Reading-Practice-MVP',
     'source_commit': args.source_commit,
     'original_mvp_commit': 'e160cee6c8149d832598f30cb84d184899e0aa13',
-    'format': 'Single HTML file with inline JavaScript, CSS, font and all eight WebP storybook assets; no external runtime assets',
+    'format': 'Inline app, text, font and eight WebP illustrations; same-origin static MP3 assets. offline.html additionally embeds every recording for single-file use.',
     'html_sha256': sha(page.encode()),
+    'offline_html_sha256':sha(offline.encode()),
+    'audio':{'coverage':audio['coverage'],'files':len(audio['records']),'bytes':sum(r['bytes'] for r in audio['records'].values()),'manifest_sha256':sha((out/'audio/manifest.json').read_bytes()),'producer':audio['producer'],'listening_review':'Pending human review; synthesized voice candidate'},
     'source_js_sha256': sha(script.encode()),
     'source_css_sha256': sha((dist / style_path.lstrip('/')).read_bytes()),
     'font_sha256': sha(font),

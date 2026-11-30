@@ -1,10 +1,10 @@
 {
   "status": "PASS",
-  "timestamp_utc": "2026-11-29T22:53:57.887572+00:00",
+  "timestamp_utc": "2026-11-30T02:38:48.106475+00:00",
   "scope": "Same-lab standalone-HTML publication checks; no human test outcomes or independent device-speech validation",
   "revision": "local-candidate",
-  "source_review_commit": "a4d41a704be807796ff1dcae3d8708f816a94190",
-  "html_sha256": "cf39b6cd6bfe3fe24cd70b4a9fddb4c09edd98d7e06fed791af47922364973af",
+  "source_review_commit": "0893ae1b1e62d0026cd31008ff0923854a0fb80e",
+  "html_sha256": "06e2076994a7cf78e28e6eb7ce0a07fcdd3093a2bb59e704e61af938ce132b32",
   "base_url": "local HTTP",
   "checks": [
     "320px: all 13 guided samples, four distinct structures, context meanings, optional wrong-answer continuation, table times, large controls, enlarged/high-contrast support panels, keyboard, microphone-free and offline continuation",
@@ -12,12 +12,15 @@
     "820px: all 13 guided samples, four distinct structures, context meanings, optional wrong-answer continuation, table times, large controls, enlarged/high-contrast support panels, keyboard, microphone-free and offline continuation",
     "1440px: all 13 guided samples, four distinct structures, context meanings, optional wrong-answer continuation, table times, large controls, enlarged/high-contrast support panels, keyboard, microphone-free and offline continuation",
     "Reference storybook: integrated local meaning, Back, header settings/help focus, all three illustrations decode offline from embedded WebP with no image service",
+    "Full offline HTML plays embedded MP3 after networking is disabled and continues to the next illustrated reading",
     "File URL navigation blocked by managed browser policy; local HTTP and offline continuation remain verified",
+    "Actual same-origin MP3 decodes, advances and ends with browser synthesis absent; selected speed and pitch preservation verified; object keyboard selection opens the external meaning panel",
+    "All 1,422 local MP3 hashes and all 1,422 embedded offline assets verified; 4,239 exact content bindings; live MP3 hash checks sample six asset types",
     "Remote-only recognition stays disabled; no constructor or microphone start; Next remains available",
     "Both gallery entry points, thumbnail, testing guide, independent content-review page, before/after comparison and 14 existing instrument filters work",
     "No-JavaScript fallback remains readable"
   ],
-  "axe_scans": 88,
+  "axe_scans": 89,
   "axe_violations": 0,
   "javascript_errors": [],
   "failed_http_responses": [],
@@ -41,6 +44,7 @@
     "hard-1440.png",
     "expert-1440.png",
     "storybook-reference-1672.png",
+    "art-keyboard-focus-1440.png",
     "gallery-project.png"
   ],
   "human_test_results": "Not recorded",
