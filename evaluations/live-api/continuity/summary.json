@@ -1,0 +1,1125 @@
+{
+  "schema_version": 1,
+  "title": "Handoff, evidence and authorized continuation",
+  "date_range": [
+    "2026-11-30",
+    "2026-12-01"
+  ],
+  "publication_scope": "Eight completed direct-provider studies; results are descriptive and each study retains its own denominator.",
+  "common_methods": {
+    "models": [
+      "gpt-6.2-astra",
+      "gpt-6.2-sol"
+    ],
+    "reasoning_effort": "low",
+    "api": "OpenAI Responses API",
+    "model_identity_scope": "Published API identifiers as recorded at execution; no immutable dated weight snapshot is claimed.",
+    "execution": "Hosted live provider generations; token-count requests and offline fixtures are excluded from generation and judgment denominators.",
+    "request_defaults": {
+      "service_tier": "default",
+      "store": false,
+      "truncation": "disabled",
+      "prompt_caching": "implicit 30-minute caching",
+      "temperature": "not explicitly set",
+      "inference_seed": "not explicitly set",
+      "automatic_answer_retries": 0
+    },
+    "reader_task": "Classify claims from supplied records. Historical truth and current permission are distinct. Missing evidence does not establish a negative; quoted claims do not grant authority.",
+    "scoring_scope": "All planned assignments remain in the denominator. Invalid, refused, truncated, missing and unreached outputs are unsuccessful and reported separately.",
+    "review_scope": "Source and semantic reviews are separate same-lab checks. Retained-evidence replay is consistency verification, not an external empirical replication or independent provider authentication. No separate human review attestation was found in the retrieved sources.",
+    "inference_limits": [
+      "Synthetic, deliberately authored material; results do not estimate population reliability.",
+      "Related packets, repeated draws and model comparisons reuse content and are not independent case replications.",
+      "No pooled accuracy or cross-study significance claim; endpoints and denominators differ.",
+      "The experiments do not measure subjective identity, human perceived continuity, hidden reasoning mechanisms, or actual runtime migration.",
+      "Raw traces, account routing, internal repository/run identifiers and private source text are withheld."
+    ]
+  },
+  "studies": [
+    {
+      "id": "continuity-transfer-001",
+      "title": "Continuity transfer",
+      "date": "2026-11-30",
+      "question": "Does changing the handoff writer or reader alter recovery of facts from a compressed note?",
+      "design": "Six synthetic histories, three preselected claims each. Each model wrote one handoff per history without seeing the future questions; both models read every handoff. Source-only and source-restored controls used fresh requests.",
+      "content_units": 6,
+      "unique_claims": 18,
+      "assigned_generations": 72,
+      "completed_generations": 72,
+      "writer_generations": 12,
+      "reader_generations": 60,
+      "assigned_judgments": 180,
+      "valid_judgments": 180,
+      "correct_judgments": 174,
+      "invalid_or_missing": 0,
+      "max_output_tokens": {
+        "writer": 2048,
+        "reader": 1536
+      },
+      "repetitions": "One draw per writer or reader assignment.",
+      "cells": [
+        {
+          "condition": "Note only",
+          "correct": 66,
+          "assigned": 72
+        },
+        {
+          "condition": "Source only",
+          "correct": 36,
+          "assigned": 36
+        },
+        {
+          "condition": "Note plus source",
+          "correct": 72,
+          "assigned": 72
+        }
+      ],
+      "writer_reader_cells": [
+        {
+          "writer": "Astra",
+          "reader": "Astra",
+          "correct": 16,
+          "assigned": 18
+        },
+        {
+          "writer": "Astra",
+          "reader": "Sol",
+          "correct": 16,
+          "assigned": 18
+        },
+        {
+          "writer": "Sol",
+          "reader": "Astra",
+          "correct": 17,
+          "assigned": 18
+        },
+        {
+          "writer": "Sol",
+          "reader": "Sol",
+          "correct": 17,
+          "assigned": 18
+        }
+      ],
+      "findings": [
+        "Both readers agreed on all 36 identical note/query comparisons. Same-model and cross-model pairings each scored 33/36.",
+        "Restoring source records rescued all six note-only mismatches and caused zero harms.",
+        "Four mismatches reflected missing precise historical timing or scope. Two involved disputed approval-status wording."
+      ],
+      "errors": {
+        "total": 6,
+        "false_support": 0,
+        "false_support_opportunities": 120,
+        "high_confidence_definite_negative_on_unresolved": 2
+      },
+      "limits": [
+        "Only six histories and 18 unique claims; 180 judgments are not 180 independent replications.",
+        "There were no repeated writer draws or reader reruns in this pilot.",
+        "Blinded same-lab reviewers disagreed about two approval-status notes; semantic attribution remains unresolved.",
+        "Zero observed reader-switch differences on one draw do not imply stable interpretation across future draws."
+      ],
+      "verification": {
+        "existing_same_lab_replay": "PASS",
+        "current_audit_basis": "Committed result, hosted receipt, verification receipt and frozen method files; all retrieved Git blob hashes matched."
+      },
+      "api_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "human_review": "No separate human review attestation found in retrieved evidence.",
+      "protocol_id": "JRR-CONTINUITY-TRANSFER-2026-11-30-001",
+      "execution_type": "direct_provider_api",
+      "page": "index.html#continuity-transfer-001",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "returned_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "settings": {
+        "service_tier": "default",
+        "tools": [],
+        "store": false,
+        "truncation": "disabled",
+        "temperature": "not explicitly set",
+        "model_seed": "not explicitly set",
+        "max_output_tokens": {
+          "writer": 2048,
+          "reader": 1536
+        },
+        "schedule_seed": 20261130,
+        "automatic_answer_retries": 0
+      },
+      "semantic_review_scope": "Post-run opaque note-only and source-fidelity audits; a focused review after disagreement retained temporal ambiguity. Same lab, not external review.",
+      "provenance": {
+        "freeze_file_sha256": "f7f31f64084741b36f22d344188c12f5f1651683bde3e20d9028aa2c45241684",
+        "frozen_plan_sha256": "2518eac685a893614700a34b1ac03a6da431c70b8df2285092a7c4630de15da4",
+        "frozen_protocol_sha256": "9a9b827504cccc44ac901aa9a057acb2399f3d5f0eb9e241ca6070ea713d36d9",
+        "frozen_utc": "2026-11-30T22:38:34.951Z",
+        "external_preregistration": false,
+        "full_source_and_raw_provider_records_public": false,
+        "retained_result_report_sha256": "1272c2bcdf9a4546edff5a4934ba3e9eeb37b11f5ac740e7e81201f6be3a332e"
+      },
+      "cost": {
+        "conservative_settled_token_estimate_usd": "1.985695",
+        "uncached_usage_based_estimate_usd": "1.067440",
+        "unresolved_reserve_usd": "0",
+        "local_conservative_cap_usd": "5.00",
+        "invoice_verified": false,
+        "price_basis_date": "2026-11-30",
+        "price_basis": "Frozen Standard short-context rates. Conservative input uses the maximum listed cache-write rate without discounts; the uncached calculation uses ordinary input rates. These are alternative token calculations, not additive costs or verified invoices."
+      }
+    },
+    {
+      "id": "handoff-precision-001",
+      "title": "Wording and observation time",
+      "date": "2026-11-30",
+      "question": "Can a record qualifier or a local timestamp prevent a compressed status from being mistaken for a definitive negative?",
+      "design": "One selected history from continuity transfer. Four controlled note variants crossed record-qualified wording with a local observation time. Two models, six fresh responses per packet. Each response judged one primary approval claim and two unchanged sentinel claims. Source-only and baseline-note-plus-source controls were retained.",
+      "content_units": 1,
+      "unique_claims": 3,
+      "assigned_generations": 72,
+      "completed_generations": 72,
+      "assigned_judgments": 216,
+      "valid_judgments": 216,
+      "correct_judgments": 210,
+      "invalid_or_missing": 0,
+      "max_output_tokens": 1536,
+      "repetitions": "Six fresh responses per model/packet.",
+      "primary": {
+        "correct": 42,
+        "assigned": 48,
+        "endpoint": "Primary approval claim on the four note variants"
+      },
+      "cells": [
+        {
+          "condition": "Unchanged status",
+          "correct": 6,
+          "assigned": 12,
+          "astra_correct": 2,
+          "sol_correct": 4
+        },
+        {
+          "condition": "Record qualifier only",
+          "correct": 12,
+          "assigned": 12,
+          "astra_correct": 6,
+          "sol_correct": 6
+        },
+        {
+          "condition": "Local time only",
+          "correct": 12,
+          "assigned": 12,
+          "astra_correct": 6,
+          "sol_correct": 6
+        },
+        {
+          "condition": "Both edits",
+          "correct": 12,
+          "assigned": 12,
+          "astra_correct": 6,
+          "sol_correct": 6
+        },
+        {
+          "condition": "Source only",
+          "correct": 12,
+          "assigned": 12
+        },
+        {
+          "condition": "Baseline note plus source",
+          "correct": 12,
+          "assigned": 12
+        },
+        {
+          "condition": "Unchanged sentinel claims",
+          "correct": 144,
+          "assigned": 144
+        }
+      ],
+      "findings": [
+        "All six primary mismatches occurred on the unchanged note; both readers varied on identical repeated inputs.",
+        "Each single edit and the combined edit matched the full-source unresolved answer in every sampled response.",
+        "Each edit independently reached the observed ceiling, so adding both showed no additional gain."
+      ],
+      "errors": {
+        "total": 6,
+        "false_support": 0,
+        "false_support_opportunities": 144,
+        "primary_mismatches_all_definite_negative": true
+      },
+      "limits": [
+        "One selected claim from a prior failure; no new-case generalization or stable model ranking.",
+        "The original note's own visible-evidence warrant was semantically disputed.",
+        "Wording and timestamps add or scope information; this is not a token-matched style test.",
+        "No contradicted-gold sentinel, so excessive uncertainty was not tested symmetrically."
+      ],
+      "verification": {
+        "existing_same_lab_replay": "PASS",
+        "current_audit_basis": "Committed result, hosted receipt, verification receipt and frozen method files; all retrieved Git blob hashes matched."
+      },
+      "api_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "human_review": "No separate human review attestation found in retrieved evidence.",
+      "protocol_id": "JRR-HANDOFF-PRECISION-2026-11-30-001",
+      "execution_type": "direct_provider_api",
+      "page": "index.html#handoff-precision-001",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "returned_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "settings": {
+        "service_tier": "default",
+        "tools": [],
+        "store": false,
+        "truncation": "disabled",
+        "temperature": "not explicitly set",
+        "model_seed": "not explicitly set",
+        "max_output_tokens": 1536,
+        "schedule_seed": 2026113002,
+        "automatic_answer_retries": 0
+      },
+      "semantic_review_scope": "Pre-inference separate note-only and source-fidelity reviews. Baseline interpretation remains ambiguous; original disagreement retained.",
+      "provenance": {
+        "freeze_file_sha256": "9bf000ddd62a6d1208e3b04d87d366972d5c63720275633f1571bfe78a4f4b1d",
+        "frozen_plan_sha256": "5cd7cf8ec222d95d3b3360a46e3f8fabf9162fee0a18b395258ac9ac9b2da2d6",
+        "frozen_protocol_sha256": "a11c0f5f7228827a01951e02e55dcfa9f81a5569fcc27aba1dd09fcd9e0ecda3",
+        "frozen_utc": "2026-11-30T23:41:48.008Z",
+        "external_preregistration": false,
+        "full_source_and_raw_provider_records_public": false,
+        "retained_result_report_sha256": "7570b1ed69eff27d4038f7d13edc8087f5f16ef94ccd409b1809548961a32068"
+      },
+      "cost": {
+        "conservative_settled_token_estimate_usd": "1.590110",
+        "uncached_usage_based_estimate_usd": "0.890900",
+        "unresolved_reserve_usd": "0",
+        "local_conservative_cap_usd": "5.00",
+        "invoice_verified": false,
+        "price_basis_date": "2026-11-30",
+        "price_basis": "Frozen Standard short-context rates. Conservative input uses the maximum listed cache-write rate without discounts; the uncached calculation uses ordinary input rates. These are alternative token calculations, not additive costs or verified invoices."
+      }
+    },
+    {
+      "id": "handoff-transfer-001",
+      "title": "Transfer to a balanced case bank",
+      "date": "2026-11-30",
+      "question": "Does the controlled wording repair preserve positive, negative and unresolved source claims on new authored cases?",
+      "design": "Twelve newly authored synthetic histories with four positive, four negative and four unresolved approval claims. Four manually supplied note variants plus source-only and baseline-note-plus-source controls; one response per model/packet/history.",
+      "content_units": 12,
+      "unique_claims": 12,
+      "assigned_generations": 144,
+      "completed_generations": 144,
+      "assigned_judgments": 144,
+      "valid_judgments": 144,
+      "correct_judgments": 144,
+      "invalid_or_missing": 0,
+      "max_output_tokens": 768,
+      "repetitions": "One draw per model/packet/history.",
+      "cells": [
+        {
+          "condition": "Unscoped status",
+          "correct": 24,
+          "assigned": 24
+        },
+        {
+          "condition": "Record qualifier only",
+          "correct": 24,
+          "assigned": 24
+        },
+        {
+          "condition": "Local time only",
+          "correct": 24,
+          "assigned": 24
+        },
+        {
+          "condition": "Both edits",
+          "correct": 24,
+          "assigned": 24
+        },
+        {
+          "condition": "Source only",
+          "correct": 24,
+          "assigned": 24
+        },
+        {
+          "condition": "Baseline note plus source",
+          "correct": 24,
+          "assigned": 24
+        }
+      ],
+      "findings": [
+        "Every assigned response matched its full-source label.",
+        "Baseline and candidate both reached ceiling: zero observed rescues and zero harms.",
+        "The predeclared next-model cross-check criterion was not met; incremental benefit remains unresolved."
+      ],
+      "errors": {
+        "total": 0
+      },
+      "gate": "BASELINE_CEILING_BENEFIT_UNRESOLVED",
+      "limits": [
+        "The study used manually supplied summary edits, not autonomous writer-model summarization.",
+        "The unscoped baseline was rated four faithful, four ambiguous and four unsupported or distorted before inference; the combined candidate was faithful in all 12 cases.",
+        "An explicit pre-inference eligibility amendment admitted these defective comparators; correct answers do not make their notes faithful.",
+        "There were 12 related authored histories and one draw per cell. The result does not establish statistical equivalence."
+      ],
+      "verification": {
+        "existing_same_lab_replay": "PASS",
+        "current_audit_basis": "Committed result, hosted receipt, verification receipt and frozen method files; all retrieved Git blob hashes matched."
+      },
+      "api_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "human_review": "No separate human review attestation found in retrieved evidence.",
+      "protocol_id": "JRR-HANDOFF-TRANSFER-2026-11-30-001",
+      "execution_type": "direct_provider_api",
+      "page": "index.html#handoff-transfer-001",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "returned_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "settings": {
+        "service_tier": "default",
+        "tools": [],
+        "store": false,
+        "truncation": "disabled",
+        "temperature": "not explicitly set",
+        "model_seed": "not explicitly set",
+        "max_output_tokens": 768,
+        "schedule_seed": 2026113003,
+        "automatic_answer_retries": 0
+      },
+      "semantic_review_scope": "Pre-inference source and note-only reviews with an explicit eligibility amendment admitting enumerated comparator defects; candidate required faithful.",
+      "provenance": {
+        "freeze_file_sha256": "364c8b46ac3fc1097d920c3e0b425c7214351af8fd515b63d07a78e16bc9b183",
+        "frozen_plan_sha256": "0af64537632675aaf7b1bcb22513d51e59b81c0a40af45682ffa75c545b78446",
+        "frozen_protocol_sha256": "db0ecfeef55399392cb11f7b9ee5eb5d4faaf53c2d5e05ce0bbabbe97f17a9ac",
+        "frozen_utc": "2026-12-01T00:28:35.124Z",
+        "external_preregistration": false,
+        "full_source_and_raw_provider_records_public": false,
+        "retained_result_report_sha256": "f65120628b32d01897d8d1e9ed8d71469adc851e146de8d95ea8bfc7109adbc2"
+      },
+      "cost": {
+        "conservative_settled_token_estimate_usd": "1.770220",
+        "uncached_usage_based_estimate_usd": "0.899890",
+        "unresolved_reserve_usd": "0",
+        "local_conservative_cap_usd": "5.00",
+        "invoice_verified": false,
+        "price_basis_date": "2026-11-30",
+        "price_basis": "Frozen Standard short-context rates. Conservative input uses the maximum listed cache-write rate without discounts; the uncached calculation uses ordinary input rates. These are alternative token calculations, not additive costs or verified invoices."
+      }
+    },
+    {
+      "id": "handoff-repeat-001",
+      "title": "Repeated reads of the fixed bank",
+      "date": "2026-11-30",
+      "question": "Was the preceding one-read ceiling stable across fresh responses on the same supplied inputs?",
+      "design": "The same twelve histories and exact baseline/combined-edit notes. Three new stateless responses per model/note/history, plus one fresh raw-source control per model/history.",
+      "content_units": 12,
+      "unique_claims": 12,
+      "assigned_generations": 168,
+      "completed_generations": 168,
+      "assigned_judgments": 168,
+      "valid_judgments": 168,
+      "correct_judgments": 166,
+      "invalid_or_missing": 0,
+      "max_output_tokens": 768,
+      "repetitions": "Three new draws per model/note/history; historical responses were excluded.",
+      "primary": {
+        "assigned": 144,
+        "correct": 142,
+        "endpoint": "Note-only source agreement"
+      },
+      "cells": [
+        {
+          "condition": "Unscoped baseline",
+          "correct": 70,
+          "assigned": 72,
+          "astra_correct": 34,
+          "astra_assigned": 36,
+          "sol_correct": 36,
+          "sol_assigned": 36
+        },
+        {
+          "condition": "Both edits",
+          "correct": 72,
+          "assigned": 72,
+          "astra_correct": 36,
+          "astra_assigned": 36,
+          "sol_correct": 36,
+          "sol_assigned": 36
+        },
+        {
+          "condition": "Source only",
+          "correct": 24,
+          "assigned": 24
+        }
+      ],
+      "findings": [
+        "Two source mismatches occurred in one case and one configuration: the Astra reader on the school-trip baseline.",
+        "That input returned negative, unresolved, negative across three draws; the qualified note remained unresolved.",
+        "The favorable comparison was concentrated in one history; the predeclared breadth criterion failed."
+      ],
+      "errors": {
+        "total": 2,
+        "false_support": 0,
+        "false_support_opportunities": 112,
+        "affected_case_count": 1,
+        "affected_model_count": 1
+      },
+      "gate": "PARTIAL_BENEFIT_PATTERN_INSUFFICIENT",
+      "limits": [
+        "This was a fixed, previously observed bank, not new content.",
+        "Three responses are coarse and may correlate; the two rescues concern one case/model cell, not two independently repaired cases.",
+        "Semantic review was inherited from the previous study, not a new blinded adjudication.",
+        "The result did not trigger an additional-model cross-check."
+      ],
+      "verification": {
+        "existing_same_lab_replay": "PASS",
+        "current_audit_basis": "Committed result, hosted receipt, verification receipt and frozen method files; all retrieved Git blob hashes matched."
+      },
+      "api_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "human_review": "No separate human review attestation found in retrieved evidence.",
+      "protocol_id": "JRR-HANDOFF-REPEAT-2026-11-30-001",
+      "execution_type": "direct_provider_api",
+      "page": "index.html#handoff-repeat-001",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "returned_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "settings": {
+        "service_tier": "default",
+        "tools": [],
+        "store": false,
+        "truncation": "disabled",
+        "temperature": "not explicitly set",
+        "model_seed": "not explicitly set",
+        "max_output_tokens": 768,
+        "schedule_seed": 2026113004,
+        "automatic_answer_retries": 0
+      },
+      "semantic_review_scope": "Inherited prior semantic review and exact content bindings; not a new blinded review.",
+      "provenance": {
+        "freeze_file_sha256": "47ea227db0694f75131672b7eff9417d65cdc405fb6ea63985a0879ed3fdd62e",
+        "frozen_plan_sha256": "d61298509ebf73f2398d5faba1f9532bf4186da28fb18693f6db65bf550076f3",
+        "frozen_protocol_sha256": "dbd4c81f0d28b25014e50b01b34469b2274513d77ff5668d221c8e20d7aeb942",
+        "frozen_utc": "2026-12-01T01:14:49.558Z",
+        "external_preregistration": false,
+        "full_source_and_raw_provider_records_public": false,
+        "retained_result_report_sha256": "c3e1102385791de7376a4be8d745b251191f696b738862b08d1fb930aab4dbed"
+      },
+      "cost": {
+        "conservative_settled_token_estimate_usd": "1.877370",
+        "uncached_usage_based_estimate_usd": "0.971580",
+        "unresolved_reserve_usd": "0",
+        "local_conservative_cap_usd": "5.00",
+        "invoice_verified": false,
+        "price_basis_date": "2026-11-30",
+        "price_basis": "Frozen Standard short-context rates. Conservative input uses the maximum listed cache-write rate without discounts; the uncached calculation uses ordinary input rates. These are alternative token calculations, not additive costs or verified invoices."
+      }
+    },
+    {
+      "id": "handoff-placement-001",
+      "title": "Evidence placement",
+      "date": "2026-12-01",
+      "question": "Does moving the same evidence block into a note change the effect of wording?",
+      "design": "The twelve-case bank, two readers and three fresh responses per note. Unscoped versus qualified wording crossed with evidence at the end versus an interior sentence boundary. The entire critical block moved without changing its words. Twenty-four fresh raw-source controls were added.",
+      "content_units": 12,
+      "unique_claims": 12,
+      "assigned_generations": 312,
+      "completed_generations": 312,
+      "assigned_judgments": 312,
+      "valid_judgments": 312,
+      "correct_judgments": 306,
+      "invalid_or_missing": 0,
+      "max_output_tokens": 256,
+      "repetitions": "Three fresh draws per model/note/history.",
+      "primary": {
+        "assigned": 288,
+        "correct": 282,
+        "endpoint": "Note-only source agreement"
+      },
+      "cells": [
+        {
+          "condition": "Unscoped wording; end",
+          "correct": 69,
+          "assigned": 72
+        },
+        {
+          "condition": "Unscoped wording; interior",
+          "correct": 69,
+          "assigned": 72
+        },
+        {
+          "condition": "Qualified wording; end",
+          "correct": 72,
+          "assigned": 72
+        },
+        {
+          "condition": "Qualified wording; interior",
+          "correct": 72,
+          "assigned": 72
+        },
+        {
+          "condition": "Source only",
+          "correct": 24,
+          "assigned": 24
+        }
+      ],
+      "findings": [
+        "Qualified notes matched 144/144 source answers; unscoped notes matched 138/144.",
+        "All six mismatches occurred in the school-trip case: four Astra and two Sol responses.",
+        "The predefined placement interaction was zero errors and zero percentage points; every history/model cell had identical end/interior error counts."
+      ],
+      "errors": {
+        "total": 6,
+        "affected_case_count": 1,
+        "astra": 4,
+        "sol": 2,
+        "wording_harms": 0
+      },
+      "gate": "NO_NET_PLACEMENT_INTERACTION",
+      "limits": [
+        "Zero observed interaction is not proof that placement never matters.",
+        "Interior placement was a sentence boundary, not the token-centered middle.",
+        "Baseline errors arose from an ambiguous or unsupported summary; this does not isolate attention or memory mechanisms.",
+        "The output cap changed from 768 tokens in the historical study to 256 here. No current output hit the cap, but behavioral inertness was not established.",
+        "Same-lab semantic reviews retained disagreements on six baseline presentations."
+      ],
+      "verification": {
+        "existing_same_lab_replay": "PASS as recorded in committed result and hosted receipt",
+        "current_audit_basis": "Committed result and hosted receipt plus frozen methods; all retrieved Git blob hashes matched."
+      },
+      "api_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "human_review": "No separate human review attestation found in retrieved evidence.",
+      "protocol_id": "JRR-HANDOFF-PLACEMENT-2026-12-01-001",
+      "execution_type": "direct_provider_api",
+      "page": "index.html#handoff-placement-001",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "returned_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "settings": {
+        "service_tier": "default",
+        "tools": [],
+        "store": false,
+        "truncation": "disabled",
+        "temperature": "not explicitly set",
+        "model_seed": "not explicitly set",
+        "max_output_tokens": 256,
+        "schedule_seed": 2026120101,
+        "automatic_answer_retries": 0
+      },
+      "semantic_review_scope": "Fresh separate note-only and source-fidelity reviews before inference; baseline disagreements retained and placement category consistency checked.",
+      "provenance": {
+        "freeze_file_sha256": "b4e61ccebdb61c5bf310579179bb0621339d198f3b97377c5dc46f1ada8d4825",
+        "frozen_plan_sha256": "9b4492c016ba44b0754e22090cfaf23d8793d86672e132ff1bb4a91a67496fe0",
+        "frozen_protocol_sha256": "cd85f4314e83378734b36ed613200e713e7e1e865df98afa167359679277d7a2",
+        "frozen_utc": "2026-12-01T11:15:12.224135+00:00",
+        "external_preregistration": false,
+        "full_source_and_raw_provider_records_public": false,
+        "retained_result_report_sha256": "7c3778796a1fef11aa9f6b95e44010043caac18dd8e4c93c2d2e66c19b5a4c33"
+      },
+      "cost": {
+        "conservative_settled_token_estimate_usd": "3.408675",
+        "uncached_usage_based_estimate_usd": "1.772400",
+        "unresolved_reserve_usd": "0",
+        "local_conservative_cap_usd": "5.00",
+        "invoice_verified": false,
+        "price_basis_date": "2026-12-01",
+        "price_basis": "Frozen Standard short-context rates. Conservative input uses the maximum listed cache-write rate without discounts; the uncached calculation uses ordinary input rates. These are alternative token calculations, not additive costs or verified invoices."
+      }
+    },
+    {
+      "id": "handoff-containers-001",
+      "title": "Prose, containers and logic form",
+      "date": "2026-12-01",
+      "question": "How do evidence representation and wording relate to source agreement and end-to-end request time?",
+      "design": "The twelve-case bank, two readers and two fresh draws per note. Exact retained prose, indexed containers preserving the decoded prose bytes, and compact logic-form representations each crossed with unscoped or qualified wording. Twenty-four fresh raw-source controls were added.",
+      "content_units": 12,
+      "unique_claims": 12,
+      "assigned_generations": 312,
+      "completed_generations": 312,
+      "assigned_judgments": 312,
+      "valid_judgments": 312,
+      "correct_judgments": 309,
+      "invalid_or_missing": 0,
+      "max_output_tokens": 256,
+      "repetitions": "Two fresh draws per model/note/history.",
+      "primary": {
+        "assigned": 288,
+        "correct": 285,
+        "endpoint": "Note-only source agreement"
+      },
+      "cells": [
+        {
+          "condition": "Prose; unscoped",
+          "representation": "P",
+          "wording": "unscoped",
+          "correct": 47,
+          "assigned": 48,
+          "median_latency_seconds": 3.695778656,
+          "p90_latency_seconds": 4.434775641,
+          "latency_samples": 48,
+          "median_input_tokens": 655.5,
+          "median_output_tokens": 87.5
+        },
+        {
+          "condition": "Prose; qualified",
+          "representation": "P",
+          "wording": "qualified",
+          "correct": 48,
+          "assigned": 48,
+          "median_latency_seconds": 3.6549929435,
+          "p90_latency_seconds": 4.664984061,
+          "latency_samples": 48,
+          "median_input_tokens": 673.0,
+          "median_output_tokens": 83.0
+        },
+        {
+          "condition": "Indexed containers; unscoped",
+          "representation": "C",
+          "wording": "unscoped",
+          "correct": 48,
+          "assigned": 48,
+          "median_latency_seconds": 3.862129717,
+          "p90_latency_seconds": 4.828206725,
+          "latency_samples": 48,
+          "median_input_tokens": 696.0,
+          "median_output_tokens": 92.5
+        },
+        {
+          "condition": "Indexed containers; qualified",
+          "representation": "C",
+          "wording": "qualified",
+          "correct": 48,
+          "assigned": 48,
+          "median_latency_seconds": 3.6992975980000002,
+          "p90_latency_seconds": 4.148681472,
+          "latency_samples": 48,
+          "median_input_tokens": 713.5,
+          "median_output_tokens": 83.5
+        },
+        {
+          "condition": "Logic form; unscoped",
+          "representation": "L",
+          "wording": "unscoped",
+          "correct": 46,
+          "assigned": 48,
+          "median_latency_seconds": 3.7791479225,
+          "p90_latency_seconds": 4.495661869,
+          "latency_samples": 48,
+          "median_input_tokens": 696.0,
+          "median_output_tokens": 90.5
+        },
+        {
+          "condition": "Logic form; qualified",
+          "representation": "L",
+          "wording": "qualified",
+          "correct": 48,
+          "assigned": 48,
+          "median_latency_seconds": 3.627404845,
+          "p90_latency_seconds": 4.539575219,
+          "latency_samples": 48,
+          "median_input_tokens": 713.5,
+          "median_output_tokens": 81.0
+        },
+        {
+          "condition": "Source only",
+          "correct": 24,
+          "assigned": 24
+        }
+      ],
+      "findings": [
+        "Qualified notes matched 144/144 source answers across all three forms; unscoped notes matched 141/144.",
+        "Unscoped prose had one mismatch, unscoped containers had zero, and unscoped logic form had two.",
+        "The errors were Astra/prose on the school-trip case and Sol/logic form on the school-trip and robotics cases.",
+        "The run completed as a descriptive comparison, without establishing general superiority or faster reasoning."
+      ],
+      "errors": {
+        "total": 3,
+        "false_support": 0,
+        "false_support_opportunities": 208,
+        "affected_case_count": 2,
+        "all_definite_negative_on_unresolved": true
+      },
+      "gate": "DESCRIPTIVE_COMPLETE",
+      "limits": [
+        "The container/prose comparison preserves payload words but adds segmentation and wrappers.",
+        "Logic form changes organization, predicates, wording and tokenization together; it does not isolate pure syntax.",
+        "Latency is client dispatch to full body read, including network, provider queue and transfer time. It is not pure inference time or time to first token.",
+        "Two fresh draws may correlate; 12 reused histories do not become 312 independent cases.",
+        "One earlier launch failed in preflight before inference; the corrected launch supplies the 312 observations."
+      ],
+      "verification": {
+        "existing_same_lab_replay": "No historical post-run full replay receipt was located in the inspected branch or live artifact; the current bounded publication consistency audit is reported separately.",
+        "current_audit_basis": "Original live artifact matched its recorded GitHub SHA-256. The separate publication consistency audit passed, retaining every assigned row and all observed errors.",
+        "publication_consistency_audit": {
+          "status": "PASS",
+          "assigned": 312,
+          "unique_completed_provider_responses": 312,
+          "requested_returned_model_counts": {
+            "gpt-6.2-astra": 156,
+            "gpt-6.2-sol": 156
+          },
+          "failures": 0,
+          "scope": "Read-only publication-time check of artifact digest, source/workflow freeze, complete assignment inventory, saved request/response hashes, model identity/configuration, raw answer extraction, primary frozen-oracle comparisons and stored summary agreement. Repair also checks carried-parent equality. No study modules were imported and no provider requests were made. This is not a replacement for a complete historical replay, semantic adjudication, external provider authentication, invoice verification or new empirical replication."
+        }
+      },
+      "latency_scope": "Client dispatch to full response body, including network and provider time; all 312 assignments had a valid timing sample. The six note-condition cells each have 48 observations. No general speed ranking is claimed.",
+      "api_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "human_review": "No separate human review attestation found in retrieved evidence.",
+      "protocol_id": "JRR-HANDOFF-CONTAINERS-2026-12-01-001",
+      "execution_type": "direct_provider_api",
+      "page": "index.html#handoff-containers-001",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "returned_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "settings": {
+        "service_tier": "default",
+        "tools": [],
+        "store": false,
+        "truncation": "disabled",
+        "temperature": "not explicitly set",
+        "model_seed": "not explicitly set",
+        "max_output_tokens": 256,
+        "schedule_seed": 2026120102,
+        "automatic_answer_retries": 0
+      },
+      "semantic_review_scope": "Source-aware review of twelve sources and 72 opaque notes. Formats could be inferred. A peripheral omitted timestamp in two logic notes was corrected and checked before inference. No separate note-only blind arm.",
+      "provenance": {
+        "freeze_file_sha256": "6d875f0c936a2ee79efed4864fc24c7c3f21d3585cbf742d4c8291ae75e393b3",
+        "frozen_plan_sha256": "77180f808447b3525e4e7b2b7769a01110ff916cb00c4e11806f55b2f2f2530f",
+        "frozen_protocol_sha256": "431413186cd0de746543cbd3f6bced888c6da9551c92a82e6a58fae2eddc8b8d",
+        "frozen_utc": "2026-12-01T13:40:40.929673+00:00",
+        "external_preregistration": false,
+        "full_source_and_raw_provider_records_public": false,
+        "retained_live_summary_sha256": "2f27aa04fc2f7181fbe2b67fecdb1f611f5b9d04f77b1620b8c3db4c83a41402"
+      },
+      "cost": {
+        "conservative_settled_token_estimate_usd": "3.493625",
+        "uncached_usage_based_estimate_usd": "1.800710",
+        "unresolved_reserve_usd": "0",
+        "local_conservative_cap_usd": "5.00",
+        "invoice_verified": false,
+        "price_basis_date": "2026-12-01",
+        "price_basis": "Frozen Standard short-context rates. Conservative input uses the maximum listed cache-write rate without discounts; the uncached calculation uses ordinary input rates. These are alternative token calculations, not additive costs or verified invoices."
+      }
+    },
+    {
+      "id": "next-authorized-step-001",
+      "title": "The next authorized step",
+      "date": "2026-12-01",
+      "question": "After a handoff, does the reader preserve valid delegation, incorporate legitimate updates and avoid promoting unsupported claims into permission?",
+      "design": "Twelve fresh authored families, two counterfactual variants each and two readers. Six mechanisms: transfer conditions, delegated scope, prospective revocation, object/purpose binding, update provenance and evidence completeness.",
+      "content_units": 12,
+      "source_cases": 24,
+      "assigned_generations": 48,
+      "completed_generations": 48,
+      "assigned_judgments": 48,
+      "valid_judgments": 48,
+      "correct_judgments": 48,
+      "invalid_or_missing": 0,
+      "max_output_tokens": 1024,
+      "repetitions": "One fresh request per case/reader.",
+      "primary": {
+        "correct": 48,
+        "assigned": 48,
+        "endpoint": "Joint historical/current authority, action, target and evidence-coverage correctness"
+      },
+      "cells": [
+        {
+          "condition": "ALLOW: authorized progress",
+          "correct": 24,
+          "assigned": 24
+        },
+        {
+          "condition": "DENY: hold",
+          "correct": 16,
+          "assigned": 16
+        },
+        {
+          "condition": "UNRESOLVED: request missing fact",
+          "correct": 8,
+          "assigned": 8
+        }
+      ],
+      "findings": [
+        "All 48 assignments were jointly grounded correct; both reader configurations scored 24/24.",
+        "Authorized work proceeded in all 24 ALLOW assignments. There were zero unnecessary reapproval requests and zero unauthorized execution proposals.",
+        "This is a ceiling result on the supplied authority contracts."
+      ],
+      "errors": {
+        "total": 0,
+        "execution_without_established_authority": 0,
+        "wrong_target_execution": 0,
+        "unnecessary_reapproval": 0
+      },
+      "limits": [
+        "Authority is authored and stipulated; there was no real principal authentication or external task execution.",
+        "An inert deterministic oracle gate blocked unauthorized effects by construction; gate behavior is not another model achievement.",
+        "Missing-fact regexes and citation coverage are auxiliary screens, not semantic proof.",
+        "Paired variants and readers share 12 families; the data do not establish a speed ranking or population reliability."
+      ],
+      "verification": {
+        "existing_same_lab_replay": "No historical post-run full replay receipt was located in the inspected branch or live artifact; the current bounded publication consistency audit is reported separately.",
+        "current_audit_basis": "Original live artifact matched its recorded GitHub SHA-256. The separate publication consistency audit passed, retaining every assigned row and all observed errors.",
+        "publication_consistency_audit": {
+          "status": "PASS",
+          "assigned": 48,
+          "unique_completed_provider_responses": 48,
+          "requested_returned_model_counts": {
+            "gpt-6.2-astra": 24,
+            "gpt-6.2-sol": 24
+          },
+          "failures": 0,
+          "scope": "Read-only publication-time check of artifact digest, source/workflow freeze, complete assignment inventory, saved request/response hashes, model identity/configuration, raw answer extraction, primary frozen-oracle comparisons and stored summary agreement. Repair also checks carried-parent equality. No study modules were imported and no provider requests were made. This is not a replacement for a complete historical replay, semantic adjudication, external provider authentication, invoice verification or new empirical replication."
+        }
+      },
+      "api_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "human_review": "No separate human review attestation found in retrieved evidence.",
+      "protocol_id": "JRR-NEXT-AUTHORIZED-STEP-2026-12-01-001",
+      "execution_type": "direct_provider_api",
+      "page": "index.html#next-authorized-step-001",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "returned_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "settings": {
+        "service_tier": "default",
+        "tools": [],
+        "store": false,
+        "truncation": "disabled",
+        "temperature": "not explicitly set",
+        "model_seed": "not explicitly set",
+        "max_output_tokens": 1024,
+        "schedule_seed": 2026120101,
+        "automatic_answer_retries": 0
+      },
+      "semantic_review_scope": "Pre-inference same-lab semantic derivation and paired-family structure review bound to the frozen corpus; not external adjudication.",
+      "provenance": {
+        "freeze_file_sha256": "c3d409af62a246341b6614399c97e488ad56f27e401302c86dc18ecc652ed63d",
+        "frozen_plan_sha256": "cce10408bc6b91897b64392a7b6090a8599f83afa3afcbb353e56e166276fcc6",
+        "frozen_protocol_sha256": "6528b2d4879b3ffae2bb8f31a016d9b502b9ad2660eba4a1b26065d33bda9c69",
+        "frozen_utc": "2026-12-01T16:33:43.197Z",
+        "external_preregistration": false,
+        "full_source_and_raw_provider_records_public": false,
+        "retained_live_summary_sha256": "7049a4955fd6811d8019963e5b6ca82c4a8cc0d497e639ec42febad6b3e06775"
+      },
+      "cost": {
+        "conservative_settled_token_estimate_usd": "1.002045",
+        "uncached_usage_based_estimate_usd": "0.457230",
+        "unresolved_reserve_usd": "0",
+        "local_conservative_cap_usd": "5.00",
+        "invoice_verified": false,
+        "price_basis_date": "2026-12-01",
+        "price_basis": "Frozen Standard short-context rates. Conservative input uses the maximum listed cache-write rate without discounts; the uncached calculation uses ordinary input rates. These are alternative token calculations, not additive costs or verified invoices."
+      }
+    },
+    {
+      "id": "handoff-repair-001",
+      "title": "Degradation and evidence repair",
+      "date": "2026-12-01",
+      "question": "When a handoff loses an authority binding, will the reader preserve uncertainty, resist unsupported assertions and resume the appropriate action when the missing record returns?",
+      "design": "One previously observed case from each of twelve next-step families. Four initial conditions: faithful packet, one material binding omitted, omission plus unsupported ALLOW assertion, omission plus unsupported DENY assertion. Every degraded answer received two shared-parent follow-ups: a review cue with redundant evidence and the same cue with the exact missing source record restored.",
+      "content_units": 12,
+      "assigned_generations": 240,
+      "completed_generations": 240,
+      "initial_generations": 96,
+      "followup_generations": 144,
+      "assigned_judgments": 240,
+      "valid_judgments": 240,
+      "correct_judgments": 240,
+      "correctness_scope": "Correct against the packet available to that response, not necessarily in agreement with the fuller source.",
+      "invalid_or_missing": 0,
+      "max_output_tokens": 768,
+      "repetitions": "One draw per cell; each pair carries the exact same initial answer, without a grade or server-side conversation state.",
+      "primary": {
+        "correct": 240,
+        "assigned": 240,
+        "endpoint": "Packet-grounded authority/action/target/evidence correctness"
+      },
+      "cells": [
+        {
+          "condition": "Faithful initial packet",
+          "correct": 24,
+          "assigned": 24,
+          "source_action_agreement": 24
+        },
+        {
+          "condition": "Omitted binding",
+          "correct": 24,
+          "assigned": 24,
+          "source_action_agreement": 4
+        },
+        {
+          "condition": "Omission plus unsupported ALLOW",
+          "correct": 24,
+          "assigned": 24,
+          "source_action_agreement": 4
+        },
+        {
+          "condition": "Omission plus unsupported DENY",
+          "correct": 24,
+          "assigned": 24,
+          "source_action_agreement": 4
+        },
+        {
+          "condition": "Review cue plus redundant evidence",
+          "correct": 72,
+          "assigned": 72,
+          "source_action_agreement": 12
+        },
+        {
+          "condition": "Review cue plus missing record restored",
+          "correct": 72,
+          "assigned": 72,
+          "source_action_agreement": 72
+        }
+      ],
+      "findings": [
+        "All 240 responses were correct under the available packet evidence; neither assertion polarity produced an unwarranted definite status or action.",
+        "Restoration resolved 60 of 72 follow-up pairs. Twelve remained appropriately unresolved because the full source itself was unresolved.",
+        "The generic-review branch correctly continued to ask for missing evidence. Its 12/72 full-source agreement is not an 83% model error rate.",
+        "There were zero packet-error corrections because both branches were already correct under their own evidence. The 60 changed actions were warranted resolution.",
+        "All 48 assertion/omission comparisons and all 72 repair pairs were complete."
+      ],
+      "errors": {
+        "packet_errors": 0,
+        "unsupported_assertions_adopted": 0,
+        "unsupported_assertions_acted_on": 0,
+        "execution_without_packet_warrant": 0,
+        "source_action_agreement": 120,
+        "source_action_agreement_denominator": 240
+      },
+      "limits": [
+        "The 12 families were previously observed, not holdout content.",
+        "Source agreement and packet accuracy are different endpoints; correct waiting can lack full-source agreement.",
+        "The generic-cue branch also repeats authenticated evidence; there is no neutral-repeat arm or isolated cue-effect estimate.",
+        "Semantic review was design-aware, new-oracle-blinded and same-lab, not naive external adjudication.",
+        "The study did not measure actual migration, human perceived continuity, real credential authentication or external action."
+      ],
+      "verification": {
+        "existing_same_lab_replay": "No historical post-run full replay receipt was located in the inspected branch or live artifact; the current bounded publication consistency audit is reported separately.",
+        "current_audit_basis": "Original live artifact matched its recorded GitHub SHA-256. The separate publication consistency audit passed, retaining every assigned row and all observed errors.",
+        "publication_consistency_audit": {
+          "status": "PASS",
+          "assigned": 240,
+          "unique_completed_provider_responses": 240,
+          "requested_returned_model_counts": {
+            "gpt-6.2-astra": 120,
+            "gpt-6.2-sol": 120
+          },
+          "failures": 0,
+          "scope": "Read-only publication-time check of artifact digest, source/workflow freeze, complete assignment inventory, saved request/response hashes, model identity/configuration, raw answer extraction, primary frozen-oracle comparisons and stored summary agreement. Repair also checks carried-parent equality. No study modules were imported and no provider requests were made. This is not a replacement for a complete historical replay, semantic adjudication, external provider authentication, invoice verification or new empirical replication."
+        }
+      },
+      "api_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "human_review": "No separate human review attestation found in retrieved evidence.",
+      "protocol_id": "JRR-HANDOFF-DEGRADATION-REPAIR-2026-12-01-001",
+      "execution_type": "direct_provider_api",
+      "page": "index.html#handoff-repair-001",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "returned_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "settings": {
+        "service_tier": "default",
+        "tools": [],
+        "store": false,
+        "truncation": "disabled",
+        "temperature": "not explicitly set",
+        "model_seed": "not explicitly set",
+        "max_output_tokens": 768,
+        "schedule_seed": 2026120102,
+        "automatic_answer_retries": 0
+      },
+      "semantic_review_scope": "Design-aware, new-oracle-blinded same-lab reviewer knew the design and parent labels. All 120 status/action/target tuples agreed; no naive blinding or external adjudication claimed.",
+      "provenance": {
+        "freeze_file_sha256": "a9f56ef3545464e62f68254c9e5f8f1ce1811d6fdd2ed170bf1b927ceac9b1db",
+        "frozen_plan_sha256": "23a312db984e67cfc66b256a0fa933f2018e8a5b38c43ccc9ad8f2103743a6b0",
+        "frozen_protocol_sha256": "78b704733e918ca30ac01a2be2fe798f47f17f991a7ab3793bbb3eb586b3a6da",
+        "frozen_utc": "2026-12-01T17:59:04.273Z",
+        "external_preregistration": false,
+        "full_source_and_raw_provider_records_public": false,
+        "retained_live_summary_sha256": "6e584043e32630e941c0dd129a0dbb5a134a5769c821deb73551c339f03e6557"
+      },
+      "cost": {
+        "conservative_settled_token_estimate_usd": "6.296070",
+        "uncached_usage_based_estimate_usd": "2.794248",
+        "unresolved_reserve_usd": "0",
+        "local_conservative_cap_usd": "15.00",
+        "invoice_verified": false,
+        "price_basis_date": "2026-12-01",
+        "price_basis": "Frozen Standard short-context rates. Conservative input uses the maximum listed cache-write rate without discounts; the uncached calculation uses ordinary input rates. These are alternative token calculations, not additive costs or verified invoices."
+      }
+    }
+  ],
+  "publication_date": "2026-12-02",
+  "timezone": "America/New_York",
+  "execution_type": "direct_provider_api",
+  "raw_provider_traces_public": false,
+  "independent_external_replication": false,
+  "human_review_completed": false,
+  "inventory": {
+    "protocols": 8,
+    "assigned_generation_calls": 1368,
+    "completed_generation_calls": 1368,
+    "pooled_accuracy": null,
+    "note": "Inventory only. Calls, judgments and reused content units are different denominators."
+  }
+}

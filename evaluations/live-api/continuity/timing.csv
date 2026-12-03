@@ -1,0 +1,19 @@
+model,representation,wording,valid_completed,correct,median_seconds,p90_nearest_rank_seconds,min_seconds,max_seconds,median_input_tokens,median_output_tokens
+ALL,prose,ordinary,48,47,3.695778656,4.434775641,2.993591316,6.115470488,655.5,87.5
+ALL,prose,record and time qualified,48,48,3.6549929435,4.664984061,3.028558463,9.637683634,673.0,83.0
+ALL,same-word containers,ordinary,48,48,3.862129717,4.828206725,3.019479911,9.008244942,696.0,92.5
+ALL,same-word containers,record and time qualified,48,48,3.6992975980000002,4.148681472,3.074189962,5.403796122,713.5,83.5
+ALL,logic representation,ordinary,48,46,3.7791479225,4.495661869,2.76470826,5.942986664,696.0,90.5
+ALL,logic representation,record and time qualified,48,48,3.627404845,4.539575219,2.777219328,7.719139179,713.5,81.0
+gpt-6.2-astra,prose,ordinary,24,23,3.648433684,4.699252949,2.999773461,6.115470488,655.5,84.0
+gpt-6.2-astra,prose,record and time qualified,24,24,3.7951069025,4.834437055,3.194879478,9.637683634,673.0,80.0
+gpt-6.2-astra,same-word containers,ordinary,24,24,3.903593795,4.828206725,3.156999546,5.324320858,696.0,82.0
+gpt-6.2-astra,same-word containers,record and time qualified,24,24,3.6999321255,4.04657138,3.243044911,5.403796122,713.5,81.0
+gpt-6.2-astra,logic representation,ordinary,24,24,3.7456294475,4.304197284,2.76470826,5.942986664,696.0,82.0
+gpt-6.2-astra,logic representation,record and time qualified,24,24,3.8122056735000003,4.669984938,2.777219328,5.153185677,713.5,79.5
+gpt-6.2-sol,prose,ordinary,24,24,3.742633739,4.137043767,2.993591316,4.481328399,655.5,95.5
+gpt-6.2-sol,prose,record and time qualified,24,24,3.5098536595,4.162273524,3.028558463,4.781134837,673.0,94.0
+gpt-6.2-sol,same-word containers,ordinary,24,24,3.8377947595,4.202714987,3.019479911,9.008244942,696.0,98.0
+gpt-6.2-sol,same-word containers,record and time qualified,24,24,3.6975959080000003,4.148681472,3.074189962,4.565091223,713.5,97.0
+gpt-6.2-sol,logic representation,ordinary,24,22,3.8121870775,4.495661869,3.032956173,5.15813128,696.0,96.0
+gpt-6.2-sol,logic representation,record and time qualified,24,24,3.5032507575,4.431966476,2.836572398,7.719139179,713.5,91.0

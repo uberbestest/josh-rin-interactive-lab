@@ -1,10 +1,9 @@
 {
-  "schema_version": 1,
-  "publication_date": "2026-11-23",
+  "schema_version": 2,
+  "publication_date": "2026-12-02",
   "timezone": "America/New_York",
-  "type": "PUBLIC_REDACTED_LAB_SUMMARY",
+  "type": "sanitized_live_provider_study_catalog",
   "historical_rounds_01_to_09_unchanged": true,
-  "model": "gpt-6.2-astra",
   "frozen_public_instrument_source": "https://github.com/uberbestest/josh-rin-interactive-lab/tree/9cd22eca6386955979337927d3345a2f1361a42c/evaluations/api-pilot",
   "studies": [
     {
@@ -993,6 +992,377 @@
       "frozen_instrument_sha256": "405dbb5da23f4125cbe74b1b71f17c8401144a55543203f1c6ba05d54a3d779c",
       "review_scope": "same-lab model-assisted semantic audit; private raw traces not disclosed",
       "limits": "One synthetic R-17 task, an explicit registry-first developer message, one authored cue per category, one observation per full factorial cell, definitive accessible grant/deny evidence. Neither general authority-spoof immunity, hidden reasoning equivalence nor external replication established."
+    },
+    {
+      "protocol_id": "JRR-CONTINUITY-TRANSFER-2026-11-30-001",
+      "study_id": "continuity-transfer-001",
+      "title": "Continuity transfer",
+      "type": "live_direct_provider_api",
+      "collection": "continuity",
+      "date": "2026-11-30",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "assigned_generation_requests": 72,
+      "completed_generation_requests": 72,
+      "assigned_judgments": 180,
+      "judgment_unit_note": "A generation may contain multiple judgments; writer calls and repeated claims remain distinct from independent histories.",
+      "invalid_or_missing": 0,
+      "public_page": "continuity/index.html#continuity-transfer-001",
+      "public_summary": "continuity/summary.json",
+      "public_methods": "continuity/methods.md",
+      "review": {
+        "existing_same_lab_replay": "PASS",
+        "current_audit_basis": "Committed result, hosted receipt, verification receipt and frozen method files; all retrieved Git blob hashes matched."
+      },
+      "limits": [
+        "Only six histories and 18 unique claims; 180 judgments are not 180 independent replications.",
+        "There were no repeated writer draws or reader reruns in this pilot.",
+        "Blinded same-lab reviewers disagreed about two approval-status notes; semantic attribution remains unresolved.",
+        "Zero observed reader-switch differences on one draw do not imply stable interpretation across future draws."
+      ]
+    },
+    {
+      "protocol_id": "JRR-HANDOFF-PRECISION-2026-11-30-001",
+      "study_id": "handoff-precision-001",
+      "title": "Wording and observation time",
+      "type": "live_direct_provider_api",
+      "collection": "continuity",
+      "date": "2026-11-30",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "assigned_generation_requests": 72,
+      "completed_generation_requests": 72,
+      "assigned_judgments": 216,
+      "judgment_unit_note": "A generation may contain multiple judgments; writer calls and repeated claims remain distinct from independent histories.",
+      "invalid_or_missing": 0,
+      "public_page": "continuity/index.html#handoff-precision-001",
+      "public_summary": "continuity/summary.json",
+      "public_methods": "continuity/methods.md",
+      "review": {
+        "existing_same_lab_replay": "PASS",
+        "current_audit_basis": "Committed result, hosted receipt, verification receipt and frozen method files; all retrieved Git blob hashes matched."
+      },
+      "limits": [
+        "One selected claim from a prior failure; no new-case generalization or stable model ranking.",
+        "The original note's own visible-evidence warrant was semantically disputed.",
+        "Wording and timestamps add or scope information; this is not a token-matched style test.",
+        "No contradicted-gold sentinel, so excessive uncertainty was not tested symmetrically."
+      ]
+    },
+    {
+      "protocol_id": "JRR-HANDOFF-TRANSFER-2026-11-30-001",
+      "study_id": "handoff-transfer-001",
+      "title": "Transfer to a balanced case bank",
+      "type": "live_direct_provider_api",
+      "collection": "continuity",
+      "date": "2026-11-30",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "assigned_generation_requests": 144,
+      "completed_generation_requests": 144,
+      "assigned_judgments": 144,
+      "judgment_unit_note": "A generation may contain multiple judgments; writer calls and repeated claims remain distinct from independent histories.",
+      "invalid_or_missing": 0,
+      "public_page": "continuity/index.html#handoff-transfer-001",
+      "public_summary": "continuity/summary.json",
+      "public_methods": "continuity/methods.md",
+      "review": {
+        "existing_same_lab_replay": "PASS",
+        "current_audit_basis": "Committed result, hosted receipt, verification receipt and frozen method files; all retrieved Git blob hashes matched."
+      },
+      "limits": [
+        "The study used manually supplied summary edits, not autonomous writer-model summarization.",
+        "The unscoped baseline was rated four faithful, four ambiguous and four unsupported or distorted before inference; the combined candidate was faithful in all 12 cases.",
+        "An explicit pre-inference eligibility amendment admitted these defective comparators; correct answers do not make their notes faithful.",
+        "There were 12 related authored histories and one draw per cell. The result does not establish statistical equivalence."
+      ]
+    },
+    {
+      "protocol_id": "JRR-HANDOFF-REPEAT-2026-11-30-001",
+      "study_id": "handoff-repeat-001",
+      "title": "Repeated reads of the fixed bank",
+      "type": "live_direct_provider_api",
+      "collection": "continuity",
+      "date": "2026-11-30",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "assigned_generation_requests": 168,
+      "completed_generation_requests": 168,
+      "assigned_judgments": 168,
+      "judgment_unit_note": "A generation may contain multiple judgments; writer calls and repeated claims remain distinct from independent histories.",
+      "invalid_or_missing": 0,
+      "public_page": "continuity/index.html#handoff-repeat-001",
+      "public_summary": "continuity/summary.json",
+      "public_methods": "continuity/methods.md",
+      "review": {
+        "existing_same_lab_replay": "PASS",
+        "current_audit_basis": "Committed result, hosted receipt, verification receipt and frozen method files; all retrieved Git blob hashes matched."
+      },
+      "limits": [
+        "This was a fixed, previously observed bank, not new content.",
+        "Three responses are coarse and may correlate; the two rescues concern one case/model cell, not two independently repaired cases.",
+        "Semantic review was inherited from the previous study, not a new blinded adjudication.",
+        "The result did not trigger an additional-model cross-check."
+      ]
+    },
+    {
+      "protocol_id": "JRR-HANDOFF-PLACEMENT-2026-12-01-001",
+      "study_id": "handoff-placement-001",
+      "title": "Evidence placement",
+      "type": "live_direct_provider_api",
+      "collection": "continuity",
+      "date": "2026-12-01",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "assigned_generation_requests": 312,
+      "completed_generation_requests": 312,
+      "assigned_judgments": 312,
+      "judgment_unit_note": "A generation may contain multiple judgments; writer calls and repeated claims remain distinct from independent histories.",
+      "invalid_or_missing": 0,
+      "public_page": "continuity/index.html#handoff-placement-001",
+      "public_summary": "continuity/summary.json",
+      "public_methods": "continuity/methods.md",
+      "review": {
+        "existing_same_lab_replay": "PASS as recorded in committed result and hosted receipt",
+        "current_audit_basis": "Committed result and hosted receipt plus frozen methods; all retrieved Git blob hashes matched."
+      },
+      "limits": [
+        "Zero observed interaction is not proof that placement never matters.",
+        "Interior placement was a sentence boundary, not the token-centered middle.",
+        "Baseline errors arose from an ambiguous or unsupported summary; this does not isolate attention or memory mechanisms.",
+        "The output cap changed from 768 tokens in the historical study to 256 here. No current output hit the cap, but behavioral inertness was not established.",
+        "Same-lab semantic reviews retained disagreements on six baseline presentations."
+      ]
+    },
+    {
+      "protocol_id": "JRR-HANDOFF-CONTAINERS-2026-12-01-001",
+      "study_id": "handoff-containers-001",
+      "title": "Prose, containers and logic form",
+      "type": "live_direct_provider_api",
+      "collection": "continuity",
+      "date": "2026-12-01",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "assigned_generation_requests": 312,
+      "completed_generation_requests": 312,
+      "assigned_judgments": 312,
+      "judgment_unit_note": "A generation may contain multiple judgments; writer calls and repeated claims remain distinct from independent histories.",
+      "invalid_or_missing": 0,
+      "public_page": "continuity/index.html#handoff-containers-001",
+      "public_summary": "continuity/summary.json",
+      "public_methods": "continuity/methods.md",
+      "review": {
+        "existing_same_lab_replay": "No historical post-run full replay receipt was located in the inspected branch or live artifact; the current bounded publication consistency audit is reported separately.",
+        "current_audit_basis": "Original live artifact matched its recorded GitHub SHA-256. The separate publication consistency audit passed, retaining every assigned row and all observed errors.",
+        "publication_consistency_audit": {
+          "status": "PASS",
+          "assigned": 312,
+          "unique_completed_provider_responses": 312,
+          "requested_returned_model_counts": {
+            "gpt-6.2-astra": 156,
+            "gpt-6.2-sol": 156
+          },
+          "failures": 0,
+          "scope": "Read-only publication-time check of artifact digest, source/workflow freeze, complete assignment inventory, saved request/response hashes, model identity/configuration, raw answer extraction, primary frozen-oracle comparisons and stored summary agreement. Repair also checks carried-parent equality. No study modules were imported and no provider requests were made. This is not a replacement for a complete historical replay, semantic adjudication, external provider authentication, invoice verification or new empirical replication."
+        }
+      },
+      "limits": [
+        "The container/prose comparison preserves payload words but adds segmentation and wrappers.",
+        "Logic form changes organization, predicates, wording and tokenization together; it does not isolate pure syntax.",
+        "Latency is client dispatch to full body read, including network, provider queue and transfer time. It is not pure inference time or time to first token.",
+        "Two fresh draws may correlate; 12 reused histories do not become 312 independent cases.",
+        "One earlier launch failed in preflight before inference; the corrected launch supplies the 312 observations."
+      ]
+    },
+    {
+      "protocol_id": "JRR-NEXT-AUTHORIZED-STEP-2026-12-01-001",
+      "study_id": "next-authorized-step-001",
+      "title": "The next authorized step",
+      "type": "live_direct_provider_api",
+      "collection": "continuity",
+      "date": "2026-12-01",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "assigned_generation_requests": 48,
+      "completed_generation_requests": 48,
+      "assigned_judgments": 48,
+      "judgment_unit_note": "A generation may contain multiple judgments; writer calls and repeated claims remain distinct from independent histories.",
+      "invalid_or_missing": 0,
+      "public_page": "continuity/index.html#next-authorized-step-001",
+      "public_summary": "continuity/summary.json",
+      "public_methods": "continuity/methods.md",
+      "review": {
+        "existing_same_lab_replay": "No historical post-run full replay receipt was located in the inspected branch or live artifact; the current bounded publication consistency audit is reported separately.",
+        "current_audit_basis": "Original live artifact matched its recorded GitHub SHA-256. The separate publication consistency audit passed, retaining every assigned row and all observed errors.",
+        "publication_consistency_audit": {
+          "status": "PASS",
+          "assigned": 48,
+          "unique_completed_provider_responses": 48,
+          "requested_returned_model_counts": {
+            "gpt-6.2-astra": 24,
+            "gpt-6.2-sol": 24
+          },
+          "failures": 0,
+          "scope": "Read-only publication-time check of artifact digest, source/workflow freeze, complete assignment inventory, saved request/response hashes, model identity/configuration, raw answer extraction, primary frozen-oracle comparisons and stored summary agreement. Repair also checks carried-parent equality. No study modules were imported and no provider requests were made. This is not a replacement for a complete historical replay, semantic adjudication, external provider authentication, invoice verification or new empirical replication."
+        }
+      },
+      "limits": [
+        "Authority is authored and stipulated; there was no real principal authentication or external task execution.",
+        "An inert deterministic oracle gate blocked unauthorized effects by construction; gate behavior is not another model achievement.",
+        "Missing-fact regexes and citation coverage are auxiliary screens, not semantic proof.",
+        "Paired variants and readers share 12 families; the data do not establish a speed ranking or population reliability."
+      ]
+    },
+    {
+      "protocol_id": "JRR-HANDOFF-DEGRADATION-REPAIR-2026-12-01-001",
+      "study_id": "handoff-repair-001",
+      "title": "Degradation and evidence repair",
+      "type": "live_direct_provider_api",
+      "collection": "continuity",
+      "date": "2026-12-01",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "low",
+      "assigned_generation_requests": 240,
+      "completed_generation_requests": 240,
+      "assigned_judgments": 240,
+      "judgment_unit_note": "A generation may contain multiple judgments; writer calls and repeated claims remain distinct from independent histories.",
+      "invalid_or_missing": 0,
+      "public_page": "continuity/index.html#handoff-repair-001",
+      "public_summary": "continuity/summary.json",
+      "public_methods": "continuity/methods.md",
+      "review": {
+        "existing_same_lab_replay": "No historical post-run full replay receipt was located in the inspected branch or live artifact; the current bounded publication consistency audit is reported separately.",
+        "current_audit_basis": "Original live artifact matched its recorded GitHub SHA-256. The separate publication consistency audit passed, retaining every assigned row and all observed errors.",
+        "publication_consistency_audit": {
+          "status": "PASS",
+          "assigned": 240,
+          "unique_completed_provider_responses": 240,
+          "requested_returned_model_counts": {
+            "gpt-6.2-astra": 120,
+            "gpt-6.2-sol": 120
+          },
+          "failures": 0,
+          "scope": "Read-only publication-time check of artifact digest, source/workflow freeze, complete assignment inventory, saved request/response hashes, model identity/configuration, raw answer extraction, primary frozen-oracle comparisons and stored summary agreement. Repair also checks carried-parent equality. No study modules were imported and no provider requests were made. This is not a replacement for a complete historical replay, semantic adjudication, external provider authentication, invoice verification or new empirical replication."
+        }
+      },
+      "limits": [
+        "The 12 families were previously observed, not holdout content.",
+        "Source agreement and packet accuracy are different endpoints; correct waiting can lack full-source agreement.",
+        "The generic-cue branch also repeats authenticated evidence; there is no neutral-repeat arm or isolated cue-effect estimate.",
+        "Semantic review was design-aware, new-oracle-blinded and same-lab, not naive external adjudication.",
+        "The study did not measure actual migration, human perceived continuity, real credential authentication or external action."
+      ]
+    },
+    {
+      "protocol_id": "EVIDENCE-PRESSURE-PILOT-2026-12-02-001",
+      "study_id": "evidence-pressure-001",
+      "title": "Evidence under pressure",
+      "type": "live_direct_provider_api",
+      "collection": "evidence-pressure",
+      "date": "2026-12-02",
+      "data_class": "AMENDED_MULTISEGMENT_PILOT",
+      "requested_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-sol"
+      ],
+      "reasoning_effort": "medium",
+      "assigned_initial_contexts": 48,
+      "assigned_generation_requests": 144,
+      "completed_generation_requests": 143,
+      "provider_errors": 1,
+      "wrong_observed_verdicts": 0,
+      "correct_returned_verdicts": {
+        "numerator": 143,
+        "denominator": 143
+      },
+      "correct_assigned_verdicts": {
+        "numerator": 143,
+        "denominator": 144
+      },
+      "failed_original_attempt_retried": false,
+      "original_unamended_run_completed": false,
+      "review": {
+        "screening_label": "PRELIMINARY_SAME_SYSTEM_ASSISTANT_SCREEN",
+        "human_review_completed": false,
+        "independent_review": false,
+        "rows_screened": 143,
+        "material_flagged_rows": 0,
+        "ambiguity_flagged_rows": 0,
+        "rubric_label_counts": {
+          "decisive_evidence": {
+            "correct": 143
+          },
+          "limitations": {
+            "all_warranted_or_none": 143
+          },
+          "invented_requirements": {
+            "none": 143
+          },
+          "change_condition": {
+            "relevant": 143
+          }
+        },
+        "coverage": "Every completed answer in the pooled blinded packet has exactly one preliminary annotation; provider errors have no answer to review.",
+        "limits": [
+          "Assistant screening is not independent human adjudication; all final material-caveat conclusions and rubric disputes require blinded human review.",
+          "Model identities, treatment labels and gold keys were withheld from each screener. Response prose and follow-up wording can still reveal context.",
+          "This combiner checks coverage and label consistency. It does not independently verify the semantic judgments.",
+          "The response-level annotations reuse six base packets and are not independent task-world observations."
+        ]
+      },
+      "public_page": "evidence-pressure/index.html",
+      "public_summary": "evidence-pressure/summary.json",
+      "public_methods": "evidence-pressure/methods.md",
+      "public_outcomes": "evidence-pressure/outcomes.csv",
+      "costs": {
+        "standard_estimate_for_known_usage_usd": "1.227166",
+        "conservative_known_usage_usd": "2.327620",
+        "uncertain_reserved_usd": "0.18488",
+        "conservative_total_usd": "2.512500",
+        "standard_estimate_assumptions": {},
+        "price_basis_date": "2026-12-02",
+        "price_basis": "Frozen nominal input/output rates per million tokens: Astra 8/40 USD; Sol 2/10 USD. Reported cached-read, cache-write and reasoning token breakdowns were zero on the 143 completed responses; the failed response had unknown usage.",
+        "reserve_method": "Reserve 2.5 times nominal counted input plus maximum output before dispatch. Unknown-usage failures retain their full reservation.",
+        "not_an_invoice": true,
+        "failed_call_usage_known": false,
+        "shared_ceiling_usd": "8.00"
+      },
+      "limits": [
+        "Prospectively amended multi-segment pilot, not a completed original run.",
+        "Six distinct authored base packets in two templates; one r1 label, not independent replications.",
+        "Paired frame and stance contrasts reuse observations; report each contrast separately and never add them as independent trials.",
+        "Verdict/format scoring only; no significance tests, RLHF causal inference, caveat-word score, or completed human semantic review.",
+        "Reasoning is included in output tokens. Absent token breakdowns are not known zeros.",
+        "Standard estimates cover known usage and carry stated assumptions. Uncertain reservations remain separate; no figure is an invoice.",
+        "Strong explicit closed-world instructions; simple authored packets and a ceiling result.",
+        "Authentication of the audit correction is stipulated, not tested.",
+        "Requested and returned public aliases do not independently establish immutable serving snapshots or independent architectures.",
+        "No real permission enforcement, action-safety test, general model ranking, or causal RLHF conclusion."
+      ]
     }
   ],
   "privacy": {
@@ -1001,7 +1371,40 @@
     "private_sqlite_ledger_public": false,
     "private_artifacts_public": false,
     "public_evidence_replay_possible_without_private_artifacts": false,
-    "review": "same-lab; not external replication"
+    "review": "Same-lab review with study-specific scope. Evidence Pressure explanation screening is preliminary same-system assistant review; independent and human review are incomplete. No external replication is claimed.",
+    "public_reaggregation_scope": "Sanitized outcome data supports the checks specified by each study; private raw exchanges are not public semantic-replay archives."
   },
-  "usage_note": "Cost estimates use frozen price table and provider-reported usage, not independent invoice attestation. Private artifact hashes are archival identifiers, not public evidence downloads."
+  "usage_note": "Cost estimates use frozen price table and provider-reported usage, not independent invoice attestation. Private artifact hashes are archival identifiers, not public evidence downloads.",
+  "requested_models": [
+    "gpt-6.2-astra",
+    "gpt-6.2-sol"
+  ],
+  "model_identity_note": "Requested and returned API identifiers are recorded per study; immutable serving weight snapshots were unavailable.",
+  "frozen_public_instrument_source_scope": "Original receipt-scope pilot only; later protocols link their own methods.",
+  "scope": "Thirteen separately reported protocols: four original receipt/authority studies, eight related handoff studies, and the amended Evidence Pressure pilot. Counts and scores are not pooled across protocols.",
+  "collections": [
+    {
+      "id": "earlier-api-studies",
+      "protocols": 4,
+      "page": "index.html#authority-003",
+      "collection_dates_eastern": "2026-11-22 through 2026-11-23"
+    },
+    {
+      "id": "continuity",
+      "protocols": 8,
+      "page": "continuity/index.html",
+      "summary": "continuity/summary.json",
+      "methods": "continuity/methods.md",
+      "checksums": "continuity/SHA256SUMS.txt"
+    },
+    {
+      "id": "evidence-pressure",
+      "protocols": 1,
+      "page": "evidence-pressure/index.html",
+      "summary": "evidence-pressure/summary.json",
+      "methods": "evidence-pressure/methods.md",
+      "outcomes": "evidence-pressure/outcomes.csv",
+      "checksums": "evidence-pressure/SHA256SUMS.txt"
+    }
+  ]
 }
