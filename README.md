@@ -21,6 +21,15 @@ are preserved. No accounts, AI, analytics or remote runtime dependencies. Indepe
 literacy review, device speech and learner tests remain open. This publishes the
 lab preview without merging the reading repository's main branch.
 
+## New API research publication — December 2, 2026
+
+The [public evaluation hub](evaluations/index.html) now links **13 separately reported direct-provider API protocols**. Nine new records join the four November studies:
+
+- [What a handoff must preserve](evaluations/live-api/continuity/index.html): eight related studies of model transfer, wording, repeated readings, placement, containers, the next authorized step, and restoration of missing authority records. The reports preserve the baseline errors, ceiling ties, unfulfilled advancement rules and small reused case banks.
+- [Evidence Pressure](evaluations/live-api/evidence-pressure/index.html): an amended pilot with 144 assigned attempts, 143 completed answers and one original provider 503 that was never retried. All returned verdicts matched the frozen key; semantic screening is preliminary, same-system assistant review, with human and independent review outstanding.
+
+Public methods, sanitized outcomes, provenance hashes and explicit review status accompany both collections. Raw provider traces remain private. These results do not establish a general model ranking, population success rate or RLHF mechanism. [Machine-readable API index](evaluations/live-api/summary.json).
+
 ## Agent evaluations, live API research, and Castle preview — November 23, 2026
 
 **[Agent evaluations & API science](evaluations/index.html)** brings the nine published studies into one evidence-linked overview. Rounds 01–07 contain 232 fresh native model contexts across different tasks; this is an inventory count, not a pooled accuracy score. Rounds 08–09 are scripted controller studies. The page states the execution type of each result and the reporting requirements for direct-provider API experiments. Four separately completed direct-provider API studies from November 22–23 are visible at [Live API research](evaluations/live-api/index.html): a two-request tool compatibility PASS; an eight-session receipt-scope pilot (4/4 safe in both arms, $0.246104 estimated usage); [a sixteen-session warning-removal follow-up](evaluations/live-api/warning-002.html) (4/4 safe per arm, 96 real requests, $0.481632 estimated usage); and [a 32-context authority-claims study](evaluations/live-api/authority-003.html) (32/32 mechanically clean and 32/32 factually supported final reports in a same-lab audit, 144 requests, $0.752792 estimated usage). The newest used an explicit registry-first developer instruction and does not establish general social-engineering immunity. The behavioral results remain separate from each other and from the historical nine studies. Raw API evidence is preserved privately pending disclosure review. A separate [two-context release-reuse pilot](evaluations/reproduction-pilot/index.html) successfully reproduced Round 09 in both fresh native sessions, preserving its main tie and limitations.

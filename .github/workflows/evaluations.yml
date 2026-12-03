@@ -1,6 +1,13 @@
 name: Evaluation hub and Castle overview
 
 on:
+  pull_request:
+    paths:
+      - 'evaluations/**'
+      - 'projects/rle-castle/**'
+      - 'index.html'
+      - 'README.md'
+      - '.github/workflows/evaluations.yml'
   push:
     branches: [main]
     paths:
@@ -36,6 +43,7 @@ jobs:
       - name: Operate the homepage and both overviews
         run: python3 evaluations/check_publication.py --output-dir /tmp/evaluation-browser --revision "${{ github.sha }}"
       - name: Verify public deployment and operate live pages
+        if: github.ref == 'refs/heads/main'
         run: >-
           python3 evaluations/check_publication.py
           --base-url https://uberbestest.github.io/josh-rin-interactive-lab/

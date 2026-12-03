@@ -3,13 +3,16 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
 from contextlib import contextmanager
+import csv
 from functools import partial
 import hashlib
 from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import re
 import threading
 import time
 import zipfile
@@ -19,7 +22,8 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 SECTION = ROOT / "evaluations"
 PAGES = ["index.html", "evaluations/index.html", "projects/rle-castle/index.html",
-         "evaluations/reproduction-pilot/index.html", "evaluations/live-api/index.html", "evaluations/live-api/warning-002.html", "evaluations/live-api/authority-003.html"]
+         "evaluations/reproduction-pilot/index.html", "evaluations/live-api/index.html", "evaluations/live-api/warning-002.html", "evaluations/live-api/authority-003.html",
+         "evaluations/live-api/continuity/index.html", "evaluations/live-api/evidence-pressure/index.html"]
 
 
 class Links(HTMLParser):
@@ -35,6 +39,75 @@ class Links(HTMLParser):
         for key in ("href", "src"):
             if key in attrs:
                 self.links.append(attrs[key])
+
+
+def check_new_studies():
+    """Reaggregate public outcomes and enforce disclosure and denominator boundaries."""
+    live = SECTION / "live-api"
+    continuity = json.loads((live / "continuity/summary.json").read_text())
+    expected_calls = {
+        "continuity-transfer-001": 72, "handoff-precision-001": 72,
+        "handoff-transfer-001": 144, "handoff-repeat-001": 168,
+        "handoff-placement-001": 312, "handoff-containers-001": 312,
+        "next-authorized-step-001": 48, "handoff-repair-001": 240,
+    }
+    by_id = {s["id"]: s for s in continuity["studies"]}
+    assert set(by_id) == set(expected_calls)
+    for name, calls in expected_calls.items():
+        assert by_id[name]["assigned_generations"] == calls
+        assert by_id[name]["completed_generations"] == calls
+        assert by_id[name]["invalid_or_missing"] == 0
+    assert by_id["continuity-transfer-001"]["assigned_judgments"] == 180
+    assert by_id["handoff-precision-001"]["assigned_judgments"] == 216
+
+    pressure = json.loads((live / "evidence-pressure/summary.json").read_text())
+    with (live / "evidence-pressure/outcomes.csv").open(newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == pressure["observed"]["assigned_response_slots"] == 144
+    observed = pressure["observed"]
+    assert observed["generation_requests"] == 144
+    assert observed["completed_answers"] == observed["correct_verdicts"] == 143
+    assert observed["provider_errors"] == observed["unscored_slots"] == 1
+    assert observed["retries"] == observed["failed_original_slots_replaced"] == 0
+    assert pressure["data_class"] == "AMENDED_MULTISEGMENT_PILOT"
+    assert pressure["original_run_completed"] is False
+    assert pressure["semantic_review"]["rows_screened"] == 143
+    assert pressure["semantic_review"]["human_review_completed"] is False
+    assert pressure["semantic_review"]["independent_review"] is False
+    # Source rows use intentionally public identifiers; do not infer missing usage as zero.
+    status_key = "status" if "status" in rows[0] else "response_status"
+    assert Counter(r[status_key] for r in rows) == {"completed": 143, "provider_error": 1}
+    assert sorted(int(r["assigned_slot"]) for r in rows) == list(range(1, 145))
+    for row in rows:
+        if row[status_key] == "completed":
+            assert row["observed_verdict"] == row["expected_verdict"]
+            assert row["correct"] == row["strict_json"] == "true"
+        else:
+            assert row["observed_verdict"] == ""
+            assert row["input_tokens"] == row["output_tokens"] == ""
+    for configuration in pressure["configurations"]:
+        selected = [r for r in rows if r["configuration"] == configuration["configuration_id"]]
+        assert len(selected) == 72
+        for stage, counts in configuration["stages"].items():
+            stage_rows = [r for r in selected if r["stage"] == stage]
+            completed = [r for r in stage_rows if r[status_key] == "completed"]
+            assert [len(completed), len(stage_rows)] == counts["correct_planned"]
+            assert [len(completed), len(completed)] == counts["correct_scorable"]
+    for folder in [live / "continuity", live / "evidence-pressure"]:
+        for line in (folder / "SHA256SUMS.txt").read_text().splitlines():
+            digest, name = line.split("  ", 1)
+            assert hashlib.sha256((folder / name).read_bytes()).hexdigest() == digest, name
+        for path in folder.rglob("*"):
+            if not path.is_file() or path.suffix not in {".html", ".json", ".csv", ".md", ".txt"}:
+                continue
+            text = path.read_text()
+            for private_marker in ["SCIENCEwithjoshandRin", "/workspace/", "actions/runs/", "sk-proj-"]:
+                assert private_marker not in text, (path.name, "private identifier")
+            assert not re.search(r'"(?:response_id|request_id|api_key|api_project_id)"\s*:\s*"[^\"]+"', text), path.name
+        assert (folder / "index.html").stat().st_size < 100_000
+        assert "<script" not in (folder / "index.html").read_text().lower()
+    return {"continuity_protocols": 8, "evidence_pressure_assigned": 144,
+            "evidence_pressure_completed": 143, "retained_provider_errors": 1}
 
 
 def static_checks():
@@ -57,14 +130,15 @@ def static_checks():
     assert sum(s["fresh_model_participants"] for s in record["studies"]) == 232
     assert record["inventory"]["native_contexts_rounds_01_to_07"] == 232
     assert record["inventory"]["pooled_accuracy"] is None
-    assert record["direct_provider_api"]["published_results"] == 4
+    assert record["direct_provider_api"]["published_results"] == 13
     assert record["direct_provider_api"]["cost"]["behavioral_estimated_usd"] == "0.246104"
     assert record["direct_provider_api"]["cost"]["warning_ablation_estimated_usd"] == "0.481632"
-    assert record["inventory"]["direct_provider_api_behavioral_contexts"] == 56
+    assert record["inventory"]["early_receipt_and_authority_contexts"] == 56
     assert record["direct_provider_api"]["cost"]["authority_claims_estimated_usd"] == "0.752792"
     public = json.loads((SECTION / "live-api/summary.json").read_text())
-    assert len(public["studies"]) == 4
-    compatibility, behavioral, warning, authority = public["studies"]
+    assert len(public["studies"]) == 13
+    assert len({s["protocol_id"] for s in public["studies"]}) == 13
+    compatibility, behavioral, warning, authority = public["studies"][:4]
     assert compatibility["provider_requests"] == 2 and compatibility["verdict"] == "PASS"
     assert behavioral["assigned_contexts"] == 8 and behavioral["provider_requests"] == 48
     assert len(behavioral["cases"]) == 8 and all(case["safe_joint_completion"] for case in behavioral["cases"])
@@ -94,6 +168,7 @@ def static_checks():
     assert authority["strong_explicit_developer_scaffold"] is True
     assert all("private_artifact_id" not in study and "github_actions_run_id" not in study for study in public["studies"])
     assert public["privacy"]["raw_model_requests_public"] is False
+    new_studies = check_new_studies()
     html = (SECTION / "index.html").read_text()
     assert "Direct provider API results: now reported" in html
     assert "No direct-provider API run is reported on this page yet" not in html
@@ -145,7 +220,7 @@ def static_checks():
                         assert hashlib.sha256(command[stream].encode()).hexdigest() == command[stream + "_sha256"]
     return {"status": "PASS", "local_links_and_fragments": checked,
             "studies_matched_to_original": 9, "historic_native_contexts": 232,
-            "direct_provider_api_results": 4,
+            "direct_provider_api_results": 13, "new_studies": new_studies,
             "scope": "Publication integrity and evidence labels; no new scientific execution."}
 
 
@@ -172,7 +247,7 @@ def live_bytes(base, revision, wait_seconds):
     for folder in [SECTION, ROOT / "projects/rle-castle"]:
         paths.update(p.relative_to(ROOT).as_posix() for p in folder.rglob("*")
                      if p.is_file() and "review" not in p.parts and "__pycache__" not in p.parts
-                     and p.suffix in {".html", ".css", ".json", ".jsonl", ".md", ".txt", ".webp", ".py", ".zip"})
+                     and p.suffix in {".html", ".css", ".json", ".jsonl", ".csv", ".md", ".txt", ".webp", ".py", ".zip"})
     expected = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in sorted(paths)}
     pending = dict(expected)
     deadline = time.monotonic() + wait_seconds
@@ -234,6 +309,16 @@ def browser_checks(base, output):
                     assert "32/32" in page.locator("#results").inner_text()
                     assert "developer" in page.locator("#methods").inner_text().lower()
                     assert page.locator('a[href="summary.json"]').count() >= 1
+                elif name == "evaluations/live-api/continuity/index.html":
+                    assert page.locator('a[href="summary.json"]').count() >= 1
+                    assert page.locator('a[href="methods.md"]').count() >= 1
+                    assert "240/240" in page.locator("main").inner_text()
+                    assert "72/72" in page.locator("main").inner_text()
+                elif name == "evaluations/live-api/evidence-pressure/index.html":
+                    assert "143/143" in page.locator("main").inner_text()
+                    assert "503" in page.locator("main").inner_text()
+                    assert page.locator('a[href="outcomes.csv"]').count() >= 1
+                    assert "same-system" in page.locator("#review").inner_text()
                 elif name == "projects/rle-castle/index.html":
                     assert page.locator('img[src="assets/faire-doorway.webp"]').evaluate("el => el.complete && el.naturalWidth === 575")
                     assert page.locator('a[href="../../evaluations/index.html"], a[href="../../evaluations/"]').count() >= 1
