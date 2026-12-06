@@ -1,0 +1,35 @@
+name: Work ledger calibration
+
+on:
+  pull_request:
+    paths:
+      - 'experiments/work-that-nobody-counted/**'
+      - '.github/workflows/work-ledger.yml'
+  push:
+    branches: [main, design/winter-workshop-20261206]
+    paths:
+      - 'experiments/work-that-nobody-counted/**'
+      - '.github/workflows/work-ledger.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Reproduce the corrected calibration and check scoring boundaries
+        working-directory: experiments/work-that-nobody-counted
+        run: |
+          node run.mjs verify
+          node test.mjs
+          node --check app.mjs
+      - name: Verify the preserved first run
+        working-directory: experiments/work-that-nobody-counted/revisions/v0.1.0
+        run: node run.mjs verify

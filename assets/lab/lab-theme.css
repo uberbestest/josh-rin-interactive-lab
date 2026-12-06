@@ -99,3 +99,19 @@ body.lab-research .hero{padding-top:35px;}
 @media(max-width:720px){.lab-home .wrap{width:calc(100% - 36px)}.lab-welcome{grid-template-columns:1fr;gap:8px;padding-top:31px;}.lab-welcome h1{font-size:3.25rem;}.lab-room{border-radius:11px;margin-top:9px;margin-bottom:25px;}.lab-picture{aspect-ratio:2.2;object-fit:cover;object-position:center;}.lab-room figcaption{padding:12px 14px;}.lab-ethos{gap:16px;margin-bottom:35px;}.lab-ethos p{font-size:.79rem;}.lab-home .attn-feature{grid-template-columns:1fr;gap:8px;}.lab-home .attn-feature aside{border-left:0;border-top:1px solid var(--line);padding:20px 0 0;}.lab-experiment-grid{grid-template-columns:1fr;}.lab-home .card{padding:25px;}.lab-about{grid-template-columns:1fr;gap:10px;}.lab-home .start-grid a{padding:18px;}.lab-home .section-head{display:block;}.lab-home header .nav-links{gap:4px 16px;}.lab-home header .nav-links a{font-size:.8rem;}.lab-research-ribbon img{width:145px;height:64px;}.lab-research-ribbon p{font-size:.95rem;}}
 @media(max-width:420px){.lab-home .wrap{width:calc(100% - 28px)}.lab-home .start-grid{grid-template-columns:1fr;}.lab-welcome h1{font-size:2.8rem;}.lab-ethos{grid-template-columns:1fr;gap:13px;}.lab-ethos article{display:grid;grid-template-columns:105px 1fr;gap:10px;padding-top:10px;}.lab-ethos b{font-size:.84rem;}.lab-home .card{padding:21px;}.lab-research-ribbon{gap:10px;}.lab-research-ribbon img{width:108px;height:62px;}.lab-research-ribbon p{font-size:.9rem;}.lab-research-ribbon small{font-size:.7rem;}}
 @media(prefers-reduced-motion:reduce){.lab-home *{scroll-behavior:auto!important;transition:none!important;animation:none!important;}.lab-home .open:hover{transform:none;}}
+
+/* Winter entrance and publication shelf, December 2026. */
+.lab-home .start-grid .door-label{color:var(--lab-mint);font:600 .65rem/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.11em;margin-bottom:12px}
+.lab-home .door-footnote{font-size:.81rem;color:var(--lab-dim);margin:17px 0 0;line-height:1.8}
+.lab-publication{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(245px,.8fr);gap:45px;padding:clamp(25px,4vw,44px);border:1px solid #89755c;border-radius:14px;background:linear-gradient(120deg,#302d30,#222b37 62%,#1d3038)}
+.lab-publication h3{font:500 clamp(2rem,4.1vw,3.25rem)/1.12 Georgia,serif;letter-spacing:-.035em;margin:16px 0 21px;color:var(--lab-paper)}
+.lab-publication p{color:var(--lab-dim);font-size:.96rem;line-height:1.8;max-width:580px}
+.lab-publication .eyebrow{font-size:.68rem;color:var(--lab-honey)}
+.lab-publication aside{border-color:#69625f;padding-left:28px}
+.lab-publication aside a{display:block;text-decoration:none;padding:17px 0;border-top:1px solid #4d5861}
+.lab-publication aside a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.lab-publication aside strong{display:block;color:var(--lab-mint);font-size:.96rem;line-height:1.4}
+.lab-publication aside span{display:block;margin-top:6px;color:var(--lab-dim);font-size:.8rem;line-height:1.6}
+@media(max-width:800px){.lab-publication{grid-template-columns:1fr;gap:24px}.lab-publication aside{border-left:0;border-top:1px solid #69625f;padding:20px 0 0}.wide-only{display:none}}
+@media(min-width:721px) and (max-width:1000px){.lab-home .start-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lab-home .start-grid a{padding:18px}}
+@media(min-width:421px) and (max-width:720px){.lab-home .start-grid{grid-template-columns:1fr}}

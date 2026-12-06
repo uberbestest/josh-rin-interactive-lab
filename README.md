@@ -4,6 +4,20 @@
 
 [Browse the gallery](index.html)
 
+## Winter workshop and continuity writing — December 6, 2026
+
+The homepage now offers three entrances: **Read Good**, **playable experiments**, and **research records**. A featured writing shelf links [Continuity Is More Than Memory](https://johnfarseon.substack.com/p/continuity-is-more-than-memory) to the [eight handoff studies](evaluations/live-api/continuity/index.html), the [lossless-handoff exhibit](experiments/the-handoff-that-never-lost-a-word/index.html), and the new bridge ledger. All earlier homepage destination pages remain reachable.
+
+The [winter workshop](assets/lab/winter-workshop.svg) extends the lab's original SVG art: Puddle's little bridge, Mote, Pumpkin Rin's winter scarf, and the goblins' breadstick ledger. [Regeneration source](.publishing/winter-workshop/draw_room.py).
+
+### The Work That Nobody Counted
+
+**[Open the bridge ledger](experiments/work-that-nobody-counted/index.html)** · [Calibration report](experiments/work-that-nobody-counted/REPORT.md) · [Complete results](experiments/work-that-nobody-counted/results.json) · [Scoring revision](experiments/work-that-nobody-counted/REVISIONS.md)
+
+Nine constructed cases cross four ways of carrying correction records through a handoff, for 36 deterministic runs. The exhibit lets visitors reveal each exchange, inspect the participant's actual packet, and compare outcomes with the number of standardized replies. Current changes, expired scope, revoked permission, an unannounced target change, and a tight repair budget are included.
+
+This is **authored instrument calibration**, with no model or human participants. The v0.1.1 scorer distinguishes an action supported by visible authorization from one that merely matches a hidden answer key. The original v0.1.0 run is preserved with the reason for correction. A [separate model-study proposal](experiments/work-that-nobody-counted/MODEL_STUDY.md) remains unexecuted; correction counts do not measure human effort.
+
 ## Read Good — illustrated storybook (November 29, 2026)
 
 **[Open the reading page](projects/read-good/index.html)** · [Testing guide](projects/read-good/method.html) · [Content review](projects/read-good/content-review.html) · [Before/after](projects/read-good/comparison.html)
