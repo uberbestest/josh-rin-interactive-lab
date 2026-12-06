@@ -111,7 +111,9 @@ def inspect(base, output, revision, wait_seconds):
                     page.keyboard.press("Tab")
                     assert page.locator(".skip-link").evaluate("el => el === document.activeElement")
                     page.keyboard.press("Enter")
-                    assert urlsplit(page.url).fragment == "main"
+                    # Key dispatch can return before same-document navigation settles.
+                    page.wait_for_url("**#main", timeout=5000)
+                    assert urlsplit(page.url).fragment == "main", (path, viewport_name, page.url)
                     if "round-" in path:
                         assert page.locator(".tldr dt").all_text_contents() == LABELS
                         assert page.locator(".tldr").evaluate("el => !!(el.compareDocumentPosition(document.querySelector('.content-section')) & Node.DOCUMENT_POSITION_FOLLOWING)")
