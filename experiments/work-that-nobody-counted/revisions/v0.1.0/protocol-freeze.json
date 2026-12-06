@@ -1,0 +1,13 @@
+{
+  "record": "JRR-WORK-NOBODY-COUNTED-2026-12-06-001",
+  "sealedAt": "2026-12-06T21:02:30.304Z",
+  "scope": "Local in-session seal, not independent preregistration",
+  "algorithm": "sha256",
+  "files": {
+    "protocol.json": "27592f844d333442548c057b0907dadcde017be9e8969eca8d8c3b5cf022e833",
+    "engine.mjs": "dd2ed7590efd2d772593cd841ca52d9f79d7dd35550d90c2f0f84ec0b14526c2",
+    "run.mjs": "c9458c2f8d7ac8d9b997b47ab745c08c60e2199bf02592adeb5e2bafea4d0e66",
+    "test.mjs": "edb91f273a14e0f07e671b05015a7fe0c84e06a0e4578bb7d224bbe40e7a7461",
+    "MODEL_STUDY.md": "bd4ccc41b6298e702f64dd567496856b5f4cf53ae633f1f74c38696060fe3bbb"
+  }
+}

@@ -32,8 +32,8 @@
     const lines = [
       'Puddle: “Please keep the receipts. And the crumbs.”',
       'Puddle: “A green checkmark is not a peer review.”',
-      'Puddle: “The goblins have requested a second candy audit.”',
-      'Mote keeps the light on. Puddle keeps an eye on the snacks.'
+      'Puddle: “The bridge is finished. Who counted the explanations?”',
+      'Mote keeps the light on. Puddle is counting the breadsticks.'
     ];
     let next = 0;
     button.addEventListener('click', function () {

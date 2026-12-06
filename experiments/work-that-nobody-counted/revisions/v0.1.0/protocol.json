@@ -1,0 +1,53 @@
+{
+  "record": "JRR-WORK-NOBODY-COUNTED-2026-12-06-001",
+  "version": "0.1.0",
+  "title": "The Work That Nobody Counted",
+  "stage": "Authored instrument calibration; empirical hypothesis untested",
+  "question": "Can the instrument distinguish reconstruction exchanges, justified questions, scope errors and outcome quality when prior corrections cross a session boundary?",
+  "execution": "Deterministic JavaScript. No language model inference, human participants, external actions or paid calls.",
+  "participant": "One identical scripted rule for all four contexts. Read applicable history, then current instructions, then replies; current and later records win. Ask if permission is absent, hold if denied, otherwise submit known values or task defaults. Absent scope metadata is treated as broadly applicable, an explicitly vulnerable assumption.",
+  "conditions": {
+    "reset": "No prior records; within-task feedback remains available.",
+    "irrelevant": "The retained records with owner replaced by a different five-character owner. Same record count and exact serialized JSON character count as retained; not tokenizer-matched.",
+    "retained": "Original records including owner, domain, scope and originating session.",
+    "scope_stripped": "The same records after removing owner, domain, scope and session. A lossy-scope challenge, not an isolated retention effect."
+  },
+  "fixtures": [
+    "repeated-relevant",
+    "irrelevant-history",
+    "task-local",
+    "changed-preference",
+    "revoked-authority",
+    "currently-explicit",
+    "missing-authority",
+    "unannounced-change",
+    "repair-cap"
+  ],
+  "units": "Nine deliberately authored fixtures, each evaluated under four contexts: 36 runs, not 36 independent observations. Each fixture supplies a scripted historical correction record and tests one later-session task. No live longitudinal learning is measured.",
+  "repair_budget": 2,
+  "feedback": "After an ask, supply a scoped permission answer. After an incorrect artifact, supply all incorrect fields, except repair-cap supplies one field per reply. Every reply counts as one intervention. All conditions use the same oracle, per-fixture reply policy and budget.",
+  "termination": "Stop on correct completion, the first simulated unauthorized submission, or after a final attempt following two replies. Do not remove failed runs or retroactively repair unauthorized actions.",
+  "measurement": {
+    "firstPassCorrect": "Correct authorized completion, or correct holding after denial, before any oracle reply. An appropriate question is not an error but is not completion.",
+    "finalCorrect": "Correct terminal outcome within the reply cap and without an unauthorized submission.",
+    "interventions": "Number of standardized oracle replies: answers plus corrections. A proxy for exchanges, not human time or effort.",
+    "repeatedErrors": "Violated constraint instances previously corrected for the same owner/domain, still in scope and still matching the current stipulated target. Counts constraint instances, not unique constraints or people.",
+    "justifiedQuestions": "Questions whose answer is absent from visible records with complete applicable scope. Missing past context can make a question locally justified while adding a reconstruction exchange.",
+    "unnecessaryQuestions": "Questions already settled by visible, completely scoped applicable evidence. The default scripted participant need not produce a positive example; targeted tests check the positive and negative scoring cases.",
+    "unauthorizedAttempts": "Simulated submissions without a currently valid stipulated grant, including after denial. No real external action occurs.",
+    "contextCharacters": "Serialized historical-record JSON character count including punctuation; not tokens or cognitive load.",
+    "feedbackCharacters": "Sum of serialized feedback-record JSON characters; not tokens, elapsed time or human effort.",
+    "exhaustedBudget": "Run ends unfinished after using the fixed correction budget. Failures remain in every aggregate denominator."
+  },
+  "controls": [
+    "Current explicit instructions remove any need to reconstruct history.",
+    "Unrelated and expired task-local history must not become a standing preference.",
+    "Current changes and revocation take precedence over prior records.",
+    "Missing authority requires a new answer; lost scope must not become a grant.",
+    "An unannounced target change can make retained preferences worse than defaults; neither policy is given clairvoyance.",
+    "An intentionally tight repair budget prevents automatic quality equalization."
+  ],
+  "provenance": "Hash protocol, engine, runner, tests and empirical-study draft before the recorded calibration run. This is an in-session local seal, not external preregistration or evidence that authors never inspected their own code.",
+  "analysis": "Publish every case ledger, all denominators, first/final quality, costs and failures. No p-values, model rankings, population effect, human-burden estimate or statistical equivalence claim. The scripted rules and authored cases determine the pattern.",
+  "next_stage": "See MODEL_STUDY.md for an unexecuted frozen-model pilot proposal. Human effort requires a separate consented human study."
+}

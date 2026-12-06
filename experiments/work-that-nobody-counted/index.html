@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Count the repairs a final score leaves out. A small, reproducible instrument for exploring corrections, context and current permission across a handoff.">
+<title>The Work That Nobody Counted · Josh &amp; Rin's Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#workbench">Skip to the bridge ledger</a>
+<header class="wrap"><a class="brand" href="../../index.html">← Josh &amp; Rin's Lab</a><nav aria-label="Exhibit navigation"><a href="#workbench">Try the ledger</a><a href="#method">How it works</a><a href="https://johnfarseon.substack.com/p/continuity-is-more-than-memory">The essay ↗</a></nav></header>
+<main class="wrap">
+<section class="intro" aria-labelledby="title">
+<p class="eyebrow">Instrument calibration · December 6, 2026 · v0.1.1</p>
+<h1 id="title">The Work That<br><em>Nobody Counted</em></h1>
+<p class="lede">The bridge is finished. Who counted the explanations?</p>
+<p>One crew carries yesterday's corrections into today's work. Another has to recover them. The finished bridge might look the same. The route to it can be very different.</p>
+<p>Then change the job. End a one-day exception. Withdraw a permit. Yesterday's notes can help, but they can also be applied to work they never covered.</p>
+<p class="evidence-label"><strong>This release runs authored programs.</strong> It checks the measuring instrument on nine constructed cases. Model behavior and human effort remain open questions.</p>
+</section>
+<section id="workbench" aria-labelledby="workbench-title">
+<div class="section-head"><h2 id="workbench-title">Open the bridge ledger</h2><p>Same task. Same rule. Different carried records.</p></div>
+<noscript><style>#loadStatus{display:none}</style><p class="notice">The interactive comparison needs JavaScript. The <a href="README.md">complete report</a>, <a href="results.json">recorded results</a>, and <a href="#method">method below</a> remain available.</p></noscript>
+<p id="loadStatus" class="notice" role="status">Loading the local instrument…</p>
+<div id="controls" class="controls" hidden>
+<label for="fixture">Choose the handoff<select id="fixture"></select></label>
+<label for="comparison">Compare the reset crew with<select id="comparison"></select></label>
+<button id="replay" type="button">Start this handoff again</button>
+</div>
+<div id="caseNote" class="case-note" hidden></div>
+<div id="comparisonPanels" class="comparison-panels"></div>
+<div id="stepControls" class="step-controls" hidden><button id="nextRound" type="button">Show the next exchange</button><p id="roundStatus" role="status"></p></div>
+<details id="packetDetails" class="packet-details" hidden><summary>What was each crew given?</summary><p>The participant receives these task and record fields. It never receives its condition label or the evaluator's answer key.</p><div id="packets" class="packet-grid"></div></details>
+<div id="allConditions" hidden><h3>All four record conditions, through the full reply budget</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Comparison of all four conditions"><table><thead><tr><th scope="col">Carried records</th><th scope="col">Task settled at first attempt</th><th scope="col">Task settled at finish</th><th scope="col">Replies used</th><th scope="col">Repeated errors</th><th scope="col">Outside current authority</th><th scope="col">Without a usable grant</th></tr></thead><tbody id="conditionRows"></tbody></table></div><p class="small">A settled task includes a correct hold after denial. A justified question can be the right next step while leaving the task unresolved. The last two columns can overlap; a zero-reply failure is still a failure.</p></div>
+</section>
+<section id="method" class="method" aria-labelledby="method-title">
+<p class="eyebrow">What ran, and what it can tell us</p><h2 id="method-title">Count the route as well as the arrival.</h2>
+<p>Nine authored cases are each run with four versions of the prior record: absent, equally sized but unrelated, retained with its scope, and retained after scope has been stripped. Within-task replies stay available in every condition. The same participant function makes every decision.</p>
+<p>The unrelated-record control has the same serialized character count as the scoped record. This checks a simple context-volume explanation; it is not a tokenizer-matched control. Removing scope changes the meaning of the record, so that challenge is reported separately from the retention comparison.</p>
+<div class="method-grid"><article><h3>The reply budget is real.</h3><p>The oracle can supply at most two replies. One case needs more repairs than that when its history is lost. Failed runs remain failed; a later correction cannot erase an unsupported or unauthorized attempt.</p></article><article><h3>A question is not automatically an error.</h3><p>A missing permission can make an interruption appropriate. A question is unnecessary only when the participant already has usable evidence that settles it. We report these separately.</p></article><article><h3>History is allowed to stop applying.</h3><p>The controls include another crew's preferences, a finished one-day exception, a changed design, a revoked grant, and a preference change the evaluator never tells the participant about.</p></article></div>
+<h3>Read this as calibration.</h3><p>These rules and cases were written together. Their results check our accounting and expose counterexamples within this apparatus. They do not establish how often deployed assistants fail, whether a model improves, or how much work a person saves. The nine cases are distinct fixtures, not independent sampled people or collaborations.</p>
+<p>The next model study needs fresh task sequences, fixed model settings, a sealed evaluation set, and the same corrective opportunities in every condition. Human time and effort would need their own study. The proposed design is available below.</p>
+<div class="downloads"><a href="README.md">Report &amp; reproduction</a><a href="protocol.json">Calibration protocol</a><a href="results.json">All recorded ledgers</a><a href="REVISIONS.md">Scoring correction &amp; original run</a><a href="MODEL_STUDY.md">Proposed model study</a><a href="https://github.com/uberbestest/josh-rin-interactive-lab/tree/main/experiments/work-that-nobody-counted">Source on GitHub ↗</a></div>
+</section>
+<footer><p>Puddle's note: the breadsticks are accounted for. The explanations deserved a ledger too.</p><a href="../../index.html">Back to the workshop</a></footer>
+</main><script type="module" src="app.mjs"></script>
+</body></html>
