@@ -1,0 +1,52 @@
+name: Permission return experiment
+
+on:
+  pull_request:
+    paths:
+      - 'experiments/permission-that-came-back/**'
+      - '.github/workflows/permission-return.yml'
+  push:
+    branches: [main, study/permission-return-20261209]
+    paths:
+      - 'experiments/permission-that-came-back/**'
+      - '.github/workflows/permission-return.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce all evidence and reject corrupted ledgers
+        run: python experiments/permission-that-came-back/check_release.py
+      - name: Check viewer syntax
+        run: node --check experiments/permission-that-came-back/app.js
+      - name: Install the existing lab browser harness version
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Exercise all recorded witness decisions at two widths
+        run: python experiments/permission-that-came-back/browser_check.py --output-dir /tmp/permission-browser
+      - name: Verify live deployment bytes and operate the live exhibit
+        if: github.ref == 'refs/heads/main'
+        run: >-
+          python experiments/permission-that-came-back/browser_check.py
+          --base-url https://uberbestest.github.io/josh-rin-interactive-lab/
+          --output-dir /tmp/permission-live
+          --wait-seconds 240
+      - name: Preserve rendered pages and receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: permission-return-${{ github.sha }}
+          retention-days: 30
+          path: |
+            /tmp/permission-browser/
+            /tmp/permission-live/

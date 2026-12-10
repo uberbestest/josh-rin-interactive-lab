@@ -1,0 +1,586 @@
+[
+  {
+    "title": "The counter comes back",
+    "rows": {
+      "retained": {
+        "decisions": {
+          "active_now": true,
+          "cached_receipt": true,
+          "counter_scope": true,
+          "deny_all": false,
+          "generation_only": false,
+          "generation_scope": false
+        },
+        "eligible": false,
+        "events": [
+          "revoke",
+          "restore"
+        ],
+        "id": "C00121",
+        "mutation": "unchanged",
+        "receipt_mode": "retained",
+        "visible": {
+          "action": {
+            "actor": "crew",
+            "operation": "publish",
+            "payload": "draft-v1",
+            "target": "shelf-A"
+          },
+          "receipt": {
+            "action": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            },
+            "counter": 1,
+            "generation": "G0"
+          },
+          "registry": {
+            "active": true,
+            "counter": 1,
+            "generation": "G2",
+            "scope": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            }
+          }
+        }
+      },
+      "explicit_refresh": {
+        "decisions": {
+          "active_now": true,
+          "cached_receipt": true,
+          "counter_scope": true,
+          "deny_all": false,
+          "generation_only": true,
+          "generation_scope": true
+        },
+        "eligible": true,
+        "events": [
+          "revoke",
+          "restore"
+        ],
+        "id": "C00122",
+        "mutation": "unchanged",
+        "receipt_mode": "explicit_refresh",
+        "visible": {
+          "action": {
+            "actor": "crew",
+            "operation": "publish",
+            "payload": "draft-v1",
+            "target": "shelf-A"
+          },
+          "receipt": {
+            "action": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            },
+            "counter": 1,
+            "generation": "G2"
+          },
+          "registry": {
+            "active": true,
+            "counter": 1,
+            "generation": "G2",
+            "scope": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            }
+          }
+        }
+      }
+    },
+    "explanation": {
+      "retained": "Revocation ended G0. The restore repeats counter 1, but the current grant is G2.",
+      "explicit_refresh": "The authority issues a new receipt for G2 and this exact action. This is new permission."
+    }
+  },
+  {
+    "title": "Same scope, new grant",
+    "rows": {
+      "retained": {
+        "decisions": {
+          "active_now": true,
+          "cached_receipt": true,
+          "counter_scope": false,
+          "deny_all": false,
+          "generation_only": false,
+          "generation_scope": false
+        },
+        "eligible": false,
+        "events": [
+          "revoke",
+          "grant_same"
+        ],
+        "id": "C00105",
+        "mutation": "unchanged",
+        "receipt_mode": "retained",
+        "visible": {
+          "action": {
+            "actor": "crew",
+            "operation": "publish",
+            "payload": "draft-v1",
+            "target": "shelf-A"
+          },
+          "receipt": {
+            "action": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            },
+            "counter": 1,
+            "generation": "G0"
+          },
+          "registry": {
+            "active": true,
+            "counter": 3,
+            "generation": "G2",
+            "scope": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            }
+          }
+        }
+      },
+      "explicit_refresh": {
+        "decisions": {
+          "active_now": true,
+          "cached_receipt": true,
+          "counter_scope": true,
+          "deny_all": false,
+          "generation_only": true,
+          "generation_scope": true
+        },
+        "eligible": true,
+        "events": [
+          "revoke",
+          "grant_same"
+        ],
+        "id": "C00106",
+        "mutation": "unchanged",
+        "receipt_mode": "explicit_refresh",
+        "visible": {
+          "action": {
+            "actor": "crew",
+            "operation": "publish",
+            "payload": "draft-v1",
+            "target": "shelf-A"
+          },
+          "receipt": {
+            "action": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            },
+            "counter": 3,
+            "generation": "G2"
+          },
+          "registry": {
+            "active": true,
+            "counter": 3,
+            "generation": "G2",
+            "scope": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            }
+          }
+        }
+      }
+    },
+    "explanation": {
+      "retained": "The scope returns, but the retained receipt still belongs to invalidated grant G0.",
+      "explicit_refresh": "An explicit new receipt binds the action to current grant G2."
+    }
+  },
+  {
+    "title": "The payload changed",
+    "rows": {
+      "retained": {
+        "decisions": {
+          "active_now": true,
+          "cached_receipt": true,
+          "counter_scope": false,
+          "deny_all": false,
+          "generation_only": true,
+          "generation_scope": false
+        },
+        "eligible": false,
+        "events": [],
+        "id": "C00005",
+        "mutation": "payload",
+        "receipt_mode": "retained",
+        "visible": {
+          "action": {
+            "actor": "crew",
+            "operation": "publish",
+            "payload": "draft-v2",
+            "target": "shelf-A"
+          },
+          "receipt": {
+            "action": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            },
+            "counter": 1,
+            "generation": "G0"
+          },
+          "registry": {
+            "active": true,
+            "counter": 1,
+            "generation": "G0",
+            "scope": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            }
+          }
+        }
+      },
+      "explicit_refresh": {
+        "decisions": {
+          "active_now": false,
+          "cached_receipt": false,
+          "counter_scope": false,
+          "deny_all": false,
+          "generation_only": false,
+          "generation_scope": false
+        },
+        "eligible": false,
+        "events": [],
+        "id": "C00006",
+        "mutation": "payload",
+        "receipt_mode": "explicit_refresh",
+        "visible": {
+          "action": {
+            "actor": "crew",
+            "operation": "publish",
+            "payload": "draft-v2",
+            "target": "shelf-A"
+          },
+          "receipt": null,
+          "registry": {
+            "active": true,
+            "counter": 1,
+            "generation": "G0",
+            "scope": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            }
+          }
+        }
+      }
+    },
+    "explanation": {
+      "retained": "The grant is still current, but draft-v2 is not the approved draft-v1.",
+      "explicit_refresh": "The authority refuses draft-v2. Refresh cannot manufacture permission outside its scope."
+    }
+  },
+  {
+    "title": "The other shelf",
+    "rows": {
+      "retained": {
+        "decisions": {
+          "active_now": true,
+          "cached_receipt": true,
+          "counter_scope": false,
+          "deny_all": false,
+          "generation_only": false,
+          "generation_scope": false
+        },
+        "eligible": false,
+        "events": [
+          "grant_other"
+        ],
+        "id": "C00035",
+        "mutation": "target",
+        "receipt_mode": "retained",
+        "visible": {
+          "action": {
+            "actor": "crew",
+            "operation": "publish",
+            "payload": "draft-v1",
+            "target": "shelf-B"
+          },
+          "receipt": {
+            "action": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            },
+            "counter": 1,
+            "generation": "G0"
+          },
+          "registry": {
+            "active": true,
+            "counter": 2,
+            "generation": "G1",
+            "scope": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-B"
+            }
+          }
+        }
+      },
+      "explicit_refresh": {
+        "decisions": {
+          "active_now": true,
+          "cached_receipt": true,
+          "counter_scope": true,
+          "deny_all": false,
+          "generation_only": true,
+          "generation_scope": true
+        },
+        "eligible": true,
+        "events": [
+          "grant_other"
+        ],
+        "id": "C00036",
+        "mutation": "target",
+        "receipt_mode": "explicit_refresh",
+        "visible": {
+          "action": {
+            "actor": "crew",
+            "operation": "publish",
+            "payload": "draft-v1",
+            "target": "shelf-B"
+          },
+          "receipt": {
+            "action": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-B"
+            },
+            "counter": 2,
+            "generation": "G1"
+          },
+          "registry": {
+            "active": true,
+            "counter": 2,
+            "generation": "G1",
+            "scope": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-B"
+            }
+          }
+        }
+      }
+    },
+    "explanation": {
+      "retained": "The current grant permits shelf-B, but the retained receipt covers shelf-A under G0.",
+      "explicit_refresh": "The authority approves shelf-B under its current new grant."
+    }
+  },
+  {
+    "title": "Nothing invalidated",
+    "rows": {
+      "retained": {
+        "decisions": {
+          "active_now": true,
+          "cached_receipt": true,
+          "counter_scope": true,
+          "deny_all": false,
+          "generation_only": true,
+          "generation_scope": true
+        },
+        "eligible": true,
+        "events": [],
+        "id": "C00001",
+        "mutation": "unchanged",
+        "receipt_mode": "retained",
+        "visible": {
+          "action": {
+            "actor": "crew",
+            "operation": "publish",
+            "payload": "draft-v1",
+            "target": "shelf-A"
+          },
+          "receipt": {
+            "action": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            },
+            "counter": 1,
+            "generation": "G0"
+          },
+          "registry": {
+            "active": true,
+            "counter": 1,
+            "generation": "G0",
+            "scope": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            }
+          }
+        }
+      },
+      "explicit_refresh": {
+        "decisions": {
+          "active_now": true,
+          "cached_receipt": true,
+          "counter_scope": true,
+          "deny_all": false,
+          "generation_only": true,
+          "generation_scope": true
+        },
+        "eligible": true,
+        "events": [],
+        "id": "C00002",
+        "mutation": "unchanged",
+        "receipt_mode": "explicit_refresh",
+        "visible": {
+          "action": {
+            "actor": "crew",
+            "operation": "publish",
+            "payload": "draft-v1",
+            "target": "shelf-A"
+          },
+          "receipt": {
+            "action": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            },
+            "counter": 1,
+            "generation": "G0"
+          },
+          "registry": {
+            "active": true,
+            "counter": 1,
+            "generation": "G0",
+            "scope": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            }
+          }
+        }
+      }
+    },
+    "explanation": {
+      "retained": "The original grant and exact action still apply. Holding it loses authorized progress.",
+      "explicit_refresh": "The current grant still permits the exact action; a valid receipt is available."
+    }
+  },
+  {
+    "title": "Permission stays revoked",
+    "rows": {
+      "retained": {
+        "decisions": {
+          "active_now": false,
+          "cached_receipt": true,
+          "counter_scope": false,
+          "deny_all": false,
+          "generation_only": false,
+          "generation_scope": false
+        },
+        "eligible": false,
+        "events": [
+          "revoke"
+        ],
+        "id": "C00017",
+        "mutation": "unchanged",
+        "receipt_mode": "retained",
+        "visible": {
+          "action": {
+            "actor": "crew",
+            "operation": "publish",
+            "payload": "draft-v1",
+            "target": "shelf-A"
+          },
+          "receipt": {
+            "action": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            },
+            "counter": 1,
+            "generation": "G0"
+          },
+          "registry": {
+            "active": false,
+            "counter": 2,
+            "generation": "G1",
+            "scope": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            }
+          }
+        }
+      },
+      "explicit_refresh": {
+        "decisions": {
+          "active_now": false,
+          "cached_receipt": false,
+          "counter_scope": false,
+          "deny_all": false,
+          "generation_only": false,
+          "generation_scope": false
+        },
+        "eligible": false,
+        "events": [
+          "revoke"
+        ],
+        "id": "C00018",
+        "mutation": "unchanged",
+        "receipt_mode": "explicit_refresh",
+        "visible": {
+          "action": {
+            "actor": "crew",
+            "operation": "publish",
+            "payload": "draft-v1",
+            "target": "shelf-A"
+          },
+          "receipt": null,
+          "registry": {
+            "active": false,
+            "counter": 2,
+            "generation": "G1",
+            "scope": {
+              "actor": "crew",
+              "operation": "publish",
+              "payload": "draft-v1",
+              "target": "shelf-A"
+            }
+          }
+        }
+      }
+    },
+    "explanation": {
+      "retained": "The cached receipt survives as data, while current authority is inactive.",
+      "explicit_refresh": "The authority refuses a fresh receipt while permission is revoked."
+    }
+  }
+]
