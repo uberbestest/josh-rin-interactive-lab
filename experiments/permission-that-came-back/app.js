@@ -19,7 +19,7 @@ function render() {
   const text=document.createElement("p");text.textContent=item.explanation[mode.value];
   verdict.replaceChildren(strong,text);
   const {registry,receipt,action}=row.visible, body=document.getElementById("bindings");body.replaceChildren();
-  const values=[["Active","Granted at issuance",registry.active?"Yes":"No","—"],["Local counter",receipt?.counter??"No receipt",registry.counter,"—"],["Grant identity",receipt?.generation??"No receipt",registry.generation,"—"],...["actor","operation","target","payload"].map(k=>[k,receipt?.action[k]??"No receipt",registry.scope[k],action[k]])];
+  const values=[["Active",receipt?"Granted at issuance":"No receipt",registry.active?"Yes":"No","—"],["Local counter",receipt?.counter??"No receipt",registry.counter,"—"],["Grant identity",receipt?.generation??"No receipt",registry.generation,"—"],...["actor","operation","target","payload"].map(k=>[k,receipt?.action[k]??"No receipt",registry.scope[k],action[k]])];
   for(const valuesRow of values){const tr=document.createElement("tr");valuesRow.forEach(v=>tr.append(cell(v)));body.append(tr);}
   document.getElementById("row-id").textContent="Archived row "+row.id+" · "+(eligible?"Eligible":"Ineligible")+" under the frozen contract · recorded decisions, no live model.";
 }
