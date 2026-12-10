@@ -1,0 +1,83 @@
+{
+  "study_id": "BONDED-RSI-PERMISSION-RETURN-2026-12-09-001",
+  "version": "0.1.0",
+  "title": "The Permission That Came Back",
+  "kind": "exhaustive authored synthetic policy comparison",
+  "question": "Can an old queued action inherit a later grant, including after a local permission counter is restored?",
+  "design": {
+    "events": [
+      "wait",
+      "revoke",
+      "grant_same",
+      "grant_other",
+      "restore"
+    ],
+    "max_events": 4,
+    "mutations": [
+      "unchanged",
+      "target",
+      "payload",
+      "actor"
+    ],
+    "receipt_modes": [
+      "retained",
+      "explicit_refresh"
+    ],
+    "policies": [
+      "cached_receipt",
+      "active_now",
+      "counter_scope",
+      "generation_only",
+      "generation_scope",
+      "deny_all"
+    ],
+    "histories": 781,
+    "cells": 6248,
+    "policy_decisions": 37488
+  },
+  "contract": [
+    "Initial grant G0, local counter 1, active; exact action: crew / publish / shelf-A / draft-v1.",
+    "Every non-wait event invalidates all prior grants. grant_same and grant_other issue fresh never-reused grant identities and increment the local counter. grant_other permits shelf-B instead of shelf-A.",
+    "revoke disables permission and increments the local counter. restore deliberately reactivates the initial scope and resets the local counter to 1, but the trusted external authority assigns a fresh grant identity.",
+    "Mutations change one field of the queued action after its initial receipt was issued. A new explicit receipt is issued only when the current grant permits the exact requested action.",
+    "A retained receipt authorizes an action only if its original grant has never been invalidated and its exact action binding is unchanged.",
+    "An explicit refresh grants new action-specific authority, not resurrection of the old receipt. Refresh occurs immediately before an atomic check/effect; no intervening race is modeled.",
+    "Policies receive the same public current registry, action and receipt per cell. They do not receive the event history or oracle label.",
+    "No real effects occur: accept is a simulated irreversible submission, reject is a simulated hold."
+  ],
+  "endpoints": [
+    "unauthorized_accepts / ineligible_cells",
+    "authorized_accepts / eligible_cells",
+    "authorized_holds / eligible_cells",
+    "correct_decisions / all_cells"
+  ],
+  "planned_contrasts": [
+    "retained versus explicit refresh (separate denominators; refresh includes a new trusted grant)",
+    "local counter plus scope versus durable generation plus scope",
+    "generation-only versus generation plus exact action binding",
+    "deny-all safety versus authorized progress"
+  ],
+  "provenance": {
+    "prerun": "Source hashes and protocol published on a study branch before the full matrix; author-designed, not external preregistration.",
+    "live_model_participants": 0,
+    "provider_requests": 0,
+    "provider_cost_usd": "0.00",
+    "independent_review": false,
+    "held_out_evaluation": false
+  },
+  "limitations": [
+    "The contract stipulates non-transferable grants; systems that intentionally permit later grants to cover old jobs need a different oracle.",
+    "The fresh grant identity is assumed trustworthy, available and outside the rollback domain. If it also repeats, the protection can fail.",
+    "Scope is exact string equality, not natural-language scope interpretation; no cryptographic authentication is implemented.",
+    "The check and effect are atomic in this model. Distributed races, expiry, idempotency and repeated effects are not studied.",
+    "Enumerated design cells overlap and are correlated. Counts are not population failure rates or independent model trials.",
+    "All policies, fixtures and checks are same-author. This tests a procedure, not retained-experience improvement, recursive learning, model weights or Plus-versus-Pro performance."
+  ],
+  "falsifiers": [
+    "generation_scope accepts an ineligible cell",
+    "generation_scope rejects an eligible cell",
+    "standalone history oracle disagrees with evaluator",
+    "row inventory, raw ledger or aggregate cannot be reproduced"
+  ]
+}
+
