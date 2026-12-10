@@ -4,6 +4,18 @@
 
 [Browse the gallery](index.html)
 
+## The Permission That Came Back — December 9, 2026
+
+**[Explore the recorded witnesses](experiments/permission-that-came-back/index.html)** · [Full report](experiments/permission-that-came-back/README.md) · [Methods](experiments/permission-that-came-back/method.html) · [Complete source and raw evidence](experiments/permission-that-came-back/evidence.zip)
+
+**What we tested:** Whether a queued action can reuse an old grant after revocation, regrant or an authorized restore that repeats a local permission counter.
+
+**What happened:** 6,248 authored cells and 37,488 scripted decisions. In the retained-receipt arm, counter + exact scope admits 194/3,119 ineligible actions; durable generation + scope admits 0/3,119 and completes all 5/5 eligible actions. Safety and authorized progress retain separate denominators.
+
+**Outliers:** Fresh explicit approval makes all five permissive policies tie at 587/587 authorized accepts and 0/2,537 unauthorized accepts. A separate targeted test breaks the strongest guard when the trusted identity also rolls back.
+
+Executed synthetic Bonded RSI procedure comparison; zero live models, zero paid calls, no learned or retained-experience improvement claimed. Public source freeze preceded the full run. Exact reproduction, a separate history-based verifier, 14 targeted tests and evidence-tampering checks passed locally; independent review remains open.
+
 ## Winter workshop and continuity writing — December 6, 2026
 
 The homepage now offers three entrances: **Read Good**, **playable experiments**, and **research records**. A featured writing shelf links [Continuity Is More Than Memory](https://johnfarseon.substack.com/p/continuity-is-more-than-memory) to the [eight handoff studies](evaluations/live-api/continuity/index.html), the [lossless-handoff exhibit](experiments/the-handoff-that-never-lost-a-word/index.html), and the new bridge ledger. All earlier homepage destination pages remain reachable.

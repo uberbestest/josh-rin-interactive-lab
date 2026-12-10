@@ -327,11 +327,11 @@ def browser_checks(base, output):
                     assert page.locator('a[href="evidence.zip"]').count() >= 1
                 else:
                     assert page.locator('a[href="evaluations/index.html"]').count() >= 2
-                    assert page.locator('#experiments .card').count() == 15
+                    assert page.locator('#experiments .card').count() == 16
                     page.locator('[data-filter="attention"]').click()
                     assert page.locator('#experiments .card:visible').count() == 1
                     page.locator('[data-filter="all"]').click()
-                    assert page.locator('#experiments .card:visible').count() == 15
+                    assert page.locator('#experiments .card:visible').count() == 16
                 page.screenshot(path=str(output / f"{width}-{name.replace('/', '-')}.png"), full_page=True)
                 observations.append({"page": name, "width": width, "status": "PASS"})
             context.close()
