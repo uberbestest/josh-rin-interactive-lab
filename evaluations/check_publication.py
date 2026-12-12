@@ -244,7 +244,7 @@ def local_server():
 
 def live_bytes(base, revision, wait_seconds):
     paths = {"index.html"}
-    for folder in [SECTION, ROOT / "projects/rle-castle"]:
+    for folder in [SECTION, ROOT / "projects/rle-castle", ROOT / "experiments/porters-key"]:
         paths.update(p.relative_to(ROOT).as_posix() for p in folder.rglob("*")
                      if p.is_file() and "review" not in p.parts and "__pycache__" not in p.parts
                      and p.suffix in {".html", ".css", ".json", ".jsonl", ".csv", ".md", ".txt", ".webp", ".py", ".zip"})
