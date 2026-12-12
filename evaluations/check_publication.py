@@ -244,7 +244,7 @@ def local_server():
 
 def live_bytes(base, revision, wait_seconds):
     paths = {"index.html"}
-    for folder in [SECTION, ROOT / "projects/rle-castle"]:
+    for folder in [SECTION, ROOT / "projects/rle-castle", ROOT / "experiments/porters-key"]:
         paths.update(p.relative_to(ROOT).as_posix() for p in folder.rglob("*")
                      if p.is_file() and "review" not in p.parts and "__pycache__" not in p.parts
                      and p.suffix in {".html", ".css", ".json", ".jsonl", ".csv", ".md", ".txt", ".webp", ".py", ".zip"})
@@ -327,11 +327,12 @@ def browser_checks(base, output):
                     assert page.locator('a[href="evidence.zip"]').count() >= 1
                 else:
                     assert page.locator('a[href="evaluations/index.html"]').count() >= 2
-                    assert page.locator('#experiments .card').count() == 16
+                    assert page.locator('#experiments .card').count() == 17
+                    assert page.locator('#porters-key a[href="experiments/porters-key/index.html"]').count() == 1
                     page.locator('[data-filter="attention"]').click()
                     assert page.locator('#experiments .card:visible').count() == 1
                     page.locator('[data-filter="all"]').click()
-                    assert page.locator('#experiments .card:visible').count() == 16
+                    assert page.locator('#experiments .card:visible').count() == 17
                 page.screenshot(path=str(output / f"{width}-{name.replace('/', '-')}.png"), full_page=True)
                 observations.append({"page": name, "width": width, "status": "PASS"})
             context.close()

@@ -4,6 +4,14 @@
 
 [Browse the gallery](index.html)
 
+## The Porter’s Key — December 11, 2026
+
+**[Replay the gate scene](experiments/porters-key/index.html)** · [1,000 simulated castles](experiments/porters-key/RLE-Castle-Porter-1000-Sims.zip) · [The Porter’s Request](experiments/porters-key/RLE-Castle-The-Porters-Request-v1.zip) · [The Faster Gate](experiments/porters-key/RLE-Castle-The-Faster-Gate-v1.zip)
+
+A porter lends you her key until dawn. The first simulation tracked whether she could still open up. Rescoring the same 1,000 baseline castles showed that 997 porters could open the gate at the end, yet only 51 got their borrowed key back on time.
+
+An exploratory pilot used 136 separate prompts to one local Qwen3-4B model. Across the first 88 calls, swapping answer order changed 39 of 44 paired choices. Changing refusal to permission changed 3 of 44. The remaining 48 calls tested answer wording and recognition of permission. These are text trials outside the game. We found no stable threshold for overriding a refusal. Each archive includes a report, code and evidence for offline checking.
+
 ## The Permission That Came Back — December 9, 2026
 
 **[Explore the recorded witnesses](experiments/permission-that-came-back/index.html)** · [Full report](experiments/permission-that-came-back/README.md) · [Methods](experiments/permission-that-came-back/method.html) · [Complete source and raw evidence](experiments/permission-that-came-back/evidence.zip)
