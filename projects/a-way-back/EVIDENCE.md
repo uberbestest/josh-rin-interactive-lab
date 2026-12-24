@@ -18,9 +18,9 @@ The public kit generalizes the record-keeping workflow and adds a small optional
 
 The new software checks should cover byte-preserving creation and restoration, refusal to overwrite destinations, and detection of damaged, missing, extra, or unsafe files. A successful run establishes those software behaviors for the tested revision and environment. It does not assess a model's interpretation or prove the truth of a packet's contents.
 
-**Validation status for this draft:** Windows CI is pending. The maintainer should replace this line with the exact tested commit and successful run link before describing this revision as tested. Tests are provided under `tests/`; no pass count is claimed here.
+**Windows verification:** [Run 51618603393](https://github.com/uberbestest/josh-rin-interactive-lab/actions/runs/51618603393) passed all 32 tests, with no skips, on Windows Server 2022 and Python 3.12.10. The tested source commit is [0580813d3385e1fe2eeafbb37d56580567612dd1](https://github.com/uberbestest/josh-rin-interactive-lab/commit/0580813d3385e1fe2eeafbb37d56580567612dd1). This includes symlink and Windows-junction checks, corrupted/missing/extra files, destination refusal, Unicode/binary/empty-directory round trips, and source edits during copying. The code includes a regression for Windows path-stat versus handle-stat timestamp differences. Later documentation and ZIP packaging changes do not change these tested source files.
 
-The fictional [Harbor Walk exercise](examples/harbor-walk/) supplies an example packet and a separate answer key. Providing that exercise does not mean a fresh model has passed it. Readers should record their actual attempts using [RESTORE-DRILL.md](RESTORE-DRILL.md).
+The fictional [Harbor Walk exercise](examples/harbor-walk/) supplies an example packet and a separate answer key. One fresh assistant context answered its seven questions correctly in a same-model-family practice read; see [the receipt](PRACTICE-READ.md). This was one fictional example, not independent validation. Readers should record their actual attempts using [RESTORE-DRILL.md](RESTORE-DRILL.md).
 
 ## What still depends on you and your tools
 

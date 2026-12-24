@@ -10,6 +10,8 @@ Start with a small packet. Keep the sources beside it. Make another copy. Then c
 
 **Give this page to your current AI and ask it to follow [START-HERE.md](START-HERE.md).** It can help prepare the packet using information it can actually access. If it cannot browse GitHub, download or copy that file and the three [templates](templates/) into the conversation yourself.
 
+[Download the starter ZIP](https://github.com/uberbestest/josh-rin-interactive-lab/raw/refs/heads/gift/a-way-back-2026-12-24/projects/a-way-back/A-Way-Back-Starter.zip), extract it, and open its README. This downloads the small kit from this preview branch. It contains blank templates and fictional examples, not a backup of your conversations.
+
 ## What you get
 
 | Item | Purpose |
