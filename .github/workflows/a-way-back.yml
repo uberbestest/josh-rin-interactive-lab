@@ -1,0 +1,36 @@
+name: A Way Back - Windows recovery checks
+on:
+  push:
+    branches: [gift/a-way-back-2026-12-24, main]
+    paths:
+      - 'projects/a-way-back/**'
+      - '.github/workflows/a-way-back.yml'
+  pull_request:
+    paths:
+      - 'projects/a-way-back/**'
+      - '.github/workflows/a-way-back.yml'
+permissions:
+  contents: read
+concurrency:
+  group: a-way-back-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test backup, verification, and restore
+        run: python -m unittest discover -s projects/a-way-back/tests -v
+      - name: Check public kit and build download
+        run: python projects/a-way-back/check_kit.py
+      - name: Keep tested starter kit
+        uses: actions/upload-artifact@v4
+        with:
+          name: A-Way-Back-Starter
+          path: A-Way-Back-Starter.zip
+          if-no-files-found: error
+          retention-days: 90
