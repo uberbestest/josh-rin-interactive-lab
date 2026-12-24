@@ -104,6 +104,15 @@ def _signature(info):
             info.st_mtime_ns, info.st_ctime_ns)
 
 
+def _cross_signature(info):
+    # Windows lstat and fstat can give st_ctime different meanings:
+    # https://github.com/python/cpython/issues/157671
+    # Compare full signatures only within the same API. Across APIs compare
+    # identity, file type, size, mtime, and birthtime where available.
+    return (info.st_dev, info.st_ino, stat.S_IFMT(info.st_mode), info.st_size,
+            info.st_mtime_ns, getattr(info, "st_birthtime_ns", None))
+
+
 def _scan(root):
     directories = {"": _signature(_safe_stat(root))}
     files, seen, total = {}, set(), 0
@@ -146,8 +155,9 @@ def _read_file(path, output=None, expected=None):
         raise BackupError("A source file changed before it could be copied.")
     digest, length = hashlib.sha256(), 0
     with path.open("rb") as stream:
-        if _signature(os.fstat(stream.fileno())) != before:
-            raise BackupError("A source file changed while being opened. path_stat=" + repr(before) + "; handle_stat=" + repr(_signature(os.fstat(stream.fileno()))))
+        opened = os.fstat(stream.fileno())
+        if _cross_signature(opened) != _cross_signature(info):
+            raise BackupError("A source file changed while being opened.")
         while chunk := stream.read(CHUNK):
             length += len(chunk)
             if length > MAX_FILE_BYTES:
@@ -155,7 +165,7 @@ def _read_file(path, output=None, expected=None):
             digest.update(chunk)
             if output is not None:
                 output.write(chunk)
-        if _signature(os.fstat(stream.fileno())) != before:
+        if _signature(os.fstat(stream.fileno())) != _signature(opened):
             raise BackupError("A source file changed while being read.")
     if _signature(_safe_stat(path)) != before or length != info.st_size:
         raise BackupError("A source file changed while being read.")
@@ -190,8 +200,11 @@ def _load_manifest(snapshot):
     if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_MANIFEST_BYTES:
         raise BackupError("Manifest is not an ordinary file within the size limit.")
     with manifest_path.open("rb") as stream:
+        opened = os.fstat(stream.fileno())
+        if _cross_signature(opened) != _cross_signature(info):
+            raise BackupError("Manifest changed while being opened.")
         raw = stream.read(MAX_MANIFEST_BYTES + 1)
-        if _signature(os.fstat(stream.fileno())) != _signature(info):
+        if _signature(os.fstat(stream.fileno())) != _signature(opened):
             raise BackupError("Manifest changed while being read.")
     if len(raw) != info.st_size or _signature(_safe_stat(manifest_path)) != _signature(info):
         raise BackupError("Manifest changed while being read.")
@@ -297,6 +310,10 @@ def create(source, destination):
         "directories": names,
         "files": records,
     }
+    # Check source bytes again: metadata alone can miss an edit, for example
+    # on a filesystem with coarse timestamps. This is still not a live-files
+    # or adversarial filesystem snapshot; sources must remain closed/stable.
+    _verify_data(source, manifest)
     with (destination / "manifest.json").open("x", encoding="utf-8", newline="\n") as stream:
         json.dump(manifest, stream, ensure_ascii=False, indent=2)
         stream.write("\n")

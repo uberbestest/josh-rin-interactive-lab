@@ -4,14 +4,24 @@ import contextlib
 import io
 import json
 import os
+import stat
 import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import backup
+
+
+def _stat_view(info, **changes):
+    fields = {name: getattr(info, name) for name in
+              ("st_dev", "st_ino", "st_mode", "st_size", "st_mtime_ns",
+               "st_ctime_ns", "st_birthtime_ns") if hasattr(info, name)}
+    fields.update(changes)
+    return SimpleNamespace(**fields)
 
 
 class BackupTests(unittest.TestCase):
@@ -34,6 +44,64 @@ class BackupTests(unittest.TestCase):
         value = json.loads(path.read_text(encoding="utf-8"))
         fn(value)
         path.write_text(json.dumps(value), encoding="utf-8")
+
+    def test_different_stable_stat_clocks_and_mode_bits_are_accepted(self):
+        original_fstat = os.fstat
+        def different_api_view(fd):
+            info = original_fstat(fd)
+            return _stat_view(info, st_ctime_ns=info.st_ctime_ns + 1_000_000_000,
+                              st_mode=info.st_mode ^ stat.S_IXUSR)
+        with mock.patch.object(backup.os, "fstat", side_effect=different_api_view):
+            manifest = self.make()
+            self.assertEqual(backup.verify(self.snapshot), manifest)
+            backup.restore(self.snapshot, self.restored)
+        self.assertEqual((self.restored / "notes" / "thread.md").read_bytes(),
+                         (self.source / "notes" / "thread.md").read_bytes())
+
+    def test_handle_change_time_change_during_read_is_still_rejected(self):
+        original_fstat, calls = os.fstat, 0
+        def changing_handle(fd):
+            nonlocal calls
+            calls += 1
+            info = original_fstat(fd)
+            return _stat_view(info, st_ctime_ns=info.st_ctime_ns + calls)
+        with mock.patch.object(backup.os, "fstat", side_effect=changing_handle):
+            with self.assertRaisesRegex(backup.BackupError, "while being read"):
+                backup._read_file(self.source / "notes" / "thread.md")
+
+    def test_manifest_handle_change_time_change_is_still_rejected(self):
+        self.make()
+        original_fstat, calls = os.fstat, 0
+        def changing_handle(fd):
+            nonlocal calls
+            calls += 1
+            info = original_fstat(fd)
+            return _stat_view(info, st_ctime_ns=info.st_ctime_ns + calls)
+        with mock.patch.object(backup.os, "fstat", side_effect=changing_handle):
+            with self.assertRaisesRegex(backup.BackupError, "Manifest changed while being read"):
+                backup._load_manifest(self.snapshot)
+
+    def test_changed_file_identity_between_path_and_handle_is_rejected(self):
+        original_fstat = os.fstat
+        def different_file(fd):
+            info = original_fstat(fd)
+            return _stat_view(info, st_ino=info.st_ino + 1)
+        with mock.patch.object(backup.os, "fstat", side_effect=different_file):
+            with self.assertRaisesRegex(backup.BackupError, "while being opened"):
+                backup._read_file(self.source / "notes" / "thread.md")
+
+    def test_same_size_source_edit_with_restored_mtime_is_rejected(self):
+        original_copy = backup._copy_file
+        def same_length_edit(source, destination, expected=None):
+            info = source.stat()
+            result = original_copy(source, destination, expected)
+            source.write_bytes(b"X" * info.st_size)
+            os.utime(source, ns=(info.st_atime_ns, info.st_mtime_ns))
+            return result
+        with mock.patch.object(backup, "_copy_file", side_effect=same_length_edit):
+            with self.assertRaises(backup.BackupError):
+                self.make()
+        self.assertFalse((self.snapshot / "manifest.json").exists())
 
     def test_roundtrip_unicode_binary_and_empty_directories(self):
         (self.source / "empty").mkdir()
