@@ -147,7 +147,7 @@ def _read_file(path, output=None, expected=None):
     digest, length = hashlib.sha256(), 0
     with path.open("rb") as stream:
         if _signature(os.fstat(stream.fileno())) != before:
-            raise BackupError("A source file changed while being opened.")
+            raise BackupError("A source file changed while being opened. path_stat=" + repr(before) + "; handle_stat=" + repr(_signature(os.fstat(stream.fileno()))))
         while chunk := stream.read(CHUNK):
             length += len(chunk)
             if length > MAX_FILE_BYTES:
